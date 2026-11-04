@@ -7,7 +7,6 @@
     <div class="glass-card rounded-[2rem] p-6 sm:p-8 border border-black/5 shadow-ambient">
         <div class="flex items-start justify-between gap-4 mb-5">
             <div>
-                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-secondary block mb-1.5">Neighborhood</span>
                 <h3 class="font-display text-xl sm:text-2xl font-bold text-primary tracking-tight">Location &amp; Nearby</h3>
             </div>
             <div class="w-11 h-11 rounded-2xl bg-secondary/10 text-secondary flex items-center justify-center shrink-0">
