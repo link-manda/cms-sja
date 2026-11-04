@@ -8,6 +8,8 @@
         'seoDescription' => 'Explore the portfolio of PT Sistem Jaya Abadi. View our completed and ongoing construction projects across Indonesia.',
         'seoUrl' => route('public.projects.index'),
     ])
+
+    @include('partials.public-select-style')
 </head>
 
 <body
@@ -40,7 +42,7 @@
         </div>
 
         <!-- 2. Interactive Multi-Dimensional Filter Bar -->
-        <div class="glass-card rounded-[2rem] p-6 sm:p-8 mb-12 sm:mb-16 shadow-ambient border border-black/5">
+        <div class="glass-card relative z-30 rounded-[2rem] p-6 sm:p-8 mb-12 sm:mb-16 shadow-ambient border border-black/5">
             <!-- Category Quick-Filter Pills -->
             <div class="mb-6">
                 <p class="text-[10px] font-bold text-muted uppercase tracking-[0.2em] mb-3">Filter by Sector</p>
@@ -69,35 +71,40 @@
                     <input type="hidden" name="category" value="{{ request('category') }}">
                 @endif
 
+                @php
+                    $statusOptions = [
+                        '' => 'All Project Statuses',
+                        'Ongoing' => 'Ongoing Projects',
+                        'Completed' => 'Completed Projects',
+                    ];
+                    $locationOptions = ['' => 'All Locations'];
+                    foreach ($provinces as $province) {
+                        if ($province !== null && $province !== '') {
+                            $locationOptions[$province] = $province;
+                        }
+                    }
+                @endphp
+
                 <!-- Status Filter Dropdown -->
                 <div class="lg:col-span-5">
-                    <label for="status" class="block text-[10px] font-bold text-muted uppercase tracking-wider mb-2">Project Status</label>
-                    <div class="relative">
-                        <select name="status" id="status"
-                            class="w-full bg-white/80 backdrop-blur-md border border-black/10 text-primary text-xs font-semibold rounded-xl focus:ring-secondary focus:border-secondary p-3 appearance-none shadow-sm cursor-pointer">
-                            <option value="">All Project Statuses</option>
-                            <option value="Ongoing" {{ request('status') == 'Ongoing' ? 'selected' : '' }}>Ongoing Projects</option>
-                            <option value="Completed" {{ request('status') == 'Completed' ? 'selected' : '' }}>Completed Projects</option>
-                        </select>
-                        <span class="material-symbols-outlined absolute right-3 top-3 pointer-events-none text-muted text-lg">expand_more</span>
-                    </div>
+                    @include('partials.public-select', [
+                        'id' => 'status',
+                        'name' => 'status',
+                        'label' => 'Project Status',
+                        'options' => $statusOptions,
+                        'selected' => request('status'),
+                    ])
                 </div>
 
                 <!-- Province/Location Dropdown -->
                 <div class="lg:col-span-5">
-                    <label for="province" class="block text-[10px] font-bold text-muted uppercase tracking-wider mb-2">Location / Province</label>
-                    <div class="relative">
-                        <select name="province" id="province"
-                            class="w-full bg-white/80 backdrop-blur-md border border-black/10 text-primary text-xs font-semibold rounded-xl focus:ring-secondary focus:border-secondary p-3 appearance-none shadow-sm cursor-pointer">
-                            <option value="">All Provinces &amp; Cities</option>
-                            @foreach ($provinces as $province)
-                                <option value="{{ $province }}" {{ request('province') == $province ? 'selected' : '' }}>
-                                    {{ $province }}
-                                </option>
-                            @endforeach
-                        </select>
-                        <span class="material-symbols-outlined absolute right-3 top-3 pointer-events-none text-muted text-lg">expand_more</span>
-                    </div>
+                    @include('partials.public-select', [
+                        'id' => 'province',
+                        'name' => 'province',
+                        'label' => 'Project Location',
+                        'options' => $locationOptions,
+                        'selected' => request('province'),
+                    ])
                 </div>
 
                 <!-- Action Button Cluster -->
@@ -202,6 +209,8 @@
 
     <!-- Master Architectural Slate Footer -->
     @include('partials.public-footer')
+
+    @include('partials.public-select-script')
 
 </body>
 

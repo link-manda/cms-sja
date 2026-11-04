@@ -8,6 +8,8 @@
         'seoDescription' => 'Estimate your building cost with PT Sistem Jaya Abadi. Select a building type to view price ranges, 2D & 3D designs, and construction process visuals.',
         'seoUrl' => route('public.calculator.index'),
     ])
+
+    @include('partials.public-select-style')
 </head>
 
 <body class="text-primary antialiased selection:bg-secondary selection:text-white relative overflow-x-hidden flex flex-col min-h-screen bg-background">
@@ -57,20 +59,21 @@
             </div>
         @else
             <!-- 2. Interactive Selector Card -->
-            <div class="glass-card rounded-[2rem] p-6 sm:p-8 mb-10 shadow-ambient border border-black/5 animate-reveal-up" style="animation-delay: 80ms;">
-                <label for="option-select" class="block text-[10px] font-bold text-muted uppercase tracking-[0.2em] mb-2.5">
-                    Select Building Model &amp; Specification
-                </label>
-                <div class="relative">
-                    <select id="option-select"
-                        class="w-full bg-white/90 backdrop-blur-md border border-black/10 text-primary text-sm sm:text-base font-bold rounded-2xl focus:ring-secondary focus:border-secondary p-4 pr-10 appearance-none shadow-sm cursor-pointer transition-all">
-                        <option value="">-- Choose a building type to calculate --</option>
-                        @foreach ($options as $option)
-                            <option value="{{ $option['id'] }}">{{ $option['name'] }} — {{ $option['price_range'] }}</option>
-                        @endforeach
-                    </select>
-                    <span class="material-symbols-outlined absolute right-4 top-4 pointer-events-none text-muted text-2xl">expand_more</span>
-                </div>
+            <div class="glass-card relative z-30 rounded-[2rem] p-6 sm:p-8 mb-10 shadow-ambient border border-black/5 animate-reveal-up" style="animation-delay: 80ms;">
+                @php
+                    $buildingOptions = ['' => 'Choose a building type to calculate'];
+                    foreach ($options as $option) {
+                        $buildingOptions[(string) $option['id']] = $option['name'].' — '.$option['price_range'];
+                    }
+                @endphp
+
+                @include('partials.public-select', [
+                    'id' => 'option-select',
+                    'name' => 'option-select',
+                    'label' => 'Select Building Model & Specification',
+                    'options' => $buildingOptions,
+                    'size' => 'lg',
+                ])
             </div>
 
             <!-- 3. Dynamic Calculation Workspace (Hidden until user selects) -->
@@ -175,6 +178,8 @@
     @include('partials.public-footer')
 
     @if ($options->isNotEmpty())
+        @include('partials.public-select-script')
+
         <script id="calc-data" type="application/json">@json($options)</script>
         <script>
             document.addEventListener('DOMContentLoaded', function () {
