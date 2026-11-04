@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Project extends Model
@@ -24,11 +25,21 @@ class Project extends Model
         return $this->hasMany(ProjectImage::class);
     }
 
+    public function nearbyPlaces(): HasMany
+    {
+        return $this->hasMany(ProjectNearbyPlace::class)
+            ->orderBy('sort_order')
+            ->orderBy('id');
+    }
+
     protected $fillable = [
         'category_id',
         'title',
         'slug',
         'location',
+        'latitude',
+        'longitude',
+        'google_maps_url',
         'description',
         'image',
         'status',
@@ -56,6 +67,34 @@ class Project extends Model
         return [
             'is_for_sale_or_rent' => 'boolean',
             'price' => 'decimal:2',
+            'latitude' => 'float',
+            'longitude' => 'float',
         ];
+    }
+
+    /**
+     * Build a Google Maps deep link without requiring the Google Maps API.
+     *
+     * If a custom URL is provided, it wins. Otherwise coordinates are used to
+     * open directions (default) or the pin, and finally the location text is
+     * used as a search fallback for legacy projects without coordinates.
+     */
+    public function googleMapsUrl(bool $directions = true): string
+    {
+        if (filled($this->google_maps_url)) {
+            return $this->google_maps_url;
+        }
+
+        if ($this->latitude !== null && $this->longitude !== null) {
+            $coordinates = $this->latitude.','.$this->longitude;
+
+            return $directions
+                ? 'https://www.google.com/maps/dir/?api=1&destination='.rawurlencode($coordinates)
+                : 'https://www.google.com/maps/search/?api=1&query='.rawurlencode($coordinates);
+        }
+
+        $query = trim(($this->location ?? '').' '.($this->title ?? ''));
+
+        return 'https://www.google.com/maps/search/?api=1&query='.rawurlencode($query);
     }
 }

@@ -33,6 +33,9 @@ class UpdateProjectRequest extends FormRequest
             'slug' => 'required|string|max:255|unique:projects,slug,'.$projectId,
             'category_id' => 'required|exists:categories,id',
             'location' => 'required|string|max:255',
+            'latitude' => ['nullable', 'numeric', 'between:-90,90', 'required_with:longitude'],
+            'longitude' => ['nullable', 'numeric', 'between:-180,180', 'required_with:latitude'],
+            'google_maps_url' => ['nullable', 'url', 'max:2048', 'regex:/^https?:\/\//i'],
             'description' => 'required|string',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|extensions:jpg,jpeg,png,webp|max:5120',
             'status' => 'required|in:Completed,Ongoing',
@@ -93,6 +96,12 @@ class UpdateProjectRequest extends FormRequest
             ],
             'video_file_size' => 'nullable|integer|min:1|max:52428800',
             'video_mime_type' => 'nullable|string|in:video/mp4,video/webm',
+            'nearby_places_present' => 'nullable|boolean',
+            'nearby_places' => 'nullable|array|max:8',
+            'nearby_places.*.category' => ['required', Rule::in(array_keys(config('nearby.categories')))],
+            'nearby_places.*.name' => 'required|string|max:150',
+            'nearby_places.*.distance_meters' => 'nullable|integer|min:0|max:1000000',
+            'nearby_places.*.travel_time_minutes' => 'nullable|integer|min:0|max:600',
         ];
     }
 
@@ -111,6 +120,39 @@ class UpdateProjectRequest extends FormRequest
             }
             $this->merge(['gallery_videos' => $normalizedVideos]);
         }
+
+        $this->normalizeNearbyPlaces();
+    }
+
+    /**
+     * Drop empty repeatable rows and make the section clearable when the admin
+     * removes every nearby place from the form.
+     */
+    protected function normalizeNearbyPlaces(): void
+    {
+        if ($this->boolean('nearby_places_present') && ! $this->has('nearby_places')) {
+            $this->merge(['nearby_places' => []]);
+        }
+
+        if (! $this->has('nearby_places') || ! is_array($this->nearby_places)) {
+            return;
+        }
+
+        $places = collect($this->nearby_places)
+            ->filter(fn ($place) => is_array($place) && filled($place['name'] ?? null))
+            ->map(function (array $place) {
+                foreach (['distance_meters', 'travel_time_minutes'] as $key) {
+                    if (($place[$key] ?? '') === '') {
+                        $place[$key] = null;
+                    }
+                }
+
+                return $place;
+            })
+            ->values()
+            ->all();
+
+        $this->merge(['nearby_places' => $places]);
     }
 
     public function messages(): array
@@ -135,6 +177,17 @@ class UpdateProjectRequest extends FormRequest
             'video_key.starts_with' => 'Invalid video key format.',
             'video_file_size.max' => 'Video file size may not exceed 50 MB.',
             'video_mime_type.in' => 'Supported video formats are MP4 and WebM.',
+            'latitude.required_with' => 'Latitude is required when longitude is filled.',
+            'longitude.required_with' => 'Longitude is required when latitude is filled.',
+            'latitude.between' => 'Latitude must be between -90 and 90.',
+            'longitude.between' => 'Longitude must be between -180 and 180.',
+            'google_maps_url.url' => 'The Google Maps link must be a valid URL.',
+            'google_maps_url.regex' => 'The Google Maps link must start with http:// or https://.',
+            'nearby_places.max' => 'You may add up to 8 nearby places per project.',
+            'nearby_places.*.name.required' => 'Each nearby place needs a name.',
+            'nearby_places.*.category.in' => 'One of the selected nearby categories is invalid.',
+            'nearby_places.*.distance_meters.integer' => 'Nearby distance must be a whole number in meters.',
+            'nearby_places.*.travel_time_minutes.integer' => 'Travel time must be a whole number in minutes.',
         ];
     }
 

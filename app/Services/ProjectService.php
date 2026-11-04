@@ -38,11 +38,17 @@ class ProjectService
         $videoKey = $data['video_key'] ?? null;
         $videoFileSize = isset($data['video_file_size']) ? (int) $data['video_file_size'] : null;
         $videoMimeType = $data['video_mime_type'] ?? null;
-        unset($data['gallery_images'], $data['temp_gallery_images'], $data['gallery_videos'], $data['video_key'], $data['video_file_size'], $data['video_mime_type']);
+        $nearbyPlaces = $this->normalizeNearbyPlaces($data['nearby_places'] ?? []);
+        unset($data['gallery_images'], $data['temp_gallery_images'], $data['gallery_videos'], $data['video_key'], $data['video_file_size'], $data['video_mime_type'], $data['nearby_places'], $data['nearby_places_present']);
 
         try {
-            return DB::transaction(function () use ($data, $galleryImages, $tempGalleryImages, $galleryVideos, $videoKey, $videoFileSize, $videoMimeType) {
+            return DB::transaction(function () use ($data, $galleryImages, $tempGalleryImages, $galleryVideos, $videoKey, $videoFileSize, $videoMimeType, $nearbyPlaces) {
                 $project = Project::create($data);
+
+                if ($nearbyPlaces !== []) {
+                    $project->nearbyPlaces()->createMany($nearbyPlaces);
+                }
+
                 $this->storeGalleryMedia($project, $galleryImages, $galleryVideos, $tempGalleryImages, $videoKey, $videoFileSize, $videoMimeType);
 
                 return $project;
@@ -81,11 +87,22 @@ class ProjectService
         $videoKey = $data['video_key'] ?? null;
         $videoFileSize = isset($data['video_file_size']) ? (int) $data['video_file_size'] : null;
         $videoMimeType = $data['video_mime_type'] ?? null;
-        unset($data['gallery_images'], $data['temp_gallery_images'], $data['gallery_videos'], $data['video_key'], $data['video_file_size'], $data['video_mime_type']);
+        $hasNearbySection = array_key_exists('nearby_places', $data) || ! empty($data['nearby_places_present']);
+        $nearbyPlaces = $this->normalizeNearbyPlaces($data['nearby_places'] ?? []);
+        unset($data['gallery_images'], $data['temp_gallery_images'], $data['gallery_videos'], $data['video_key'], $data['video_file_size'], $data['video_mime_type'], $data['nearby_places'], $data['nearby_places_present']);
 
         try {
-            return DB::transaction(function () use ($project, $data, $galleryImages, $tempGalleryImages, $galleryVideos, $oldImageToDelete, $videoKey, $videoFileSize, $videoMimeType) {
+            return DB::transaction(function () use ($project, $data, $galleryImages, $tempGalleryImages, $galleryVideos, $oldImageToDelete, $videoKey, $videoFileSize, $videoMimeType, $hasNearbySection, $nearbyPlaces) {
                 $updated = $project->update($data);
+
+                if ($hasNearbySection) {
+                    $project->nearbyPlaces()->delete();
+
+                    if ($nearbyPlaces !== []) {
+                        $project->nearbyPlaces()->createMany($nearbyPlaces);
+                    }
+                }
+
                 $this->storeGalleryMedia($project, $galleryImages, $galleryVideos, $tempGalleryImages, $videoKey, $videoFileSize, $videoMimeType);
 
                 if ($oldImageToDelete) {
@@ -135,6 +152,25 @@ class ProjectService
         }
 
         return $data;
+    }
+
+    /**
+     * Keep only the nearby columns we own and derive sort_order from the
+     * repeatable row order in the admin form.
+     */
+    private function normalizeNearbyPlaces(array $places): array
+    {
+        return collect($places)
+            ->filter(fn ($place) => is_array($place) && filled($place['name'] ?? null))
+            ->values()
+            ->map(fn (array $place, int $index) => [
+                'category' => $place['category'] ?? 'other',
+                'name' => trim((string) $place['name']),
+                'distance_meters' => filled($place['distance_meters'] ?? null) ? (int) $place['distance_meters'] : null,
+                'travel_time_minutes' => filled($place['travel_time_minutes'] ?? null) ? (int) $place['travel_time_minutes'] : null,
+                'sort_order' => $index,
+            ])
+            ->all();
     }
 
     private function storeGalleryMedia(Project $project, array $images, array $videoUrls = [], array $tempImages = [], ?string $videoKey = null, ?int $videoFileSize = null, ?string $videoMimeType = null): void

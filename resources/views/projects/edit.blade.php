@@ -1,6 +1,7 @@
 @extends('layouts.vertical', ['title' => 'Edit Project'])
 
 @section('css')
+    @include('projects.partials.location-nearby-css')
 @endsection
 
 @section('content')
@@ -411,6 +412,8 @@
                         </div>
                     </div>
                 </div>
+
+                @include('projects.partials.location-nearby-fields', ['nearbyPlaces' => $project->nearbyPlaces->toArray()])
 
                 <!-- Search Engine Settings (SEO) -->
                 <div class="border-t border-default-200 pt-5">
@@ -1482,4 +1485,6 @@
             handlePromotionToggle();
         });
     </script>
+
+    @include('projects.partials.location-nearby-js')
 @endsection

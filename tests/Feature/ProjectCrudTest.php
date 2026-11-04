@@ -79,6 +79,8 @@ class ProjectCrudTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('Project Name');
+        $response->assertSee('project-location-picker', false);
+        $response->assertSee('nearby_places_present', false);
     }
 
     public function test_authenticated_user_can_store_project(): void
@@ -129,6 +131,8 @@ class ProjectCrudTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('Office Building');
+        $response->assertSee('project-location-picker', false);
+        $response->assertSee('nearby_places_present', false);
     }
 
     public function test_authenticated_user_can_update_project(): void

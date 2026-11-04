@@ -191,6 +191,7 @@ class ProjectController extends Controller
     public function edit(Project $project)
     {
         $categories = Category::orderBy('name')->get();
+        $project->load('nearbyPlaces');
 
         return view('projects.edit', compact('project', 'categories'));
     }

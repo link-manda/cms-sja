@@ -21,6 +21,32 @@
         'seoImage' => $seoImage,
         'seoType' => 'article',
     ])
+
+    @if ($project->latitude !== null && $project->longitude !== null)
+        @include('partials.project-map-style')
+
+        <script type="application/ld+json">
+            {!! json_encode([
+                '@context' => 'https://schema.org',
+                '@type' => 'Place',
+                'name' => $project->title,
+                'url' => route('public.projects.show', $project->slug),
+                'image' => $seoImage,
+                'description' => $seoDescription,
+                'address' => [
+                    '@type' => 'PostalAddress',
+                    'addressLocality' => $project->location,
+                    'addressCountry' => 'ID',
+                ],
+                'geo' => [
+                    '@type' => 'GeoCoordinates',
+                    'latitude' => $project->latitude,
+                    'longitude' => $project->longitude,
+                ],
+                'hasMap' => $project->googleMapsUrl(false),
+            ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+        </script>
+    @endif
 </head>
 
 <body
@@ -343,6 +369,8 @@
                     </div>
                 </div>
 
+                @include('public.projects.partials.location-nearby')
+
                 <!-- Direct Consultation CTA Card -->
                 <div class="glass-card rounded-[2rem] p-8 border border-black/5 shadow-ambient text-center space-y-5">
                     <div class="w-14 h-14 bg-secondary/10 text-secondary rounded-2xl flex items-center justify-center mx-auto shadow-sm">
@@ -430,6 +458,10 @@
 
     <!-- Master Architectural Slate Footer -->
     @include('partials.public-footer')
+
+    @if ($project->latitude !== null && $project->longitude !== null)
+        @include('partials.project-map-script')
+    @endif
 
     <!-- Custom Full-Screen Lightbox Modal -->
     <div id="gallery-lightbox"

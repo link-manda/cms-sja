@@ -40,4 +40,8 @@ return [
         'secret_key' => env('CLOUDFLARE_TURNSTILE_SECRET_KEY'),
     ],
 
+    'carto' => [
+        'key' => env('CARTO_API_KEY'),
+    ],
+
 ];
