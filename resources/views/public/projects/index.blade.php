@@ -37,7 +37,7 @@
             </h1>
 
             <p class="text-muted text-base sm:text-lg leading-relaxed">
-                Explore our portfolio of completed and ongoing commercial complexes, luxury residential developments, heavy civil works, and interior fit-outs across Indonesia.
+                Explore our portfolio of completed and ongoing residential, hospitality, commercial, and civil projects across Bali and Indonesia.
             </p>
         </div>
 
@@ -129,21 +129,11 @@
         <!-- 3. Asymmetric Architectural Project Cards Grid -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             @forelse($projects as $index => $project)
-                @php
-                    $imagePath = str_starts_with($project->image, 'http')
-                        ? $project->image
-                        : (file_exists(public_path('assets/' . $project->image))
-                            ? asset('assets/' . $project->image)
-                            : (str_starts_with($project->image, 'projects/')
-                                ? asset('storage/' . $project->image)
-                                : asset('storage/projects/' . $project->image)));
-                @endphp
-
                 <a href="{{ route('public.projects.show', $project->slug) }}"
                     class="group relative overflow-hidden rounded-[2.5rem] glass-card h-[440px] sm:h-[480px] block border border-black/5 shadow-ambient hover:shadow-2xl transition-all duration-500">
                     
                     <!-- High-Resolution Project Photo -->
-                    <img src="{{ $imagePath }}" alt="{{ $project->title }}"
+                    <img src="{{ $project->cardImageUrl() }}" alt="{{ $project->title }}"
                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-haptic"
                         onerror="this.src='https://placehold.co/800x600/11161B/FAF9F6?text=Architectural+Case+Study'">
 

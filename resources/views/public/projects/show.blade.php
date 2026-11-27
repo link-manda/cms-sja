@@ -109,7 +109,7 @@
                 </span>
             </div>
 
-            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-primary leading-[1.1] tracking-tight mb-4">
+            <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold text-primary leading-[1.1] tracking-tight mb-4 break-words">
                 {{ $project->title }}
             </h1>
 
@@ -139,6 +139,7 @@
                         'src' => $imagePath,
                         'embedUrl' => null,
                         'thumb' => $imagePath,
+                        'alt' => $project->title.($project->location ? ' in '.$project->location : ''),
                     ],
                 ];
 
@@ -148,11 +149,12 @@
                         $isYoutubeVideo = ($img->type === 'video' && $img->storage_disk !== 'r2');
                         $allMediaItems[] = [
                             'type' => $img->type ?? 'image',
-                            'src' => $isR2Video ? $img->video_stream_url : ($isYoutubeVideo ? $img->embed_url : asset('storage/' . $img->image_path)),
+                            'src' => $isR2Video ? $img->video_stream_url : ($isYoutubeVideo ? $img->embed_url : $img->public_url),
                             'embedUrl' => $isYoutubeVideo ? $img->embed_url : null,
                             'videoUrl' => $isR2Video ? $img->video_stream_url : null,
                             'storageDisk' => $img->storage_disk ?? 'public',
-                            'thumb' => ($img->type === 'video') ? ($img->thumbnail_url ?: $imagePath) : asset('storage/' . $img->image_path),
+                            'thumb' => ($img->type === 'video') ? ($img->thumbnail_url ?: $imagePath) : ($img->public_url ?: $imagePath),
+                            'alt' => $img->alt_text ?: $project->title,
                         ];
                     }
                 }
@@ -168,7 +170,7 @@
             <div class="relative rounded-[2.5rem] overflow-hidden glass-card shadow-2xl border border-black/5 w-full aspect-video md:aspect-[21/9] bg-neutral-950 group">
                 
                 <!-- Main Image Element -->
-                <img id="main-carousel-img" src="{{ $allMediaItems[0]['src'] }}" alt="{{ $project->title }}"
+                <img id="main-carousel-img" src="{{ $allMediaItems[0]['src'] }}" alt="{{ $allMediaItems[0]['alt'] ?? $project->title }}"
                     class="w-full h-full object-cover transition-transform duration-700 ease-haptic cursor-pointer"
                     onclick="openLightbox(currentImageIndex)" decoding="async">
 
@@ -229,7 +231,7 @@
                         <button onclick="setImage({{ $index }})" id="thumb-{{ $index }}"
                             class="carousel-thumb snap-start relative shrink-0 w-28 h-20 md:w-36 md:h-24 rounded-2xl overflow-hidden border-2 {{ $index === 0 ? 'border-secondary opacity-100 scale-100 shadow-md' : 'border-transparent opacity-50 hover:opacity-100 scale-95 hover:scale-100' }} transition-all duration-300 cursor-pointer">
                             <img src="{{ $item['thumb'] }}" class="w-full h-full object-cover"
-                                alt="{{ $project->title }} preview {{ $index + 1 }}" loading="lazy" decoding="async">
+                                alt="{{ $item['alt'] ?? $project->title }}" loading="lazy" decoding="async">
                             @if ($item['type'] === 'video')
                                 <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider {{ ($item['storageDisk'] ?? '') === 'r2' ? 'bg-primary' : 'bg-red-600' }} text-white rounded flex items-center gap-0.5 shadow pointer-events-none">
                                     <span class="material-symbols-outlined text-[11px]">{{ ($item['storageDisk'] ?? '') === 'r2' ? 'videocam' : 'play_arrow' }}</span>
@@ -629,6 +631,7 @@
 
                     setTimeout(() => {
                         mainImg.src = nextImage.src;
+                        mainImg.alt = media.alt || '';
                         mainImg.style.opacity = '1';
                         mainImg.style.transform = 'scale(1)';
                         if (expandLabel) expandLabel.textContent = 'Click Image to Expand';

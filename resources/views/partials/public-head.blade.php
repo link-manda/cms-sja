@@ -93,7 +93,7 @@
 <!-- Self-hosted fonts: eliminate third-party render-blocking requests. -->
 <link rel="preload" href="{{ asset('fonts/syne-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ asset('fonts/plus-jakarta-sans-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{{ asset('fonts/material-symbols-outlined.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ asset('fonts/material-symbols-outlined-v2.woff2') }}" as="font" type="font/woff2" crossorigin>
 
 @vite('resources/css/public.css')
 
@@ -104,7 +104,7 @@
         font-style: normal;
         font-weight: 400 700;
         font-display: swap;
-        src: url('{{ asset('fonts/material-symbols-outlined.woff2') }}') format('woff2');
+        src: url('{{ asset('fonts/material-symbols-outlined-v2.woff2') }}') format('woff2');
     }
 
     .material-symbols-outlined {

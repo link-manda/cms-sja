@@ -22,7 +22,7 @@ class PublicSeoTest extends TestCase
         $response->assertSee('<meta name="robots" content="index, follow, max-image-preview:large', false);
         $response->assertDontSee('cdn.tailwindcss.com');
         $response->assertSee('fonts/syne-latin.woff2', false);
-        $response->assertSee('fonts/material-symbols-outlined.woff2', false);
+        $response->assertSee('fonts/material-symbols-outlined-v2.woff2', false);
         $response->assertSee('<script type="application/ld+json">', false);
         $response->assertSee('"@type":["Organization","GeneralContractor"]', false);
         $response->assertSee('"@type":"WebSite"', false);

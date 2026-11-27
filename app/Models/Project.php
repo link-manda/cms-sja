@@ -73,6 +73,37 @@ class Project extends Model
     }
 
     /**
+     * Resolve the best available image for project cards.
+     *
+     * Uses a pre-generated 800px WebP when present, then falls back to the
+     * original public asset or the legacy storage path.
+     */
+    public function cardImageUrl(): string
+    {
+        $image = (string) $this->image;
+
+        if (str_starts_with($image, 'http')) {
+            return $image;
+        }
+
+        $base = preg_replace('/\.[^.]+$/', '', $image);
+
+        if (file_exists(public_path('assets/'.$base.'-card.webp'))) {
+            return asset('assets/'.$base.'-card.webp');
+        }
+
+        if (file_exists(public_path('assets/'.$image))) {
+            return asset('assets/'.$image);
+        }
+
+        if (str_starts_with($image, 'projects/')) {
+            return asset('storage/'.$image);
+        }
+
+        return asset('storage/projects/'.$image);
+    }
+
+    /**
      * Build a Google Maps deep link without requiring the Google Maps API.
      *
      * If a custom URL is provided, it wins. Otherwise coordinates are used to

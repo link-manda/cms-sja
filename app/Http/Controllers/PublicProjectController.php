@@ -36,6 +36,7 @@ class PublicProjectController extends Controller
                 'src' => $imagePath,
                 'embedUrl' => null,
                 'thumb' => $imagePath,
+                'alt' => $project->title.($project->location ? ' in '.$project->location : ''),
             ],
         ];
 
@@ -44,11 +45,12 @@ class PublicProjectController extends Controller
             $isYoutubeVideo = ($img->type === 'video' && $img->storage_disk !== 'r2');
             $allMediaItems[] = [
                 'type' => $img->type ?? 'image',
-                'src' => $isR2Video ? $img->video_stream_url : ($isYoutubeVideo ? $img->embed_url : asset('storage/'.$img->image_path)),
+                'src' => $isR2Video ? $img->video_stream_url : ($isYoutubeVideo ? $img->embed_url : $img->public_url),
                 'embedUrl' => $isYoutubeVideo ? $img->embed_url : null,
                 'videoUrl' => $isR2Video ? $img->video_stream_url : null,
                 'storageDisk' => $img->storage_disk ?? 'public',
-                'thumb' => ($img->type === 'video') ? ($img->thumbnail_url ?: $imagePath) : asset('storage/'.$img->image_path),
+                'thumb' => ($img->type === 'video') ? ($img->thumbnail_url ?: $imagePath) : ($img->public_url ?: $imagePath),
+                'alt' => $img->alt_text ?: $project->title,
             ];
         }
 

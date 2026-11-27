@@ -381,24 +381,11 @@
         @if (isset($projects) && $projects->count() > 0)
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 @foreach ($projects as $index => $project)
-                    @php
-                        $imagePath = str_starts_with($project->image, 'http')
-                            ? $project->image
-                            : (file_exists(public_path('assets/' . $project->image))
-                                ? asset('assets/' . $project->image)
-                                : (str_starts_with($project->image, 'projects/')
-                                    ? asset('storage/' . $project->image)
-                                    : asset('storage/projects/' . $project->image)));
-
-                        // Asymmetric editorial layout: card index 0 spans 2 columns on desktop if multiple projects exist
-                        $colSpan = ($index === 0 && $projects->count() >= 3) ? 'lg:col-span-2' : '';
-                    @endphp
-
                     <a href="{{ route('public.projects.show', $project->slug) }}"
-                        class="group relative overflow-hidden rounded-[2.5rem] glass-card h-[420px] sm:h-[480px] block border border-black/5 shadow-ambient hover:shadow-2xl transition-all duration-500 {{ $colSpan }}">
+                        class="group relative overflow-hidden rounded-[2.5rem] glass-card h-[420px] sm:h-[480px] block border border-black/5 shadow-ambient hover:shadow-2xl transition-all duration-500">
                         
                         <!-- Background Image with smooth hover scale -->
-                        <img src="{{ $imagePath }}" alt="{{ $project->title }}"
+                        <img src="{{ $project->cardImageUrl() }}" alt="{{ $project->title }}"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-haptic">
 
                         <!-- Multi-stop Gradient Shade -->

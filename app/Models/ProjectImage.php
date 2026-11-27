@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['project_id', 'type', 'storage_disk', 'image_path', 'video_url', 'file_size', 'mime_type'])]
+#[Fillable(['project_id', 'type', 'storage_disk', 'image_path', 'alt_text', 'video_url', 'file_size', 'mime_type'])]
 class ProjectImage extends Model
 {
     use HasFactory;
@@ -68,6 +68,26 @@ class ProjectImage extends Model
     }
 
     /**
+     * Resolve a gallery image from public assets first, then storage.
+     */
+    public function getPublicUrlAttribute(): ?string
+    {
+        if ($this->type === 'video') {
+            return $this->video_stream_url;
+        }
+
+        if (empty($this->image_path)) {
+            return null;
+        }
+
+        if (file_exists(public_path('assets/'.$this->image_path))) {
+            return asset('assets/'.$this->image_path);
+        }
+
+        return asset('storage/'.$this->image_path);
+    }
+
+    /**
      * Accessor for privacy-enhanced YouTube embed URL.
      */
     public function getEmbedUrlAttribute(): ?string
@@ -95,7 +115,7 @@ class ProjectImage extends Model
             return null;
         }
 
-        return ! empty($this->image_path) ? asset('storage/'.$this->image_path) : null;
+        return ! empty($this->image_path) ? $this->public_url : null;
     }
 
     /**

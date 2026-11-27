@@ -15,7 +15,11 @@ use App\Models\Project;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    $projects = Project::with('category')->where('status', 'Ongoing')->latest()->take(4)->get();
+    $projects = Project::with('category')
+        ->orderByRaw("CASE WHEN status = 'Ongoing' THEN 0 ELSE 1 END")
+        ->latest()
+        ->take(4)
+        ->get();
 
     return view('welcome', compact('projects'));
 });
