@@ -1,5 +1,5 @@
 {{-- Leaflet base styles + brand-specific map styling. --}}
-<link rel="stylesheet" href="{{ asset('vendor/leaflet/leaflet.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/vendor/leaflet/leaflet.css') }}">
 
 <style>
     #project-location-map {

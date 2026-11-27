@@ -1,5 +1,5 @@
 {{-- Leaflet + single project pin. Loaded only on the project detail page. --}}
-<script src="{{ asset('vendor/leaflet/leaflet.js') }}"></script>
+<script src="{{ asset('assets/vendor/leaflet/leaflet.js') }}"></script>
 <script>
     (function () {
         var mapElement = document.getElementById('project-location-map');
