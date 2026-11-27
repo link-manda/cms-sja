@@ -44,7 +44,7 @@
         'name' => 'PT Sistem Jaya Abadi',
         'url' => $siteUrl,
         'logo' => asset('assets/logo.png'),
-        'image' => asset('assets/hero_villa.png'),
+        'image' => asset('assets/hero_villa.jpg'),
         'areaServed' => [
             '@type' => 'Country',
             'name' => 'Indonesia',

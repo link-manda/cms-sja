@@ -7,7 +7,7 @@
         'seoTitle' => setting('site_title', 'Construction Company in Bali | PT Sistem Jaya Abadi'),
         'seoDescription' => setting('site_description', 'Bali-based general contractor for villa, residential, commercial, and civil construction. PT Sistem Jaya Abadi delivers design-build projects across Indonesia.'),
         'seoUrl' => url('/'),
-        'seoImage' => asset('assets/hero_villa.png'),
+        'seoImage' => asset('assets/hero_villa.jpg'),
     ])
 </head>
 

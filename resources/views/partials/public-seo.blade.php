@@ -2,7 +2,7 @@
     $seoTitle = $title ?? setting('site_title', 'Construction Company in Bali | PT Sistem Jaya Abadi');
     $seoDescription = $description ?? setting('site_description', 'Bali-based general contractor for villa, residential, commercial, and civil construction projects across Indonesia.');
     $seoUrl = $url ?? url()->current();
-    $seoImage = $image ?? asset('assets/logo.png');
+    $seoImage = $image ?? asset('assets/hero_villa.jpg');
     $seoImageAlt = $imageAlt ?? $seoTitle;
 @endphp
 

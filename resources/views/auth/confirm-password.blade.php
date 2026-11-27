@@ -110,7 +110,7 @@
         <div class="hidden lg:block lg:w-1/2 relative bg-primary overflow-hidden min-h-screen">
             <!-- Architectural Background Photo -->
             <div class="absolute inset-0">
-                <img src="{{ asset('assets/hero_villa.png') }}" alt="Architecture Showcase"
+                <img src="{{ asset('assets/hero_villa.jpg') }}" alt="Architecture Showcase"
                     class="w-full h-full object-cover opacity-75 filter contrast-105 scale-105"
                     onerror="this.src='https://placehold.co/1200x1600/11161B/FAF9F6?text=SJA+Security+Vault'">
             </div>
