@@ -343,56 +343,56 @@
                     </h3>
 
                     <div class="space-y-4 relative z-10 text-xs sm:text-sm">
-                        <div class="flex justify-between py-2 border-b border-white/5">
+                        <div class="flex items-start justify-between gap-4 py-2 border-b border-white/5">
                             <span class="text-white/50 uppercase tracking-wider font-semibold">Category</span>
-                            <span class="font-semibold text-white">{{ $project->category->name ?? 'General' }}</span>
+                            <span class="max-w-[65%] break-words text-right font-semibold text-white">{{ $project->category->name ?? 'General' }}</span>
                         </div>
 
-                        <div class="flex justify-between py-2 border-b border-white/5">
+                        <div class="flex items-start justify-between gap-4 py-2 border-b border-white/5">
                             <span class="text-white/50 uppercase tracking-wider font-semibold">Location</span>
-                            <span class="font-semibold text-white">{{ $project->location ?? 'Indonesia' }}</span>
+                            <span class="max-w-[65%] break-words text-right font-semibold text-white">{{ $project->location ?? 'Indonesia' }}</span>
                         </div>
 
                         <div class="flex justify-between py-2 border-b border-white/5 items-center">
                             <span class="text-white/50 uppercase tracking-wider font-semibold">Status</span>
-                            <span class="font-semibold flex items-center gap-1.5">
+                            <span class="flex max-w-[65%] items-center justify-end gap-1.5 text-right font-semibold">
                                 <span class="w-2 h-2 rounded-full {{ $project->status === 'Completed' ? 'bg-emerald-400' : 'bg-secondary animate-pulse' }}"></span>
                                 <span>{{ $project->status }}</span>
                             </span>
                         </div>
 
                         @if ($project->client)
-                            <div class="flex justify-between py-2 border-b border-white/5">
+                            <div class="flex items-start justify-between gap-4 py-2 border-b border-white/5">
                                 <span class="text-white/50 uppercase tracking-wider font-semibold">Client</span>
-                                <span class="font-semibold text-white">{{ $project->client }}</span>
+                                <span class="max-w-[65%] break-words text-right font-semibold text-white">{{ $project->client }}</span>
                             </div>
                         @endif
 
                         @if ($project->year)
-                            <div class="flex justify-between py-2 border-b border-white/5">
+                            <div class="flex items-start justify-between gap-4 py-2 border-b border-white/5">
                                 <span class="text-white/50 uppercase tracking-wider font-semibold">Handover Year</span>
-                                <span class="font-semibold text-white">{{ $project->year }}</span>
+                                <span class="max-w-[65%] break-words text-right font-semibold text-white">{{ $project->year }}</span>
                             </div>
                         @endif
 
                         @if ($project->building_area)
-                            <div class="flex justify-between py-2 border-b border-white/5">
+                            <div class="flex items-start justify-between gap-4 py-2 border-b border-white/5">
                                 <span class="text-white/50 uppercase tracking-wider font-semibold">Building Area</span>
-                                <span class="font-semibold text-secondary">{{ $project->building_area }}</span>
+                                <span class="max-w-[65%] break-words text-right font-semibold text-secondary">{{ $project->building_area }}</span>
                             </div>
                         @endif
 
                         @if ($project->land_area)
-                            <div class="flex justify-between py-2 border-b border-white/5">
+                            <div class="flex items-start justify-between gap-4 py-2 border-b border-white/5">
                                 <span class="text-white/50 uppercase tracking-wider font-semibold">Land Area</span>
-                                <span class="font-semibold text-secondary">{{ $project->land_area }}</span>
+                                <span class="max-w-[65%] break-words text-right font-semibold text-secondary">{{ $project->land_area }}</span>
                             </div>
                         @endif
 
                         @if ($project->execution_team)
-                            <div class="flex justify-between py-2 border-b border-white/5">
+                            <div class="flex items-start justify-between gap-4 py-2 border-b border-white/5">
                                 <span class="text-white/50 uppercase tracking-wider font-semibold">Engineering Team</span>
-                                <span class="font-semibold text-white">{{ $project->execution_team }}</span>
+                                <span class="max-w-[65%] break-words text-right font-semibold text-white">{{ $project->execution_team }}</span>
                             </div>
                         @endif
                     </div>
