@@ -15,10 +15,16 @@
 @php
     $organizationSchema = [
         '@context' => 'https://schema.org',
-        '@type' => 'Organization',
+        '@type' => ['Organization', 'GeneralContractor'],
+        '@id' => url('/').'#organization',
         'name' => 'PT Sistem Jaya Abadi',
         'url' => url('/'),
         'logo' => asset('assets/logo.png'),
+        'image' => asset('assets/hero_villa.png'),
+        'areaServed' => [
+            '@type' => 'Country',
+            'name' => 'Indonesia',
+        ],
         'description' => setting('site_description', 'Professional contractors for premium, on-time construction and engineering developments.'),
         'email' => setting('contact_email', ''),
         'address' => [

@@ -4,6 +4,10 @@
 <head>
     @include('partials.public-head', [
         'pageTitle' => setting('site_title', 'PT Sistem Jaya Abadi - Professional Contractor'),
+        'seoTitle' => setting('site_title', 'PT Sistem Jaya Abadi - Professional Contractor'),
+        'seoDescription' => setting('site_description', 'PT Sistem Jaya Abadi delivers construction, villa development, commercial building, and infrastructure works across Indonesia.'),
+        'seoUrl' => url('/'),
+        'seoImage' => asset('assets/hero_villa.png'),
     ])
 </head>
 
