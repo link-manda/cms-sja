@@ -1,6 +1,6 @@
 @php
-    $seoTitle = $title ?? setting('site_title', 'PT Sistem Jaya Abadi - Professional Contractor');
-    $seoDescription = $description ?? setting('site_description', 'Professional contractors for premium, on-time construction projects.');
+    $seoTitle = $title ?? setting('site_title', 'Construction Company in Bali | PT Sistem Jaya Abadi');
+    $seoDescription = $description ?? setting('site_description', 'Bali-based general contractor for villa, residential, commercial, and civil construction projects across Indonesia.');
     $seoUrl = $url ?? url()->current();
     $seoImage = $image ?? asset('assets/logo.png');
     $seoImageAlt = $imageAlt ?? $seoTitle;

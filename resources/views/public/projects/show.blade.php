@@ -3,8 +3,9 @@
 
 <head>
     @php
-        $seoTitle = $project->meta_title ?? $project->title . ' - Case Study | PT Sistem Jaya Abadi';
-        $seoDescription = $project->meta_description ?? Str::limit($project->description, 150);
+        $seoTitle = $project->meta_title ?? $project->title.' - Case Study | PT Sistem Jaya Abadi';
+        $seoDescription = $project->meta_description
+            ?: Str::limit(preg_replace('/\s+/', ' ', strip_tags($project->description)), 155);
         $seoImage = str_starts_with($project->image, 'http')
             ? $project->image
             : (file_exists(public_path('assets/' . $project->image))

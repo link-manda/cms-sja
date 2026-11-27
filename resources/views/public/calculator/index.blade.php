@@ -3,9 +3,9 @@
 
 <head>
     @include('partials.public-head', [
-        'pageTitle' => 'Building Price Calculator - PT Sistem Jaya Abadi',
-        'seoTitle' => 'Building Price Calculator - PT Sistem Jaya Abadi',
-        'seoDescription' => 'Estimate your building cost with PT Sistem Jaya Abadi. Select a building type to view price ranges, 2D & 3D designs, and construction process visuals.',
+        'pageTitle' => 'Construction Cost Calculator Bali | PT Sistem Jaya Abadi',
+        'seoTitle' => 'Construction Cost Calculator Bali | PT Sistem Jaya Abadi',
+        'seoDescription' => 'Estimate construction costs in Bali with PT Sistem Jaya Abadi. Compare building types, price ranges, design packages, and construction timelines.',
         'seoUrl' => route('public.calculator.index'),
     ])
 
@@ -32,7 +32,7 @@
 
             <!-- Syne Headline -->
             <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-primary tracking-tight leading-[1.1] mb-6">
-                Building Price Calculator &amp; <span class="text-gradient">Visual Estimator</span>
+                Building Cost Calculator in Bali &amp; <span class="text-gradient">Visual Estimator</span>
             </h1>
 
             <p class="text-muted text-base sm:text-lg leading-relaxed">

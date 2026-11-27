@@ -3,9 +3,9 @@
 
 <head>
     @include('partials.public-head', [
-        'pageTitle' => setting('site_title', 'PT Sistem Jaya Abadi - Professional Contractor'),
-        'seoTitle' => setting('site_title', 'PT Sistem Jaya Abadi - Professional Contractor'),
-        'seoDescription' => setting('site_description', 'PT Sistem Jaya Abadi delivers construction, villa development, commercial building, and infrastructure works across Indonesia.'),
+        'pageTitle' => setting('site_title', 'Construction Company in Bali | PT Sistem Jaya Abadi'),
+        'seoTitle' => setting('site_title', 'Construction Company in Bali | PT Sistem Jaya Abadi'),
+        'seoDescription' => setting('site_description', 'Bali-based general contractor for villa, residential, commercial, and civil construction. PT Sistem Jaya Abadi delivers design-build projects across Indonesia.'),
         'seoUrl' => url('/'),
         'seoImage' => asset('assets/hero_villa.png'),
     ])
@@ -35,7 +35,7 @@
 
                 <!-- Editorial Headline -->
                 <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-primary leading-[1.08] tracking-tight mb-6">
-                    Mastering <span class="text-gradient">Architectural Precision</span>, Delivering Lasting Legacy.
+                    Bali Construction, <span class="text-gradient">Elevated</span>: Architectural Precision &amp; Lasting Legacy.
                 </h1>
 
                 <!-- Lead Paragraph -->

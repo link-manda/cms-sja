@@ -16,7 +16,7 @@ class PublicSeoTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('<link rel="canonical" href="http://localhost:8000">', false);
-        $response->assertSee('<meta property="og:title" content="PT Sistem Jaya Abadi - Professional Contractor">', false);
+        $response->assertSee('<meta property="og:title" content="Construction Company in Bali | PT Sistem Jaya Abadi">', false);
         $response->assertSee('<meta name="twitter:card" content="summary_large_image">', false);
         $response->assertSee('<meta property="og:site_name" content="PT Sistem Jaya Abadi">', false);
         $response->assertSee('<meta name="robots" content="index, follow, max-image-preview:large', false);
@@ -32,7 +32,7 @@ class PublicSeoTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('<link rel="canonical" href="http://localhost:8000/projects">', false);
-        $response->assertSee('<meta property="og:title" content="Our Projects - PT Sistem Jaya Abadi">', false);
+        $response->assertSee('<meta property="og:title" content="Construction Projects in Bali &amp; Indonesia | PT Sistem Jaya Abadi">', false);
         $response->assertSee('<meta property="og:url" content="http://localhost:8000/projects">', false);
     }
 

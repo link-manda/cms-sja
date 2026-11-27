@@ -3,9 +3,9 @@
 
 <head>
     @include('partials.public-head', [
-        'pageTitle' => 'Our Projects - PT Sistem Jaya Abadi',
-        'seoTitle' => 'Our Projects - PT Sistem Jaya Abadi',
-        'seoDescription' => 'Explore the portfolio of PT Sistem Jaya Abadi. View our completed and ongoing construction projects across Indonesia.',
+        'pageTitle' => 'Construction Projects in Bali & Indonesia | PT Sistem Jaya Abadi',
+        'seoTitle' => 'Construction Projects in Bali & Indonesia | PT Sistem Jaya Abadi',
+        'seoDescription' => 'Explore completed and ongoing construction projects by PT Sistem Jaya Abadi — villas, commercial buildings, renovations, and civil works across Bali and Indonesia.',
         'seoUrl' => route('public.projects.index'),
     ])
 
@@ -33,7 +33,7 @@
 
             <!-- Syne Headline -->
             <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-primary tracking-tight leading-[1.1] mb-6">
-                Curated Works &amp; <span class="text-gradient">Architectural Milestones</span>
+                Construction Projects &amp; <span class="text-gradient">Architectural Milestones</span>
             </h1>
 
             <p class="text-muted text-base sm:text-lg leading-relaxed">

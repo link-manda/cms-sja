@@ -1,6 +1,6 @@
 <meta charset="utf-8" />
 <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-<title>{{ $pageTitle ?? setting('site_title', 'PT Sistem Jaya Abadi - Professional Contractor') }}</title>
+<title>{{ $pageTitle ?? setting('site_title', 'Construction Company in Bali | PT Sistem Jaya Abadi') }}</title>
 
 @include('partials.public-seo', [
     'title' => $seoTitle ?? ($pageTitle ?? null),
