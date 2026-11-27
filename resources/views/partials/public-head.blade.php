@@ -13,12 +13,36 @@
 <link rel="icon" type="image/png" href="{{ asset('assets/logo.png') }}" />
 
 @php
+    $siteUrl = rtrim(url('/'), '/');
+    $phone = preg_replace('/[^0-9+]/', '', (string) setting('contact_whatsapp', ''));
+    if (str_starts_with($phone, '0')) {
+        $phone = '+62'.substr($phone, 1);
+    } elseif (str_starts_with($phone, '62')) {
+        $phone = '+'.$phone;
+    }
+
+    $companyAddress = trim((string) setting('company_address', ''));
+    $addressSchema = [
+        '@type' => 'PostalAddress',
+        'streetAddress' => $companyAddress,
+        'addressCountry' => 'ID',
+    ];
+    if (stripos($companyAddress, 'Denpasar') !== false) {
+        $addressSchema['addressLocality'] = 'Denpasar';
+    }
+    if (stripos($companyAddress, 'Bali') !== false) {
+        $addressSchema['addressRegion'] = 'Bali';
+    }
+    if (preg_match('/\b(\d{5})\b/', $companyAddress, $postalCodeMatch)) {
+        $addressSchema['postalCode'] = $postalCodeMatch[1];
+    }
+
     $organizationSchema = [
         '@context' => 'https://schema.org',
         '@type' => ['Organization', 'GeneralContractor'],
-        '@id' => url('/').'#organization',
+        '@id' => $siteUrl.'/#organization',
         'name' => 'PT Sistem Jaya Abadi',
-        'url' => url('/'),
+        'url' => $siteUrl,
         'logo' => asset('assets/logo.png'),
         'image' => asset('assets/hero_villa.png'),
         'areaServed' => [
@@ -26,22 +50,45 @@
             'name' => 'Indonesia',
         ],
         'description' => setting('site_description', 'Professional contractors for premium, on-time construction and engineering developments.'),
-        'email' => setting('contact_email', ''),
-        'address' => [
-            '@type' => 'PostalAddress',
-            'streetAddress' => setting('company_address', ''),
-            'addressCountry' => 'ID',
-        ],
     ];
-    if (!empty(setting('contact_whatsapp'))) {
+
+    if ($companyAddress !== '') {
+        $organizationSchema['address'] = $addressSchema;
+    }
+
+    if ($email = setting('contact_email')) {
+        $organizationSchema['email'] = $email;
+    }
+
+    if ($phone) {
+        $organizationSchema['telephone'] = $phone;
         $organizationSchema['contactPoint'] = [
             '@type' => 'ContactPoint',
-            'telephone' => setting('contact_whatsapp'),
+            'telephone' => $phone,
             'contactType' => 'customer service',
         ];
     }
+
+    $sameAs = array_values(array_filter([
+        setting('social_instagram'),
+        setting('social_linkedin'),
+    ]));
+    if ($sameAs !== []) {
+        $organizationSchema['sameAs'] = $sameAs;
+    }
+
+    $websiteSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'WebSite',
+        '@id' => $siteUrl.'/#website',
+        'url' => $siteUrl,
+        'name' => 'PT Sistem Jaya Abadi',
+        'publisher' => ['@id' => $siteUrl.'/#organization'],
+        'inLanguage' => str_replace('_', '-', app()->getLocale()),
+    ];
 @endphp
 <script type="application/ld+json">{!! json_encode($organizationSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+<script type="application/ld+json">{!! json_encode($websiteSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 
 <!-- Google Fonts Preconnect & High-End Typography Pairing -->
 <link rel="preconnect" href="https://fonts.googleapis.com">

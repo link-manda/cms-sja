@@ -60,6 +60,7 @@ class DashboardTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('Total Projects');
         $response->assertSee('0');
-        $response->assertSee('0%'); // SEO Percentage is 0
+        $response->assertSee('No projects yet');
+        $response->assertSee('Add a project to start building indexable portfolio pages.');
     }
 }

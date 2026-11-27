@@ -18,8 +18,12 @@ class PublicSeoTest extends TestCase
         $response->assertSee('<link rel="canonical" href="http://localhost:8000">', false);
         $response->assertSee('<meta property="og:title" content="PT Sistem Jaya Abadi - Professional Contractor">', false);
         $response->assertSee('<meta name="twitter:card" content="summary_large_image">', false);
+        $response->assertSee('<meta property="og:site_name" content="PT Sistem Jaya Abadi">', false);
+        $response->assertSee('<meta name="robots" content="index, follow, max-image-preview:large', false);
         $response->assertSee('<script type="application/ld+json">', false);
         $response->assertSee('"@type":["Organization","GeneralContractor"]', false);
+        $response->assertSee('"@type":"WebSite"', false);
+        $response->assertSee('"@id":"http://localhost:8000/#organization"', false);
     }
 
     public function test_projects_index_has_public_seo_tags(): void

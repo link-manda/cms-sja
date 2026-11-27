@@ -161,27 +161,42 @@
                 </div>
             </div>
 
-            <!-- SEO Health Card -->
+            <!-- On-Page SEO Health Card -->
             <div class="card">
                 <div class="card-header">
-                    <h6 class="card-title text-base font-semibold text-default-800">Google SEO Coverage</h6>
+                    <h6 class="card-title text-base font-semibold text-default-800">On-Page SEO Coverage</h6>
                 </div>
                 <div class="card-body">
                     <div class="flex flex-col items-center py-4">
-                        <!-- Simple Progress Ring / Stats -->
-                        <div class="relative flex items-center justify-center size-28 mb-4">
-                            <svg class="size-full transform -rotate-90" viewBox="0 0 36 36">
-                                <path class="text-default-150" stroke-width="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                                <path class="text-primary" stroke-width="3" stroke-dasharray="{{ $seoPercentage }}, 100" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                            </svg>
-                            <span class="absolute text-xl font-bold text-default-900">{{ $seoPercentage }}%</span>
-                        </div>
-                        <div class="text-center">
-                            <p class="text-sm font-semibold text-default-800">SEO Health Index</p>
-                            <p class="text-xs text-default-500 mt-1 leading-normal max-w-[220px] mx-auto">
-                                Percentage of projects equipped with Meta Title & Meta Description tags.
-                            </p>
-                        </div>
+                        @if ($totalProjects > 0)
+                            <!-- Simple Progress Ring / Stats -->
+                            <div class="relative flex items-center justify-center size-28 mb-4">
+                                <svg class="size-full transform -rotate-90" viewBox="0 0 36 36">
+                                    <path class="text-default-150" stroke-width="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    <path class="text-primary" stroke-width="3" stroke-dasharray="{{ $seoPercentage }}, 100" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                </svg>
+                                <span class="absolute text-xl font-bold text-default-900">{{ $seoPercentage }}%</span>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-sm font-semibold text-default-800">Projects with Meta Tags</p>
+                                <p class="text-xs text-default-500 mt-1 leading-normal max-w-[240px] mx-auto">
+                                    {{ $seoOptimizedCount }} of {{ $totalProjects }} projects have both a meta title and meta description.
+                                </p>
+                            </div>
+                        @else
+                            <div class="text-center py-6">
+                                <div class="inline-flex items-center justify-center size-12 rounded-full bg-default-100 text-default-500 mb-3">
+                                    <i class="size-6" data-lucide="search-x"></i>
+                                </div>
+                                <p class="text-sm font-semibold text-default-800">No projects yet</p>
+                                <p class="text-xs text-default-500 mt-1 leading-normal max-w-[240px] mx-auto">
+                                    Add a project to start building indexable portfolio pages.
+                                </p>
+                            </div>
+                        @endif
+                        <p class="text-[11px] text-default-400 mt-4 text-center max-w-[260px] leading-relaxed">
+                            This measures on-page metadata only. Use Google Search Console for impressions, clicks, and indexing.
+                        </p>
                     </div>
                 </div>
             </div>

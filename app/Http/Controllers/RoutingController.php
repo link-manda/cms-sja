@@ -51,6 +51,7 @@ class RoutingController extends Controller
             'completedPercentage',
             'ongoingPercentage',
             'recentProjects',
+            'seoOptimizedCount',
             'seoPercentage',
             'r2Storage'
         ));
