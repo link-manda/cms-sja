@@ -79,7 +79,7 @@
             <!-- 3. Dynamic Calculation Workspace (Hidden until user selects) -->
             <div id="calc-result" class="hidden space-y-10">
                 <!-- Live Price Range Banner -->
-                <div class="rounded-[2.5rem] bg-gradient-to-br from-primary via-[#161D24] to-primary p-8 sm:p-12 text-white shadow-2xl border border-white/10 relative overflow-hidden text-center">
+                <div class="rounded-[2.5rem] bg-linear-to-br from-primary via-[#161D24] to-primary p-8 sm:p-12 text-white shadow-2xl border border-white/10 relative overflow-hidden text-center">
                     <!-- Ambient Glow Blur -->
                     <div class="absolute -right-20 -top-20 w-80 h-80 bg-secondary/20 blur-3xl rounded-full pointer-events-none"></div>
                     <div class="absolute -left-20 -bottom-20 w-80 h-80 bg-emerald-500/15 blur-3xl rounded-full pointer-events-none"></div>

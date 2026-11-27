@@ -148,7 +148,7 @@
                         onerror="this.src='https://placehold.co/800x600/11161B/FAF9F6?text=Architectural+Case+Study'">
 
                     <!-- Multi-stop Gradient Overlay -->
-                    <div class="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-300"></div>
+                    <div class="absolute inset-0 bg-linear-to-t from-primary/95 via-primary/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-300"></div>
 
                     <!-- Top Meta Badges -->
                     <div class="absolute top-6 inset-x-6 flex items-center justify-between z-10">

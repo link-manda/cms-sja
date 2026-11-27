@@ -5,7 +5,7 @@
             <!-- Brand Identity -->
             <a href="{{ url('/') }}" class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-xl">
                 <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center p-1.5 shadow-sm border border-black/5 group-hover:shadow-md group-hover:scale-105 transition-all duration-300">
-                    <img src="{{ asset('assets/logo.png') }}" alt="PT Sistem Jaya Abadi Logo" class="w-full h-full object-contain"
+                    <img src="{{ asset('assets/logo-256.png') }}" alt="PT Sistem Jaya Abadi Logo" class="w-full h-full object-contain"
                         onerror="this.src='https://ui-avatars.com/api/?name=SJA&background=11161B&color=FAF9F6'">
                 </div>
                 <div class="flex flex-col">

@@ -1,6 +1,5 @@
 {{-- Leaflet + single project pin. Loaded only on the project detail page. --}}
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-    integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin=""></script>
+<script src="{{ asset('vendor/leaflet/leaflet.js') }}"></script>
 <script>
     (function () {
         var mapElement = document.getElementById('project-location-map');

@@ -194,7 +194,7 @@
                 </div>
 
                 <!-- Gradient Overlay -->
-                <div id="cinema-gradient" class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60 pointer-events-none"></div>
+                <div id="cinema-gradient" class="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent opacity-60 pointer-events-none"></div>
 
                 <!-- Status Pill on Cinema Frame -->
                 <div class="absolute top-6 right-6 glass-card px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase border border-white/40 shadow-sm z-20 pointer-events-none {{ $project->status === 'Completed' ? 'text-emerald-400' : 'text-secondary' }}">
@@ -227,7 +227,7 @@
                 <div class="flex gap-4 overflow-x-auto py-4 scrollbar-none mt-4 snap-x">
                     @foreach ($allMediaItems as $index => $item)
                         <button onclick="setImage({{ $index }})" id="thumb-{{ $index }}"
-                            class="carousel-thumb snap-start relative flex-shrink-0 w-28 h-20 md:w-36 md:h-24 rounded-2xl overflow-hidden border-2 {{ $index === 0 ? 'border-secondary opacity-100 scale-100 shadow-md' : 'border-transparent opacity-50 hover:opacity-100 scale-95 hover:scale-100' }} transition-all duration-300 cursor-pointer">
+                            class="carousel-thumb snap-start relative shrink-0 w-28 h-20 md:w-36 md:h-24 rounded-2xl overflow-hidden border-2 {{ $index === 0 ? 'border-secondary opacity-100 scale-100 shadow-md' : 'border-transparent opacity-50 hover:opacity-100 scale-95 hover:scale-100' }} transition-all duration-300 cursor-pointer">
                             <img src="{{ $item['thumb'] }}" class="w-full h-full object-cover"
                                 alt="{{ $project->title }} preview {{ $index + 1 }}" loading="lazy" decoding="async">
                             @if ($item['type'] === 'video')
@@ -286,7 +286,7 @@
                             default => 'Hello PT Sistem Jaya Abadi, I am interested in the property for ' . $project->title,
                         };
                     @endphp
-                    <div class="glass-card rounded-[2rem] p-8 sm:p-10 border border-emerald-500/20 shadow-2xl relative overflow-hidden bg-gradient-to-br from-white via-white to-emerald-50/30">
+                    <div class="glass-card rounded-[2rem] p-8 sm:p-10 border border-emerald-500/20 shadow-2xl relative overflow-hidden bg-linear-to-br from-white via-white to-emerald-50/30">
                         <div class="flex items-start gap-4 mb-6">
                             <div class="w-12 h-12 bg-emerald-500 text-white rounded-2xl flex items-center justify-center shadow-sm shrink-0">
                                 <span class="material-symbols-outlined text-2xl">real_estate_agent</span>
@@ -454,7 +454,7 @@
                             <img src="{{ $relImgPath }}" alt="{{ $relProject->title }}"
                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-haptic">
                             
-                            <div class="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+                            <div class="absolute inset-0 bg-linear-to-t from-primary/95 via-primary/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
 
                             <div class="absolute top-4 right-4 z-10">
                                 <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest backdrop-blur-md text-white {{ $relProject->status === 'Completed' ? 'bg-emerald-500/80' : 'bg-secondary/80' }}">

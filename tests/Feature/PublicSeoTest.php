@@ -20,6 +20,9 @@ class PublicSeoTest extends TestCase
         $response->assertSee('<meta name="twitter:card" content="summary_large_image">', false);
         $response->assertSee('<meta property="og:site_name" content="PT Sistem Jaya Abadi">', false);
         $response->assertSee('<meta name="robots" content="index, follow, max-image-preview:large', false);
+        $response->assertDontSee('cdn.tailwindcss.com');
+        $response->assertSee('fonts/syne-latin.woff2', false);
+        $response->assertSee('fonts/material-symbols-outlined.woff2', false);
         $response->assertSee('<script type="application/ld+json">', false);
         $response->assertSee('"@type":["Organization","GeneralContractor"]', false);
         $response->assertSee('"@type":"WebSite"', false);

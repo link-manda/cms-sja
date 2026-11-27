@@ -20,7 +20,7 @@
             <div class="flex items-center justify-between">
                 <a href="/" class="flex items-center gap-3 group">
                     <div class="w-11 h-11 bg-white rounded-2xl flex items-center justify-center p-2 shadow-ambient border border-black/5 group-hover:scale-105 transition-transform duration-300">
-                        <img alt="SJA Logo" class="w-full h-full object-contain" src="{{ asset('assets/logo.png') }}"
+                        <img alt="SJA Logo" class="w-full h-full object-contain" src="{{ asset('assets/logo-256.png') }}"
                             onerror="this.src='https://ui-avatars.com/api/?name=SJA&background=11161B&color=FAF9F6'"/>
                     </div>
                     <div class="flex flex-col">
@@ -80,7 +80,7 @@
                         <div class="relative flex items-center">
                             <span class="material-symbols-outlined absolute left-4 text-muted text-lg pointer-events-none">mail</span>
                             <input class="w-full bg-white border {{ $errors->has('email') ? 'border-secondary focus:ring-secondary focus:border-secondary' : 'border-black/10 focus:ring-secondary focus:border-secondary' }} text-primary text-xs sm:text-sm font-medium rounded-xl py-3.5 pl-11 pr-4 focus:outline-none focus:ring-2 focus:ring-secondary/20 shadow-sm transition-all placeholder:text-muted/60"
-                                   id="email" name="email" value="{{ old('email') }}" placeholder="admin@sistemjayaabadi.biz.id" type="email" required autofocus autocomplete="username"/>
+                                   id="email" name="email" value="{{ old('email') }}" placeholder="admin@sistemjayaabadi.com" type="email" required autofocus autocomplete="username"/>
                         </div>
                     </div>
 

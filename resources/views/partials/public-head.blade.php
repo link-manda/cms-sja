@@ -10,7 +10,7 @@
     'type' => $seoType ?? 'website',
 ])
 
-<link rel="icon" type="image/png" href="{{ asset('assets/logo.png') }}" />
+<link rel="icon" type="image/png" href="{{ asset('assets/logo-256.png') }}" />
 
 @php
     $siteUrl = rtrim(url('/'), '/');
@@ -43,7 +43,7 @@
         '@id' => $siteUrl.'/#organization',
         'name' => 'PT Sistem Jaya Abadi',
         'url' => $siteUrl,
-        'logo' => asset('assets/logo.png'),
+        'logo' => asset('assets/logo-256.png'),
         'image' => asset('assets/hero_villa.jpg'),
         'areaServed' => [
             '@type' => 'Country',
@@ -90,73 +90,40 @@
 <script type="application/ld+json">{!! json_encode($organizationSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 <script type="application/ld+json">{!! json_encode($websiteSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 
-<!-- Google Fonts Preconnect & High-End Typography Pairing -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+<!-- Self-hosted fonts: eliminate third-party render-blocking requests. -->
+<link rel="preload" href="{{ asset('fonts/syne-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ asset('fonts/plus-jakarta-sans-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ asset('fonts/material-symbols-outlined.woff2') }}" as="font" type="font/woff2" crossorigin>
 
-<!-- Tailwind CSS with Architectural Editorial Luxury Design Tokens -->
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script>
-    tailwind.config = {
-        theme: {
-            extend: {
-                colors: {
-                    background: "#FAF9F6", // Architectural Warm Limestone Cream
-                    surface: "#FFFFFF",
-                    "surface-alt": "#F4F2ED",
-                    "surface-dark": "#11161B", // Deep Obsidian Charcoal
-                    primary: "#11161B",
-                    "primary-light": "#242E38",
-                    secondary: "#D9531E", // Architectural Terracotta / Refined Copper
-                    "secondary-hover": "#B84314",
-                    "accent-emerald": "#0D5C3A",
-                    "accent-sage": "#5A7364",
-                    muted: "#5C6B7A",
-                    "muted-light": "#8E9EAB",
-                    "hairline": "rgba(17, 22, 27, 0.08)",
-                    "hairline-dark": "rgba(255, 255, 255, 0.12)",
-                    "glass-bg": "rgba(255, 255, 255, 0.82)",
-                    "glass-border": "rgba(255, 255, 255, 0.6)",
-                },
-                fontFamily: {
-                    sans: ["'Plus Jakarta Sans'", "system-ui", "-apple-system", "sans-serif"],
-                    display: ["'Syne'", "'Plus Jakarta Sans'", "sans-serif"],
-                    mono: ["'JetBrains Mono'", "monospace"],
-                },
-                boxShadow: {
-                    glass: "0 12px 36px 0 rgba(17, 22, 27, 0.06)",
-                    glow: "0 0 24px rgba(217, 83, 30, 0.25)",
-                    ambient: "0 20px 48px -12px rgba(17, 22, 27, 0.06), 0 0 1px 1px rgba(17, 22, 27, 0.04)",
-                    "ambient-lg": "0 32px 64px -16px rgba(17, 22, 27, 0.08), 0 0 1px 1px rgba(17, 22, 27, 0.05)",
-                    "double-bezel": "0 0 0 1px rgba(17, 22, 27, 0.06), 0 8px 24px -4px rgba(17, 22, 27, 0.06)",
-                    "inner-highlight": "inset 0 1px 1px rgba(255, 255, 255, 0.8)",
-                },
-                transitionTimingFunction: {
-                    'haptic': 'cubic-bezier(0.16, 1, 0.3, 1)',
-                    'spring': 'cubic-bezier(0.32, 0.72, 0, 1)',
-                },
-                animation: {
-                    'float-slow': 'floatSlow 7s cubic-bezier(0.45, 0, 0.55, 1) infinite',
-                    'reveal-up': 'revealUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-                },
-                keyframes: {
-                    floatSlow: {
-                        '0%, 100%': { transform: 'translateY(0)' },
-                        '50%': { transform: 'translateY(-12px)' },
-                    },
-                    revealUp: {
-                        '0%': { opacity: '0', transform: 'translateY(28px)' },
-                        '100%': { opacity: '1', transform: 'translateY(0)' },
-                    }
-                }
-            }
-        }
-    }
-</script>
+@vite('resources/css/public.css')
 
 <style>
+    /* Self-hosted Material Symbols subset (only icons used by public pages). */
+    @font-face {
+        font-family: 'Material Symbols Outlined';
+        font-style: normal;
+        font-weight: 400 700;
+        font-display: swap;
+        src: url('{{ asset('fonts/material-symbols-outlined.woff2') }}') format('woff2');
+    }
+
+    .material-symbols-outlined {
+        font-family: 'Material Symbols Outlined';
+        font-weight: normal;
+        font-style: normal;
+        font-size: 24px;
+        line-height: 1;
+        letter-spacing: normal;
+        text-transform: none;
+        display: inline-block;
+        white-space: nowrap;
+        word-wrap: normal;
+        direction: ltr;
+        -webkit-font-feature-settings: 'liga';
+        -webkit-font-smoothing: antialiased;
+        font-variation-settings: 'FILL' 0, 'GRAD' 0, 'opsz' 24;
+    }
+
     /* Architectural Base Foundations */
     :root {
         --color-bg: #FAF9F6;

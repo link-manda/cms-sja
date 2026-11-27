@@ -10,7 +10,7 @@
             <div class="lg:col-span-2 space-y-6">
                 <a href="{{ url('/') }}" class="flex items-center gap-3.5 group">
                     <div class="w-11 h-11 bg-white rounded-xl flex items-center justify-center p-2 shadow-sm border border-white/10 group-hover:scale-105 transition-transform duration-300">
-                        <img src="{{ asset('assets/logo.png') }}" alt="PT Sistem Jaya Abadi" class="w-full h-full object-contain"
+                        <img src="{{ asset('assets/logo-256.png') }}" alt="PT Sistem Jaya Abadi" class="w-full h-full object-contain"
                             onerror="this.src='https://ui-avatars.com/api/?name=SJA&background=11161B&color=FAF9F6'">
                     </div>
                     <div class="flex flex-col">

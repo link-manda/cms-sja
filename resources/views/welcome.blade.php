@@ -9,6 +9,11 @@
         'seoUrl' => url('/'),
         'seoImage' => asset('assets/hero_villa.jpg'),
     ])
+
+    <link rel="preload" as="image" type="image/avif"
+        href="{{ asset('assets/hero-bali-villa-1200.avif') }}"
+        imagesrcset="{{ asset('assets/hero-bali-villa-800.avif') }} 800w, {{ asset('assets/hero-bali-villa-1200.avif') }} 1200w"
+        imagesizes="(min-width: 1024px) 480px, 100vw" fetchpriority="high">
 </head>
 
 <body
@@ -85,12 +90,21 @@
                 <!-- Outer Glass Showcase Frame -->
                 <div class="relative rounded-[2.5rem] overflow-hidden glass-card p-2.5 shadow-2xl border border-white/80 group">
                     <div class="aspect-[4/5] w-full rounded-[2rem] overflow-hidden relative bg-primary">
-                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop"
-                            alt="Modern Architectural Engineering"
-                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-haptic">
+                        <picture>
+                            <source type="image/avif"
+                                srcset="{{ asset('assets/hero-bali-villa-800.avif') }} 800w, {{ asset('assets/hero-bali-villa-1200.avif') }} 1200w"
+                                sizes="(min-width: 1024px) 480px, 100vw">
+                            <source type="image/webp"
+                                srcset="{{ asset('assets/hero-bali-villa-800.webp') }} 800w, {{ asset('assets/hero-bali-villa-1200.webp') }} 1200w"
+                                sizes="(min-width: 1024px) 480px, 100vw">
+                            <img src="{{ asset('assets/hero-bali-villa-1200.jpg') }}"
+                                alt="Modern villa construction project in Bali by PT Sistem Jaya Abadi"
+                                width="1200" height="800" fetchpriority="high" decoding="async"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-haptic">
+                        </picture>
                         
                         <!-- Subtle Gradient Overlay -->
-                        <div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent"></div>
+                        <div class="absolute inset-0 bg-linear-to-t from-primary/80 via-primary/20 to-transparent"></div>
 
                         <!-- Inner Floating Tag -->
                         <div class="absolute bottom-6 left-6 right-6 text-white">
@@ -388,7 +402,7 @@
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-haptic">
 
                         <!-- Multi-stop Gradient Shade -->
-                        <div class="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-300"></div>
+                        <div class="absolute inset-0 bg-linear-to-t from-primary/95 via-primary/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-300"></div>
 
                         <!-- Top Status & Category Badges -->
                         <div class="absolute top-6 inset-x-6 flex items-center justify-between z-10">
@@ -440,7 +454,7 @@
 
     <!-- 5. Interactive Price Calculator Teaser Card (High-Conversion Bento) -->
     <section class="py-12 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative z-10">
-        <div class="rounded-[2.5rem] bg-gradient-to-br from-primary via-[#161D24] to-primary p-8 sm:p-12 lg:p-16 text-white relative overflow-hidden shadow-2xl border border-white/10">
+        <div class="rounded-[2.5rem] bg-linear-to-br from-primary via-[#161D24] to-primary p-8 sm:p-12 lg:p-16 text-white relative overflow-hidden shadow-2xl border border-white/10">
             <!-- Ambient Glow Mesh in Card -->
             <div class="absolute -right-20 -bottom-20 w-96 h-96 rounded-full bg-secondary/20 blur-3xl pointer-events-none"></div>
             <div class="absolute -left-20 -top-20 w-96 h-96 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
