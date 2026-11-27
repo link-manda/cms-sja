@@ -1,5 +1,4 @@
-{{-- Leaflet + single project pin. Loaded only on the project detail page. --}}
-<script src="{{ asset('assets/maps/leaflet/leaflet.js') }}"></script>
+{{-- Leaflet + single project pin. The library is fetched only when the map is near the viewport. --}}
 <script>
     (function () {
         var mapElement = document.getElementById('project-location-map');
@@ -8,16 +7,16 @@
             return;
         }
 
-        if (typeof L === 'undefined') {
-            mapElement.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;padding:1rem;text-align:center;color:#5C6B7A;font-size:12px;">Interactive map is unavailable. Use the Visit Location button below.</div>';
-            return;
-        }
-
+        var leafletUrl = @json(asset('assets/maps/leaflet/leaflet.js'));
         var latitude = Number.parseFloat(mapElement.dataset.latitude);
         var longitude = Number.parseFloat(mapElement.dataset.longitude);
 
         if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) {
             return;
+        }
+
+        function showFallback() {
+            mapElement.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;padding:1rem;text-align:center;color:#5C6B7A;font-size:12px;">Interactive map is unavailable. Use the Visit Location button below.</div>';
         }
 
         function initMap() {
@@ -83,17 +82,31 @@
             }, 200);
         }
 
+        function loadLeaflet(callback) {
+            if (window.L) {
+                callback();
+                return;
+            }
+
+            var script = document.createElement('script');
+            script.src = leafletUrl;
+            script.async = true;
+            script.onload = callback;
+            script.onerror = showFallback;
+            document.head.appendChild(script);
+        }
+
         if ('IntersectionObserver' in window) {
             var observer = new IntersectionObserver(function (entries) {
                 if (entries.some(function (entry) { return entry.isIntersecting; })) {
                     observer.disconnect();
-                    initMap();
+                    loadLeaflet(initMap);
                 }
             }, { rootMargin: '200px' });
 
             observer.observe(mapElement);
         } else {
-            initMap();
+            loadLeaflet(initMap);
         }
     })();
 </script>

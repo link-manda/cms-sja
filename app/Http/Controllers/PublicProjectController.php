@@ -22,20 +22,15 @@ class PublicProjectController extends Controller
             ->take(3)
             ->get();
 
-        $imagePath = str_starts_with($project->image, 'http')
-            ? $project->image
-            : (file_exists(public_path('assets/'.$project->image))
-                ? asset('assets/'.$project->image)
-                : (str_starts_with($project->image, 'projects/')
-                    ? asset('storage/'.$project->image)
-                    : asset('storage/projects/'.$project->image)));
+        $imagePath = $project->heroImageUrl();
 
         $allMediaItems = [
             [
                 'type' => 'image',
                 'src' => $imagePath,
+                'srcset' => $project->heroSrcset(),
                 'embedUrl' => null,
-                'thumb' => $imagePath,
+                'thumb' => $project->cardImageUrl(),
                 'alt' => $project->title.($project->location ? ' in '.$project->location : ''),
             ],
         ];
@@ -49,7 +44,7 @@ class PublicProjectController extends Controller
                 'embedUrl' => $isYoutubeVideo ? $img->embed_url : null,
                 'videoUrl' => $isR2Video ? $img->video_stream_url : null,
                 'storageDisk' => $img->storage_disk ?? 'public',
-                'thumb' => ($img->type === 'video') ? ($img->thumbnail_url ?: $imagePath) : ($img->public_url ?: $imagePath),
+                'thumb' => ($img->type === 'video') ? ($img->thumbnail_url ?: $imagePath) : ($img->thumb_url ?: $imagePath),
                 'alt' => $img->alt_text ?: $project->title,
             ];
         }

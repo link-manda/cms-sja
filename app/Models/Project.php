@@ -73,6 +73,62 @@ class Project extends Model
     }
 
     /**
+     * Resolve the best available hero image for the project detail page.
+     *
+     * Falls back to the original public asset or legacy storage path when no
+     * WebP variant has been generated.
+     */
+    public function heroImageUrl(): string
+    {
+        $image = (string) $this->image;
+
+        if (str_starts_with($image, 'http')) {
+            return $image;
+        }
+
+        $base = preg_replace('/\.[^.]+$/', '', $image);
+
+        if (file_exists(public_path('assets/'.$base.'.webp'))) {
+            return asset('assets/'.$base.'.webp');
+        }
+
+        if (file_exists(public_path('assets/'.$image))) {
+            return asset('assets/'.$image);
+        }
+
+        if (str_starts_with($image, 'projects/')) {
+            return asset('storage/'.$image);
+        }
+
+        return asset('storage/projects/'.$image);
+    }
+
+    /**
+     * Responsive srcset for the detail-page hero image.
+     */
+    public function heroSrcset(): ?string
+    {
+        $image = (string) $this->image;
+
+        if (str_starts_with($image, 'http')) {
+            return null;
+        }
+
+        $base = preg_replace('/\.[^.]+$/', '', $image);
+        $candidates = [];
+
+        foreach ([480 => '-480.webp', 800 => '-card.webp', 1400 => '.webp'] as $width => $suffix) {
+            $path = 'assets/'.$base.$suffix;
+
+            if (file_exists(public_path($path))) {
+                $candidates[] = asset($path).' '.$width.'w';
+            }
+        }
+
+        return $candidates === [] ? null : implode(', ', $candidates);
+    }
+
+    /**
      * Resolve the best available image for project cards.
      *
      * Uses a pre-generated 800px WebP when present, then falls back to the

@@ -23,6 +23,9 @@
         'seoType' => 'article',
     ])
 
+    <link rel="preload" as="image" href="{{ $project->cardImageUrl() }}" media="(max-width: 767px)" fetchpriority="high">
+    <link rel="preload" as="image" href="{{ $project->heroImageUrl() }}" media="(min-width: 768px)" fetchpriority="high">
+
     @if ($project->latitude !== null && $project->longitude !== null)
         @include('partials.project-map-style')
 
@@ -99,7 +102,7 @@
         </div>
 
         <!-- Case Study Header Banner -->
-        <div class="max-w-4xl mb-12 animate-reveal-up" style="animation-delay: 80ms;">
+        <div class="max-w-4xl mb-12">
             <div class="flex items-center gap-3 mb-4 flex-wrap">
                 <span class="px-3.5 py-1.5 rounded-full bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-widest border border-primary/10">
                     {{ $project->category->name ?? 'General Contractor' }}
@@ -125,20 +128,15 @@
 
         @php
             if (!isset($allMediaItems)) {
-                $imagePath = str_starts_with($project->image, 'http')
-                    ? $project->image
-                    : (file_exists(public_path('assets/' . $project->image))
-                        ? asset('assets/' . $project->image)
-                        : (str_starts_with($project->image, 'projects/')
-                            ? asset('storage/' . $project->image)
-                            : asset('storage/projects/' . $project->image)));
+                $imagePath = $project->heroImageUrl();
 
                 $allMediaItems = [
                     [
                         'type' => 'image',
                         'src' => $imagePath,
+                        'srcset' => $project->heroSrcset(),
                         'embedUrl' => null,
-                        'thumb' => $imagePath,
+                        'thumb' => $project->cardImageUrl(),
                         'alt' => $project->title.($project->location ? ' in '.$project->location : ''),
                     ],
                 ];
@@ -153,7 +151,7 @@
                             'embedUrl' => $isYoutubeVideo ? $img->embed_url : null,
                             'videoUrl' => $isR2Video ? $img->video_stream_url : null,
                             'storageDisk' => $img->storage_disk ?? 'public',
-                            'thumb' => ($img->type === 'video') ? ($img->thumbnail_url ?: $imagePath) : ($img->public_url ?: $imagePath),
+                            'thumb' => ($img->type === 'video') ? ($img->thumbnail_url ?: $imagePath) : ($img->thumb_url ?: $imagePath),
                             'alt' => $img->alt_text ?: $project->title,
                         ];
                     }
@@ -162,7 +160,7 @@
         @endphp
 
         <!-- 2. Master Gallery Carousel & Cinema Display -->
-        <div class="mb-16 animate-reveal-up" style="animation-delay: 150ms;" id="project-carousel"
+        <div class="mb-16" id="project-carousel"
             data-media="{{ json_encode($allMediaItems, JSON_UNESCAPED_SLASHES) }}"
             data-images="{{ json_encode(array_column($allMediaItems, 'src'), JSON_UNESCAPED_SLASHES) }}">
             
@@ -171,8 +169,9 @@
                 
                 <!-- Main Image Element -->
                 <img id="main-carousel-img" src="{{ $allMediaItems[0]['src'] }}" alt="{{ $allMediaItems[0]['alt'] ?? $project->title }}"
+                    @if (!empty($allMediaItems[0]['srcset'])) srcset="{{ $allMediaItems[0]['srcset'] }}" sizes="(min-width: 1024px) 1200px, 100vw" @endif
                     class="w-full h-full object-cover transition-transform duration-700 ease-haptic cursor-pointer"
-                    onclick="openLightbox(currentImageIndex)" decoding="async">
+                    onclick="openLightbox(currentImageIndex)" decoding="async" fetchpriority="high">
 
                 <!-- Main Video Element Container -->
                 <div id="main-video-container" class="hidden absolute inset-0 w-full h-full flex items-center justify-center bg-neutral-950 p-4 sm:p-8">
@@ -442,18 +441,9 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                     @foreach ($relatedProjects as $relProject)
-                        @php
-                            $relImgPath = str_starts_with($relProject->image, 'http')
-                                ? $relProject->image
-                                : (file_exists(public_path('assets/' . $relProject->image))
-                                    ? asset('assets/' . $relProject->image)
-                                    : (str_starts_with($relProject->image, 'projects/')
-                                        ? asset('storage/' . $relProject->image)
-                                        : asset('storage/projects/' . $relProject->image)));
-                        @endphp
                         <a href="{{ route('public.projects.show', $relProject->slug) }}"
                             class="group relative overflow-hidden rounded-[2rem] glass-card h-[380px] block border border-black/5 shadow-ambient hover:shadow-2xl transition-all duration-500">
-                            <img src="{{ $relImgPath }}" alt="{{ $relProject->title }}"
+                            <img src="{{ $relProject->cardImageUrl() }}" alt="{{ $relProject->title }}"
                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-haptic">
                             
                             <div class="absolute inset-0 bg-linear-to-t from-primary/95 via-primary/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>

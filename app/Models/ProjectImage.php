@@ -88,6 +88,28 @@ class ProjectImage extends Model
     }
 
     /**
+     * Resolve a small gallery thumbnail when one has been generated.
+     */
+    public function getThumbUrlAttribute(): ?string
+    {
+        if ($this->type === 'video') {
+            return $this->thumbnail_url;
+        }
+
+        if (empty($this->image_path)) {
+            return null;
+        }
+
+        $thumb = preg_replace('/\.(webp|jpe?g|png)$/i', '-thumb.$1', $this->image_path);
+
+        if (file_exists(public_path('assets/'.$thumb))) {
+            return asset('assets/'.$thumb);
+        }
+
+        return $this->public_url;
+    }
+
+    /**
      * Accessor for privacy-enhanced YouTube embed URL.
      */
     public function getEmbedUrlAttribute(): ?string
