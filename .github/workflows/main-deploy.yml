@@ -1,242 +1,173 @@
-name: Deploy Web CMS ke ZenHosta
+# Required GitHub Actions secrets (prefer environment "production"):
+#   DEPLOY_FTP_HOST      = sgz30.cloudhost.id
+#   DEPLOY_FTP_USER      = sistemja
+#   DEPLOY_FTP_PASSWORD  = hosting/FTP password
+#
+# Server prerequisites (already installed on SGZ30):
+#   /home/sistemja/deploy-runner.sh  (cron every minute)
+#   /home/sistemja/composer.phar
+#   /home/sistemja/deploy/           (FTPS upload target)
+#
+# The runner handles composer install, migrations, config/view caches and
+# queue restart. FTPS is required; do not switch these URLs to plain FTP.
+
+name: CI/CD - CMS SJA
 
 on:
+  pull_request:
   push:
     branches:
       - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cms-sja-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  web-deploy:
-    name: 🎉 Deploy via SSH
+  tests:
+    name: Tests (PHP 8.4)
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-    - name: 🚚 Get latest code
-      uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-    - name: 🛠️ Setup PHP
-      uses: shivammathur/setup-php@v2
-      with:
-        php-version: '8.3'
+      - name: Setup PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, pdo_sqlite, sqlite3, fileinfo, intl, gd, bcmath, zip, curl, openssl, xml, ctype, json, tokenizer
+          coverage: none
 
-    - name: 📦 Cache Composer dependencies
-      uses: actions/cache@v4
-      with:
-        path: vendor
-        key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
-        restore-keys: ${{ runner.os }}-composer-
+      - name: Cache Composer
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/composer
+          key: ${{ runner.os }}-php84-composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-php84-composer-
 
-    - name: 📦 Install Composer Dependencies
-      run: composer install -q --no-ansi --no-interaction --no-progress --prefer-dist --optimize-autoloader --no-dev
+      - name: Install Composer dependencies
+        run: composer install --prefer-dist --no-interaction --no-progress
 
-    - name: 🟢 Setup Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: '20'
+      - name: Prepare test environment
+        run: |
+          cp .env.example .env
+          sed -i 's#^APP_URL=.*#APP_URL=http://localhost:8000#' .env
+          php artisan key:generate --ansi
 
-    - name: 🟢 Cache npm dependencies
-      uses: actions/cache@v4
-      with:
-        path: ~/.npm
-        key: ${{ runner.os }}-npm-${{ hashFiles('**/package-lock.json') }}
-        restore-keys: ${{ runner.os }}-npm-
+      - name: Run tests
+        run: php artisan test
 
-    - name: 🏗️ Build Frontend Assets (Tailwind/Vite)
-      run: |
-        npm install
-        npm run build
+  deploy:
+    name: Build and deploy to IDCloudHost
+    needs: tests
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: production
+      url: https://sistemjayaabadi.com
+    concurrency:
+      group: cms-sja-production-deploy
+      cancel-in-progress: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
 
-    - name: 🔧 Setup SSH
-      run: |
-        mkdir -p ~/.ssh
-        echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/deploy_key
-        chmod 600 ~/.ssh/deploy_key
-        ssh-keyscan -t rsa,ecdsa,ed25519 -H ${{ secrets.FTP_SERVER }} >> ~/.ssh/known_hosts 2>/dev/null || true
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
 
-    # Step 1: Archive core files (exclude public, storage, tests, etc)
-    - name: 📦 Archive Laravel Core
-      run: |
-        tar czf /tmp/core.tar.gz \
-          --exclude='./.git*' \
-          --exclude='./node_modules' \
-          --exclude='./public' \
-          --exclude='./tests' \
-          --exclude='./storage' \
-          --exclude='./.env' \
-          --exclude='./.env.example' \
-          --exclude='./phpunit.xml' \
-          --exclude='./.editorconfig' \
-          --exclude='./.github' \
-          .
+      - name: Install and build frontend
+        run: |
+          npm ci
+          npm run build
 
-    # Step 2: Generate custom index.php for production and archive public files
-    - name: 📦 Generate Production index.php and Archive Public Assets
-      run: |
-        cat > public/index.php << 'PHP'
-        <?php
+      - name: Build deployment archives
+        run: |
+          set -euo pipefail
+          tar -czf core.tar.gz \
+            --exclude='bootstrap/cache/*' \
+            app bootstrap config database resources routes artisan composer.json composer.lock
+          tar -czf public.tar.gz \
+            --exclude=index.php \
+            --exclude=.htaccess \
+            --exclude=storage \
+            --exclude=hot \
+            -C public .
+          ls -lh core.tar.gz public.tar.gz
 
-        use Illuminate\Foundation\Application;
-        use Illuminate\Http\Request;
+      - name: Upload archives via FTPS
+        env:
+          FTP_HOST: ${{ secrets.DEPLOY_FTP_HOST }}
+          FTP_USER: ${{ secrets.DEPLOY_FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.DEPLOY_FTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          # --ftp-ssl-reqd forces encrypted FTP and verifies the server certificate.
+          curl --fail --show-error --silent --ftp-ssl-reqd --ftp-create-dirs \
+            --user "$FTP_USER:$FTP_PASSWORD" \
+            --upload-file core.tar.gz "ftp://$FTP_HOST/deploy/core.tar.gz"
+          curl --fail --show-error --silent --ftp-ssl-reqd --ftp-create-dirs \
+            --user "$FTP_USER:$FTP_PASSWORD" \
+            --upload-file public.tar.gz "ftp://$FTP_HOST/deploy/public.tar.gz"
 
-        define('LARAVEL_START', microtime(true));
+      - name: Trigger server deploy runner
+        env:
+          FTP_HOST: ${{ secrets.DEPLOY_FTP_HOST }}
+          FTP_USER: ${{ secrets.DEPLOY_FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.DEPLOY_FTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          printf '%s' "${GITHUB_SHA}" > deploy.flag
+          curl --fail --show-error --silent --ftp-ssl-reqd --ftp-create-dirs \
+            --user "$FTP_USER:$FTP_PASSWORD" \
+            --upload-file deploy.flag "ftp://$FTP_HOST/deploy/deploy.flag"
 
-        // Determine if the application is in maintenance mode...
-        if (file_exists($maintenance = __DIR__.'/../core-cms/storage/framework/maintenance.php')) {
-            require $maintenance;
-        }
+      - name: Wait for deploy result
+        env:
+          FTP_HOST: ${{ secrets.DEPLOY_FTP_HOST }}
+          FTP_USER: ${{ secrets.DEPLOY_FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.DEPLOY_FTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 60); do
+            if curl --fail --show-error --silent --ftp-ssl-reqd \
+              --user "$FTP_USER:$FTP_PASSWORD" \
+              "ftp://$FTP_HOST/deploy/deploy.status" -o deployed.status; then
+              cat deployed.status
+              if grep -q "SUCCESS ${GITHUB_SHA}" deployed.status; then
+                echo "Deployment succeeded."
+                exit 0
+              fi
+              if grep -q "FAILED ${GITHUB_SHA}" deployed.status; then
+                echo "Deployment failed. Server log:"
+                curl --silent --ftp-ssl-reqd --user "$FTP_USER:$FTP_PASSWORD" \
+                  "ftp://$FTP_HOST/deploy/deploy.log" -o deploy.log || true
+                tail -n 120 deploy.log || true
+                exit 1
+              fi
+            fi
+            echo "Waiting for deploy runner... ($attempt/60)"
+            sleep 10
+          done
 
-        // Register the Composer autoloader...
-        require __DIR__.'/../core-cms/vendor/autoload.php';
+          echo "Deployment timed out. Server log:"
+          curl --silent --ftp-ssl-reqd --user "$FTP_USER:$FTP_PASSWORD" \
+            "ftp://$FTP_HOST/deploy/deploy.log" -o deploy.log || true
+          tail -n 120 deploy.log || true
+          exit 1
 
-        // Bootstrap Laravel and handle the request...
-        /** @var Application $app */
-        $app = require_once __DIR__.'/../core-cms/bootstrap/app.php';
-
-        $app->handleRequest(Request::capture());
-        PHP
-        tar czf /tmp/public.tar.gz -C public .
-
-    # Step 3: Upload + extract in one SSH connection
-    - name: 📤 Upload and Deploy
-      run: |
-        SSH_OPTS="-i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ServerAliveInterval=30 -o ServerAliveCountMax=5 -o ConnectTimeout=60"
-
-        # Upload both archives
-        scp $SSH_OPTS /tmp/core.tar.gz /tmp/public.tar.gz \
-          ${{ secrets.FTP_USERNAME }}@${{ secrets.FTP_SERVER }}:/tmp/
-
-        # Extract in single SSH connection
-        ssh $SSH_OPTS ${{ secrets.FTP_USERNAME }}@${{ secrets.FTP_SERVER }} bash << 'REMOTE'
-        set -e
-
-        # Deploy core-cms (preserve .env and storage/)
-        cd /home/sistemja/core-cms
-        find . -maxdepth 1 -not -name '.' -not -name 'storage' -not -name '.env' -exec rm -rf {} +
-        tar xzf /tmp/core.tar.gz
-        rm -f /tmp/core.tar.gz
-
-        # CRITICAL: Remove storage .htaccess (blocks symlink access to images)
-        if [ -f /home/sistemja/core-cms/storage/.htaccess ]; then
-            echo "Removing blocking .htaccess from storage directory..."
-            chmod 644 /home/sistemja/core-cms/storage/.htaccess 2>/dev/null || true
-            rm -vf /home/sistemja/core-cms/storage/.htaccess
-        fi
-
-        # Verify storage is accessible
-        echo "Checking storage directory structure:"
-        ls -la /home/sistemja/core-cms/storage/.htaccess 2>&1 || echo "✓ .htaccess removed"
-        echo "Storage projects directory:"
-        ls /home/sistemja/core-cms/storage/app/public/projects/ | head -3 || echo "No projects found"
-
-        # Deploy public_html
-        cd /home/sistemja/public_html
-        rm -rf *
-        tar xzf /tmp/public.tar.gz
-        rm -f /tmp/public.tar.gz
-
-        # Create symlink: core-cms/public/build -> public_html/build
-        mkdir -p /home/sistemja/core-cms/public
-        ln -sfn /home/sistemja/public_html/build /home/sistemja/core-cms/public/build
-
-        # Public uploads live here in production. Do not delete this folder on deploy.
-        mkdir -p /home/sistemja/public_html/storage/projects/gallery
-        if [ -d /home/sistemja/core-cms/storage/app/public ]; then
-            cp -rn /home/sistemja/core-cms/storage/app/public/. /home/sistemja/public_html/storage/ 2>/dev/null || true
-        fi
-        if ! grep -q '^PUBLIC_STORAGE_PATH=' /home/sistemja/core-cms/.env; then
-            printf '\nPUBLIC_STORAGE_PATH=/home/sistemja/public_html/storage\n' >> /home/sistemja/core-cms/.env
-        fi
-        find /home/sistemja/public_html/storage -name .htaccess -delete
-
-        # ===== SECURITY: Block web access to sensitive directories =====
-
-        # Block ALL web access to core-cms directory (except storage/app/public for symlinked images)
-        cat > /home/sistemja/core-cms/.htaccess << 'HTEOF'
-        <IfModule mod_rewrite.c>
-            RewriteEngine On
-            # Allow access to storage/app/public (symlinked from public_html/storage)
-            RewriteRule ^storage/app/public/ - [L]
-            RewriteRule ^ - [F,L]
-        </IfModule>
-        <IfModule !mod_rewrite.c>
-            Order Allow,Deny
-            Deny from all
-        </IfModule>
-        Options -Indexes
-        <FilesMatch "\.(env|lock|xml|json|yml|yaml|log|sql)$">
-            Order Allow,Deny
-            Deny from all
-        </FilesMatch>
-        HTEOF
-
-        # Block core-cms access from parent directory
-        cat > /home/sistemja/.htaccess << 'HTEOF'
-        <IfModule mod_rewrite.c>
-            RewriteEngine On
-            RewriteRule ^core-cms/ - [F,L]
-        </IfModule>
-        Options -Indexes
-        HTEOF
-
-        # Protect public_html from exposing sensitive files
-        # (storage symlink is needed, but .env/.git/etc must be blocked)
-        cat > /home/sistemja/public_html/.htaccess << 'HTEOF'
-        # NOTE: Options removed to allow server default symlink handling
-
-        # Hide PHP version
-        <IfModule mod_headers.c>
-            Header always unset X-Powered-By
-        </IfModule>
-
-        # PHP Upload limits & Memory configuration (LiteSpeed/LSAPI)
-        php_value upload_max_filesize 64M
-        php_value post_max_size 64M
-        php_value memory_limit 256M
-
-        # Block access to sensitive files
-        <FilesMatch "(\.env|\.git|composer\.(json|lock)|phpunit\.xml|\.htaccess)$">
-            Order Allow,Deny
-            Deny from all
-        </FilesMatch>
-
-        # Force HTTPS (origin sits behind Cloudflare; check the forwarded proto,
-        # not %{HTTPS}, since the Cloudflare-to-origin hop may be plain HTTP)
-        <IfModule mod_rewrite.c>
-            RewriteEngine On
-            RewriteCond %{HTTP:X-Forwarded-Proto} !https
-            RewriteCond %{HTTPS} off
-            RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-        </IfModule>
-
-        # Laravel routing
-        <IfModule mod_rewrite.c>
-            RewriteEngine On
-            RewriteCond %{REQUEST_FILENAME} !-f
-            RewriteCond %{REQUEST_FILENAME} !-d
-            RewriteRule ^ index.php [L]
-        </IfModule>
-        HTEOF
-
-        # Block vendor directory access (extra layer)
-        cat > /home/sistemja/core-cms/vendor/.htaccess << 'HTEOF'
-        Order Allow,Deny
-        Deny from all
-        HTEOF
-
-        # Run database migrations and cache warmup
-        cd /home/sistemja/core-cms
-        php artisan migrate --force
-        php artisan optimize:clear
-        php artisan config:cache
-        php artisan route:cache
-        php artisan view:cache
-
-        # Set correct permissions
-        chmod 750 /home/sistemja/core-cms
-        chmod 640 /home/sistemja/core-cms/.env
-        chmod -R 775 /home/sistemja/core-cms/storage
-        chmod -R 775 /home/sistemja/core-cms/bootstrap/cache
-        find /home/sistemja/public_html/storage -type d -exec chmod 755 {} \;
-        find /home/sistemja/public_html/storage -type f -exec chmod 644 {} \;
-
-        echo "Deploy completed successfully"
-        REMOTE
+      - name: Smoke test production
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --retry 5 --retry-delay 5 https://sistemjayaabadi.com/up
+          curl --fail --silent --show-error --retry 5 --retry-delay 5 https://sistemjayaabadi.com/ >/dev/null
+          echo "Production smoke test passed."

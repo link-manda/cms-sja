@@ -17,6 +17,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Database backup disk
+    |--------------------------------------------------------------------------
+    |
+    | Database backups are kept on a separate private bucket from public
+    | project videos. Set BACKUP_DISK=r2_backups in production.
+    |
+    */
+
+    'backup_disk' => env('BACKUP_DISK', 'r2'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Filesystem Disks
     |--------------------------------------------------------------------------
     |
@@ -70,6 +82,19 @@ return [
             'endpoint' => env('R2_ENDPOINT', env('AWS_ENDPOINT')),
             'use_path_style_endpoint' => env('R2_USE_PATH_STYLE_ENDPOINT', false),
             'storage_limit_gb' => (float) env('R2_STORAGE_LIMIT_GB', 10),
+            'throw' => false,
+            'report' => false,
+        ],
+
+        'r2_backups' => [
+            'driver' => 's3',
+            'key' => env('R2_BACKUP_ACCESS_KEY_ID'),
+            'secret' => env('R2_BACKUP_SECRET_ACCESS_KEY'),
+            'region' => env('R2_BACKUP_REGION', 'auto'),
+            'bucket' => env('R2_BACKUP_BUCKET', 'sistemjayaabadi-backups'),
+            'url' => null,
+            'endpoint' => env('R2_BACKUP_ENDPOINT'),
+            'use_path_style_endpoint' => env('R2_BACKUP_USE_PATH_STYLE_ENDPOINT', false),
             'throw' => false,
             'report' => false,
         ],

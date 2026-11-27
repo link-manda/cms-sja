@@ -28,6 +28,14 @@ class DatabaseBackupService
     public const CACHE_TTL_MINUTES = 5;
 
     /**
+     * Storage disk used for encrypted database backups.
+     */
+    private function disk(): \Illuminate\Contracts\Filesystem\Filesystem
+    {
+        return Storage::disk((string) config('filesystems.backup_disk', 'r2'));
+    }
+
+    /**
      * Execute full backup process: dump, compress, encrypt, upload to R2, and prune.
      *
      * @param  string  $source  ('scheduled' or 'manual')
@@ -67,7 +75,7 @@ class DatabaseBackupService
 
             $uploaded = false;
             try {
-                $uploaded = (bool) Storage::disk('r2')->put($r2Path, $stream);
+                $uploaded = (bool) $this->disk()->put($r2Path, $stream);
             } finally {
                 if (is_resource($stream)) {
                     fclose($stream);
@@ -221,11 +229,11 @@ class DatabaseBackupService
      */
     public function decryptFileStream(string $r2Path): string
     {
-        if (! Storage::disk('r2')->exists($r2Path)) {
+        if (! $this->disk()->exists($r2Path)) {
             throw new RuntimeException("Backup file does not exist on R2: {$r2Path}");
         }
 
-        $data = Storage::disk('r2')->get($r2Path);
+        $data = $this->disk()->get($r2Path);
         if ($data === null || strlen($data) < 17) {
             throw new RuntimeException("Corrupted or invalid encrypted backup payload: {$r2Path}");
         }
@@ -317,7 +325,7 @@ class DatabaseBackupService
     private function readBackupsFromStorage(): array
     {
 
-        $contents = Storage::disk('r2')->listContents(self::BACKUP_DIRECTORY);
+        $contents = $this->disk()->listContents(self::BACKUP_DIRECTORY);
         $backups = [];
 
         foreach ($contents as $item) {
@@ -393,7 +401,7 @@ class DatabaseBackupService
         foreach ($manualBackups as $backup) {
             if ($backup['created_at']->lt($manualCutoff)) {
                 try {
-                    $deleted = (bool) Storage::disk('r2')->delete($backup['r2_path']);
+                    $deleted = (bool) $this->disk()->delete($backup['r2_path']);
                     if ($deleted) {
                         $prunedCount++;
                         Log::info("Pruned old manual database backup: {$backup['filename']}");
@@ -412,7 +420,7 @@ class DatabaseBackupService
 
             if ($isBeyondMaxSnapshots || $isOlderThanRetention) {
                 try {
-                    $deleted = (bool) Storage::disk('r2')->delete($backup['r2_path']);
+                    $deleted = (bool) $this->disk()->delete($backup['r2_path']);
                     if ($deleted) {
                         $prunedCount++;
                         Log::info("Pruned expired scheduled database backup: {$backup['filename']}");
