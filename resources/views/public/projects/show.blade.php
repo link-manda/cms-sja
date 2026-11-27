@@ -521,6 +521,9 @@
         let currentImageIndex = 0;
         let isTransitioning = false;
         const carouselEl = document.getElementById('project-carousel');
+        const mainCarouselImg = document.getElementById('main-carousel-img');
+        const heroSrcset = mainCarouselImg ? mainCarouselImg.getAttribute('srcset') : '';
+        const heroSizes = mainCarouselImg ? mainCarouselImg.getAttribute('sizes') : '';
         let allMediaItems = [];
 
         if (carouselEl) {
@@ -620,6 +623,18 @@
                     mainImg.style.transform = 'scale(0.985)';
 
                     setTimeout(() => {
+                        if (index === 0) {
+                            if (heroSrcset) {
+                                mainImg.setAttribute('srcset', heroSrcset);
+                            }
+                            if (heroSizes) {
+                                mainImg.setAttribute('sizes', heroSizes);
+                            }
+                        } else {
+                            mainImg.removeAttribute('srcset');
+                            mainImg.removeAttribute('sizes');
+                        }
+
                         mainImg.src = nextImage.src;
                         mainImg.alt = media.alt || '';
                         mainImg.style.opacity = '1';
