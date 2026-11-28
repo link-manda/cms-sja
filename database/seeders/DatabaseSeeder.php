@@ -22,6 +22,9 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
-        $this->call(PortfolioSeeder::class);
+        $this->call([
+            PortfolioSeeder::class,
+            PortfolioBatchTwoSeeder::class,
+        ]);
     }
 }
