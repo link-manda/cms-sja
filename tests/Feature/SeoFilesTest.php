@@ -33,6 +33,13 @@ class SeoFilesTest extends TestCase
 
         $response->assertOk();
         $response->assertHeader('Content-Type', 'application/xml; charset=UTF-8');
+        $response->assertSee('<?xml version="1.0" encoding="UTF-8"?>', false);
+
+        $xml = simplexml_load_string($response->getContent());
+
+        $this->assertNotFalse($xml);
+        $this->assertSame('urlset', $xml->getName());
+
         $response->assertSee('<loc>'.url('/').'</loc>', false);
         $response->assertSee('<loc>'.route('public.projects.index').'</loc>', false);
         $response->assertSee('<loc>'.route('public.calculator.index').'</loc>', false);
