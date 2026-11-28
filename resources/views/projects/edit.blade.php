@@ -115,14 +115,14 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <!-- Building Area -->
                     <div>
-                        <label class="block font-medium text-default-900 text-sm mb-2" for="building_area">Building Area (Luas Bangunan)</label>
+                        <label class="block font-medium text-default-900 text-sm mb-2" for="building_area">Building Area</label>
                         <input class="form-input" id="building_area" name="building_area" value="{{ old('building_area', $project->building_area) }}" placeholder="e.g. 450 sqm" type="text" />
                         <x-input-error :messages="$errors->get('building_area')" class="mt-2" />
                     </div>
 
                     <!-- Land Area -->
                     <div>
-                        <label class="block font-medium text-default-900 text-sm mb-2" for="land_area">Land Area (Luas Tanah)</label>
+                        <label class="block font-medium text-default-900 text-sm mb-2" for="land_area">Land Area</label>
                         <input class="form-input" id="land_area" name="land_area" value="{{ old('land_area', $project->land_area) }}" placeholder="e.g. 800 sqm" type="text" />
                         <x-input-error :messages="$errors->get('land_area')" class="mt-2" />
                     </div>
@@ -369,7 +369,7 @@
                                 <option value="">-- Select Type --</option>
                                 <option value="Sale" {{ old('property_type', $project->property_type) == 'Sale' ? 'selected' : '' }}>For Sale (Unit/Land)</option>
                                 <option value="Investment" {{ old('property_type', $project->property_type) == 'Investment' ? 'selected' : '' }}>For Investment (Commercial Property)</option>
-                                <option value="Rent" {{ old('property_type', $project->property_type) == 'Rent' ? 'selected' : '' }}>For Rent (Boarding/Kos / Villa)</option>
+                                <option value="Rent" {{ old('property_type', $project->property_type) == 'Rent' ? 'selected' : '' }}>For Rent (Boarding House / Villa)</option>
                             </select>
                             <x-input-error :messages="$errors->get('property_type')" class="mt-1" />
                         </div>
@@ -405,8 +405,8 @@
                             <div class="p-4 rounded-lg bg-primary/5 border border-primary/20 text-xs text-default-600 flex items-start gap-2.5">
                                 <i class="size-4 text-primary shrink-0 mt-0.5" data-lucide="info"></i>
                                 <div>
-                                    <p class="font-semibold text-primary">Informasi Tipe Sewa / Kos-kosan</p>
-                                    <p class="mt-0.5 text-default-500">Untuk properti kos-kosan atau sewa, rincian biaya sewa dan fasilitas kamar sudah tercakup pada bagian <strong>Project Description</strong> sehingga estimasi ROI tidak diperlukan dan otomatis dinonaktifkan.</p>
+                                    <p class="font-semibold text-primary">Rental / Boarding House Information</p>
+                                    <p class="mt-0.5 text-default-500">For boarding-house or rental properties, rental costs and room facilities are covered in the <strong>Project Description</strong>, so ROI estimation is not required and is disabled automatically.</p>
                                 </div>
                             </div>
                         </div>

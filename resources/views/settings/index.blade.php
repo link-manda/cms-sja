@@ -38,7 +38,7 @@
                         <div>
                             <label class="block font-medium text-default-900 text-sm mb-2" for="contact_whatsapp">WhatsApp Number (CTA)</label>
                             <input class="form-input" id="contact_whatsapp" name="contact_whatsapp" value="{{ setting('contact_whatsapp') }}" placeholder="e.g. 081234567890" type="text" />
-                            <p class="text-xs text-default-400 mt-1">Gunakan angka saja, format bebas (0812 atau +62 otomatis dikonversi oleh sistem untuk link).</p>
+                            <p class="text-xs text-default-400 mt-1">Use numbers only. Both 0812 and +62 formats are converted automatically for links.</p>
                         </div>
                         <div>
                             <label class="block font-medium text-default-900 text-sm mb-2" for="contact_email">Corporate Email</label>

@@ -12,7 +12,7 @@
 </head>
 <body class="antialiased overflow-hidden text-sm">
     <!-- 
-      Wrapper Z-50 untuk menutupi raw text warning PHP dari server
+      Z-50 wrapper to cover raw PHP server warnings
     -->
     <div class="fixed inset-0 flex items-center justify-center p-4 bg-gray-50 z-50">
         
@@ -27,15 +27,14 @@
             </div>
             
             <!-- Typography -->
-            <h1 class="text-xl font-semibold text-gray-800 mb-2">Unggahan Terlalu Besar</h1>
+            <h1 class="text-xl font-semibold text-gray-800 mb-2">Upload Too Large</h1>
             <p class="text-gray-500 mb-8 text-sm leading-relaxed">
-                Total ukuran file yang Anda unggah menembus batas maksimal server. 
-                Silakan kembali, lalu kompres foto atau unggah dalam jumlah yang lebih sedikit.
+                The total file size you uploaded exceeds the server limit. Please go back, then compress the photos or upload fewer files.
             </p>
             
             <!-- Action Button -->
             <button onclick="window.history.back()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-4 rounded transition-colors duration-200 shadow-sm">
-                Kembali ke Form
+                Back to Form
             </button>
             
             <div class="mt-5 text-xs text-gray-400">Error 413: Payload Too Large</div>

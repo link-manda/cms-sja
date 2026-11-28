@@ -162,13 +162,13 @@
             </div>
 
             <!-- Multi-stop Dark Obsidian Gradient Mesh -->
-            <div class="absolute inset-0 bg-gradient-to-t from-primary via-primary/60 to-primary/30"></div>
+            <div class="absolute inset-0 bg-linear-to-t from-primary via-primary/60 to-primary/30"></div>
             <div class="absolute top-0 right-0 w-96 h-96 bg-secondary/20 rounded-full blur-3xl pointer-events-none"></div>
             <div class="absolute bottom-0 left-0 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
 
             <!-- Floating Trust Glass Card at Bottom -->
             <div class="absolute bottom-12 left-12 right-12 z-10">
-                <div class="glass-card bg-primary/80 backdrop-blur-xl border border-white/15 p-8 rounded-[2rem] shadow-2xl text-white">
+                <div class="bg-primary/85 backdrop-blur-xl border border-white/15 p-8 rounded-[2rem] shadow-2xl text-white">
                     <div class="flex items-center gap-2 mb-3">
                         <span class="px-3 py-1 rounded-full bg-white/10 text-[10px] font-bold uppercase tracking-widest text-secondary border border-white/10">
                             Engineering Standard

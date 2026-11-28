@@ -115,11 +115,11 @@ class ProjectController extends Controller
             'file_size' => 'required|integer|min:1|max:52428800', // max 50 MB (50 * 1024 * 1024 bytes)
             'mime_type' => 'required|string|in:video/mp4,video/webm',
         ], [
-            'filename.required' => 'Nama berkas video wajib disediakan.',
-            'file_size.required' => 'Ukuran berkas video wajib disediakan.',
-            'file_size.max' => 'Ukuran berkas video maksimal 50 MB.',
-            'mime_type.required' => 'Tipe format video wajib disediakan.',
-            'mime_type.in' => 'Format video yang didukung hanya MP4 dan WebM.',
+            'filename.required' => 'Video filename is required.',
+            'file_size.required' => 'Video file size is required.',
+            'file_size.max' => 'Video file size may not exceed 50 MB.',
+            'mime_type.required' => 'Video format type is required.',
+            'mime_type.in' => 'Only MP4 and WebM video formats are supported.',
         ]);
 
         if ($validator->fails()) {
