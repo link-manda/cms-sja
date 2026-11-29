@@ -394,7 +394,7 @@
                         @if ($project->execution_team)
                             <div class="flex items-start justify-between gap-4 py-2 border-b border-white/5">
                                 <span class="text-white/50 uppercase tracking-wider font-semibold">{{ __('public.show.team') }}</span>
-                                <span class="max-w-[65%] break-words text-right font-semibold text-white">{{ $project->execution_team }}</span>
+                                <span class="max-w-[65%] break-words text-right font-semibold text-white">{{ team_label($project->execution_team) }}</span>
                             </div>
                         @endif
                     </div>

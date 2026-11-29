@@ -244,6 +244,10 @@ return [
         'wa_message_budget' => ' dengan perkiraan kisaran anggaran ',
     ],
 
+    'teams' => [
+        'sja_engineering_team' => 'Tim Rekayasa SJA',
+    ],
+
     'clients' => [
         'private_owner' => 'Pemilik Pribadi',
     ],

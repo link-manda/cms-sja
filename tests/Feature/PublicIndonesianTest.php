@@ -91,6 +91,7 @@ class PublicIndonesianTest extends TestCase
             'slug' => 'tropical-villa',
             'description' => 'English description.',
             'status' => 'Completed',
+            'execution_team' => 'SJA Engineering Team',
             'meta_title' => 'English meta title',
             'meta_description' => 'English meta description.',
         ]);
@@ -111,6 +112,7 @@ class PublicIndonesianTest extends TestCase
         $response->assertSee('Deskripsi proyek tropis yang lengkap.');
         $response->assertSee('Kembali ke Portofolio Proyek');
         $response->assertSee('Spesifikasi Teknis Arsitektur');
+        $response->assertSee('Tim Rekayasa SJA');
         $response->assertSee('<link rel="canonical" href="'.url('/id/case-study/tropical-villa').'">', false);
         $response->assertSee('<link rel="alternate" hreflang="en" href="'.url('/case-study/tropical-villa').'">', false);
         $response->assertDontSee('English description.');

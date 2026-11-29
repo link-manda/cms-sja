@@ -244,6 +244,10 @@ return [
         'wa_message_budget' => ' with estimated budget range ',
     ],
 
+    'teams' => [
+        'sja_engineering_team' => 'SJA Engineering Team',
+    ],
+
     'clients' => [
         'private_owner' => 'Private Owner',
     ],

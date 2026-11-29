@@ -175,3 +175,17 @@ if (! function_exists('client_label')) {
         return $label === $key ? $client : $label;
     }
 }
+
+if (! function_exists('team_label')) {
+    function team_label(?string $team): string
+    {
+        if (! $team) {
+            return '';
+        }
+
+        $key = 'public.teams.'.strtolower(str_replace([' ', '-'], '_', $team));
+        $label = __($key);
+
+        return $label === $key ? $team : $label;
+    }
+}
