@@ -28,7 +28,7 @@
             <!-- Total Counter & Trust Pill -->
             <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-black/5 shadow-ambient text-xs font-semibold text-primary uppercase tracking-widest mb-4 backdrop-blur-md">
                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span>{{ __('public.projects_index.portfolio_count', ['count' => $projects->total()]) }}</span>
+                <span>{{ trans_choice('public.projects_index.portfolio_count', $projects->total(), ['count' => $projects->total()]) }}</span>
             </div>
 
             <!-- Syne Headline -->

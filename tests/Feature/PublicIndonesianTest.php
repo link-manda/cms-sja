@@ -154,20 +154,29 @@ class PublicIndonesianTest extends TestCase
         $response->assertDontSee('Construction Cost Calculator Bali | PT Sistem Jaya Abadi</title>', false);
     }
 
-    public function test_sitemap_lists_every_page_in_both_locales(): void
+    public function test_sitemap_lists_every_page_in_all_locales(): void
     {
-        Project::factory()->create(['slug' => 'sitemap-project']);
+        $project = Project::factory()->create(['slug' => 'sitemap-project']);
+
+        foreach (['id', 'es', 'ru'] as $locale) {
+            $project->translations()->create([
+                'locale' => $locale,
+                'title' => 'Sitemap Project',
+                'description' => 'Sitemap project translation.',
+            ]);
+        }
 
         $response = $this->get('/sitemap.xml');
 
         $response->assertOk();
 
-        foreach (['/projects', '/pricing-calculator', '/case-study/sitemap-project'] as $path) {
-            $response->assertSee('<loc>'.url($path).'</loc>', false);
-            $response->assertSee('<loc>'.url('/id'.$path).'</loc>', false);
+        foreach (['', '/id', '/es', '/ru'] as $prefix) {
+            foreach (['/projects', '/pricing-calculator', '/case-study/sitemap-project'] as $path) {
+                $response->assertSee('<loc>'.url($prefix.$path).'</loc>', false);
+            }
         }
 
-        // Home, projects index, calculator, and one project page in two locales.
-        $this->assertSame(8, substr_count($response->getContent(), '<loc>'));
+        // Home, projects index, calculator, and one project page in four locales.
+        $this->assertSame(16, substr_count($response->getContent(), '<loc>'));
     }
 }

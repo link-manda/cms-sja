@@ -15,6 +15,7 @@ class PublicProjectController extends Controller
     public function show(string $slug): View
     {
         $project = Project::where('slug', $slug)->with(['category', 'images', 'nearbyPlaces', 'translations'])->firstOrFail();
+        $availableLocales = $project->availableLocales();
 
         // Fetch related projects (excluding current) to display in the bottom section
         $relatedProjects = Project::where('id', '!=', $project->id)
@@ -50,7 +51,7 @@ class PublicProjectController extends Controller
             ];
         }
 
-        return view('public.projects.show', compact('project', 'relatedProjects', 'allMediaItems'));
+        return view('public.projects.show', compact('project', 'relatedProjects', 'allMediaItems', 'availableLocales'));
     }
 
     /**

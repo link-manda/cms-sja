@@ -2,15 +2,21 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport" />
 <title>{{ $pageTitle ?? setting('site_title', 'Construction Company in Bali | PT Sistem Jaya Abadi') }}</title>
 
+@php
+    $hreflangAlternates = $seoAlternates ?? locale_alternates();
+@endphp
+
 @include('partials.public-seo', [
     'title' => $seoTitle ?? ($pageTitle ?? null),
     'description' => $seoDescription ?? null,
     'url' => $seoUrl ?? null,
     'image' => $seoImage ?? null,
     'type' => $seoType ?? 'website',
+    'alternates' => $hreflangAlternates,
+    'robots' => $seoRobots ?? null,
 ])
 
-@foreach (locale_alternates() as $hreflang => $href)
+@foreach ($hreflangAlternates as $hreflang => $href)
     <link rel="alternate" hreflang="{{ $hreflang }}" href="{{ $href }}">
 @endforeach
 
@@ -53,7 +59,9 @@
             '@type' => 'Country',
             'name' => 'Indonesia',
         ],
-        'description' => setting('site_description', 'Professional contractors for premium, on-time construction and engineering developments.'),
+        'description' => app()->getLocale() === 'en'
+            ? setting('site_description', 'Professional contractors for premium, on-time construction and engineering developments.')
+            : __('public.seo.description'),
     ];
 
     if ($companyAddress !== '') {
@@ -98,6 +106,9 @@
 <link rel="preload" href="{{ asset('fonts/syne-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ asset('fonts/plus-jakarta-sans-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ asset('fonts/material-symbols-outlined-v2.woff2') }}" as="font" type="font/woff2" crossorigin>
+@if (app()->getLocale() === 'ru')
+    <link rel="preload" href="{{ asset('fonts/manrope-cyrillic.woff2') }}" as="font" type="font/woff2" crossorigin>
+@endif
 
 @vite('resources/css/public.css')
 
@@ -137,7 +148,7 @@
     }
 
     body {
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Plus Jakarta Sans', 'Manrope', sans-serif;
         background-color: var(--color-bg);
         color: var(--color-primary);
         letter-spacing: -0.012em;

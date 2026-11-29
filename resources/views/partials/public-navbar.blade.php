@@ -34,22 +34,21 @@
                     {{ __('public.nav.services') }}
                 </a>
                 <a href="{{ localized_route('public.projects.index') }}"
-                    class="px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-200 {{ request()->routeIs('public.projects.*', 'id.public.projects.*') ? 'bg-primary text-white shadow-sm' : 'text-muted hover:text-primary hover:bg-black/5' }}">
+                    class="px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-200 {{ public_route_is('public.projects.*') ? 'bg-primary text-white shadow-sm' : 'text-muted hover:text-primary hover:bg-black/5' }}">
                     {{ __('public.nav.projects') }}
                 </a>
                 <a href="{{ localized_route('public.calculator.index') }}"
-                    class="px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-200 {{ request()->routeIs('public.calculator.*', 'id.public.calculator.*') ? 'bg-primary text-white shadow-sm' : 'text-muted hover:text-primary hover:bg-black/5' }}">
+                    class="px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-200 {{ public_route_is('public.calculator.*') ? 'bg-primary text-white shadow-sm' : 'text-muted hover:text-primary hover:bg-black/5' }}">
                     {{ __('public.nav.calculator') }}
                 </a>
 
-                @if (request()->routeIs('home', 'id.home', 'public.*', 'id.public.*'))
-                    <div class="ml-2 flex items-center rounded-full border border-black/10 bg-white/70 p-1 text-[10px] font-bold uppercase tracking-wider" aria-label="{{ __('public.nav.language') }}">
-                        <a href="{{ locale_route('en') }}" hreflang="en" @if (app()->getLocale() === 'en') aria-current="page" @endif
-                            class="rounded-full px-2.5 py-1 transition {{ app()->getLocale() === 'en' ? 'bg-primary text-white' : 'text-muted hover:text-primary' }}">EN</a>
-                        <a href="{{ locale_route('id') }}" hreflang="id" @if (app()->getLocale() === 'id') aria-current="page" @endif
-                            class="rounded-full px-2.5 py-1 transition {{ app()->getLocale() === 'id' ? 'bg-primary text-white' : 'text-muted hover:text-primary' }}">ID</a>
-                    </div>
-                @endif
+                <div class="ml-2 flex items-center rounded-full border border-black/10 bg-white/70 p-1 text-[10px] font-bold uppercase tracking-wider" aria-label="{{ __('public.nav.language') }}">
+                    @foreach (config('locales.supported') as $locale => $meta)
+                        <a href="{{ locale_route($locale) }}" hreflang="{{ $locale }}" title="{{ $meta['native'] }}" aria-label="{{ $meta['native'] }}"
+                            @if (app()->getLocale() === $locale) aria-current="page" @endif
+                            class="rounded-full px-2 py-1 whitespace-nowrap transition {{ app()->getLocale() === $locale ? 'bg-primary text-white' : 'text-muted hover:text-primary' }}">{{ $meta['short'] }}</a>
+                    @endforeach
+                </div>
             </nav>
 
             <!-- Right Actions: Auth & Button-in-Button CTA -->
@@ -103,24 +102,23 @@
                     {{ __('public.nav.services') }}
                 </a>
                 <a href="{{ localized_route('public.projects.index') }}" onclick="toggleMobileMenu()"
-                    class="text-sm font-semibold uppercase tracking-wider p-2.5 rounded-xl transition {{ request()->routeIs('public.projects.*', 'id.public.projects.*') ? 'bg-primary text-white font-bold' : 'text-muted hover:text-primary hover:bg-black/5' }}">
+                    class="text-sm font-semibold uppercase tracking-wider p-2.5 rounded-xl transition {{ public_route_is('public.projects.*') ? 'bg-primary text-white font-bold' : 'text-muted hover:text-primary hover:bg-black/5' }}">
                     {{ __('public.nav.projects_portfolio') }}
                 </a>
                 <a href="{{ localized_route('public.calculator.index') }}" onclick="toggleMobileMenu()"
-                    class="text-sm font-semibold uppercase tracking-wider p-2.5 rounded-xl transition {{ request()->routeIs('public.calculator.*', 'id.public.calculator.*') ? 'bg-primary text-white font-bold' : 'text-muted hover:text-primary hover:bg-black/5' }}">
+                    class="text-sm font-semibold uppercase tracking-wider p-2.5 rounded-xl transition {{ public_route_is('public.calculator.*') ? 'bg-primary text-white font-bold' : 'text-muted hover:text-primary hover:bg-black/5' }}">
                     {{ __('public.nav.calculator') }}
                 </a>
-                @if (request()->routeIs('home', 'id.home', 'public.*', 'id.public.*'))
-                    <div class="flex items-center justify-between border-t border-black/5 pt-3 mt-1">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-muted">{{ __('public.nav.language') }}</span>
-                        <div class="flex items-center rounded-full border border-black/10 bg-white/70 p-1 text-[10px] font-bold uppercase tracking-wider">
-                            <a href="{{ locale_route('en') }}" hreflang="en" @if (app()->getLocale() === 'en') aria-current="page" @endif
-                                class="rounded-full px-2.5 py-1 transition {{ app()->getLocale() === 'en' ? 'bg-primary text-white' : 'text-muted hover:text-primary' }}">EN</a>
-                            <a href="{{ locale_route('id') }}" hreflang="id" @if (app()->getLocale() === 'id') aria-current="page" @endif
-                                class="rounded-full px-2.5 py-1 transition {{ app()->getLocale() === 'id' ? 'bg-primary text-white' : 'text-muted hover:text-primary' }}">ID</a>
-                        </div>
+                <div class="flex items-center justify-between border-t border-black/5 pt-3 mt-1">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-muted">{{ __('public.nav.language') }}</span>
+                    <div class="flex items-center rounded-full border border-black/10 bg-white/70 p-1 text-[10px] font-bold uppercase tracking-wider">
+                        @foreach (config('locales.supported') as $locale => $meta)
+                            <a href="{{ locale_route($locale) }}" hreflang="{{ $locale }}" title="{{ $meta['native'] }}" aria-label="{{ $meta['native'] }}"
+                                @if (app()->getLocale() === $locale) aria-current="page" @endif
+                                class="rounded-full px-2 py-1 whitespace-nowrap transition {{ app()->getLocale() === $locale ? 'bg-primary text-white' : 'text-muted hover:text-primary' }}">{{ $meta['short'] }}</a>
+                        @endforeach
                     </div>
-                @endif
+                </div>
                 @auth
                     <a href="{{ url('/dashboard') }}"
                         class="text-sm font-semibold uppercase tracking-wider text-primary p-2.5 rounded-xl hover:bg-black/5 transition flex items-center gap-2">

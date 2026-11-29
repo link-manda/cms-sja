@@ -139,7 +139,7 @@ return [
     ],
 
     'projects_index' => [
-        'portfolio_count' => ':count Projects Portfolio',
+        'portfolio_count' => ':count Project Portfolio|:count Projects Portfolio',
         'title_before' => 'Construction Projects & ',
         'title_highlight' => 'Architectural Milestones',
         'lead' => 'Explore our portfolio of completed and ongoing residential, hospitality, commercial, and civil projects across Bali and Indonesia.',
@@ -256,7 +256,7 @@ return [
         'title' => 'Location & Nearby',
         'project_location' => 'Project Location',
         'amenities' => 'Nearby Amenities',
-        'places' => ':count places',
+        'places' => ':count place|:count places',
         'visit' => 'Visit Location',
         'map_aria' => 'Map showing the location of :title',
         'map_unavailable' => 'Interactive map is unavailable. Use the Visit Location button below.',
@@ -300,5 +300,7 @@ return [
     'language' => [
         'en' => 'English',
         'id' => 'Bahasa Indonesia',
+        'es' => 'Español',
+        'ru' => 'Русский',
     ],
 ];

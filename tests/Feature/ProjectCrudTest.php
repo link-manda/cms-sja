@@ -81,6 +81,9 @@ class ProjectCrudTest extends TestCase
         $response->assertSee('Project Name');
         $response->assertSee('project-location-picker', false);
         $response->assertSee('nearby_places_present', false);
+        $response->assertSee('Español');
+        $response->assertSee('Русский');
+        $response->assertSee('data-translation-tab', false);
     }
 
     public function test_authenticated_user_can_store_project(): void
@@ -131,11 +134,13 @@ class ProjectCrudTest extends TestCase
             'description' => 'Minimalist modern townhouse.',
             'image' => $image,
             'status' => 'Ongoing',
-            'translation_id' => [
-                'title' => 'Hunian Modern',
-                'description' => 'Rumah kota modern minimalis.',
-                'meta_title' => 'Hunian Modern | Proyek',
-                'meta_description' => 'Deskripsi meta hunian modern.',
+            'translations' => [
+                'id' => [
+                    'title' => 'Hunian Modern',
+                    'description' => 'Rumah kota modern minimalis.',
+                    'meta_title' => 'Hunian Modern | Proyek',
+                    'meta_description' => 'Deskripsi meta hunian modern.',
+                ],
             ],
         ]);
 
@@ -157,6 +162,55 @@ class ProjectCrudTest extends TestCase
             ->assertSee('Rumah kota modern minimalis.');
     }
 
+    public function test_authenticated_user_can_store_spanish_and_russian_translations(): void
+    {
+        Storage::fake('public');
+
+        $image = UploadedFile::fake()->image('project.jpg');
+        $category = Category::factory()->create();
+
+        $response = $this->actingAs($this->user)->post(route('projects.store'), [
+            'title' => 'Modern Residence',
+            'slug' => 'modern-residence',
+            'category_id' => $category->id,
+            'location' => 'Jakarta',
+            'description' => 'Minimalist modern townhouse.',
+            'image' => $image,
+            'status' => 'Ongoing',
+            'translations' => [
+                'es' => [
+                    'title' => 'Residencia Moderna',
+                    'description' => 'Casa urbana moderna y minimalista.',
+                ],
+                'ru' => [
+                    'title' => 'Современная резиденция',
+                    'description' => 'Современный минималистичный городской дом.',
+                ],
+            ],
+        ]);
+
+        $response->assertRedirect(route('projects.index'));
+
+        $project = Project::where('slug', 'modern-residence')->firstOrFail();
+
+        $this->assertDatabaseHas('project_translations', [
+            'project_id' => $project->id,
+            'locale' => 'es',
+            'title' => 'Residencia Moderna',
+        ]);
+        $this->assertDatabaseHas('project_translations', [
+            'project_id' => $project->id,
+            'locale' => 'ru',
+            'title' => 'Современная резиденция',
+        ]);
+
+        $this->actingAs($this->user)
+            ->get(route('projects.edit', $project))
+            ->assertOk()
+            ->assertSee('Residencia Moderna')
+            ->assertSee('Современная резиденция');
+    }
+
     public function test_authenticated_user_can_view_edit_form(): void
     {
         $project = Project::factory()->create([
@@ -174,6 +228,9 @@ class ProjectCrudTest extends TestCase
         $response->assertSee('Office Building');
         $response->assertSee('project-location-picker', false);
         $response->assertSee('nearby_places_present', false);
+        $response->assertSee('Español');
+        $response->assertSee('Русский');
+        $response->assertSee('data-translation-tab', false);
     }
 
     public function test_authenticated_user_can_update_project(): void
@@ -200,11 +257,13 @@ class ProjectCrudTest extends TestCase
             'description' => 'Modern renovated house.',
             'image' => $newImage,
             'status' => 'Completed',
-            'translation_id' => [
-                'title' => 'Rumah Renovasi',
-                'description' => 'Rumah modern hasil renovasi.',
-                'meta_title' => 'Rumah Renovasi | Proyek',
-                'meta_description' => 'Deskripsi meta rumah renovasi.',
+            'translations' => [
+                'id' => [
+                    'title' => 'Rumah Renovasi',
+                    'description' => 'Rumah modern hasil renovasi.',
+                    'meta_title' => 'Rumah Renovasi | Proyek',
+                    'meta_description' => 'Deskripsi meta rumah renovasi.',
+                ],
             ],
         ]);
 

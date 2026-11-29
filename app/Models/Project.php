@@ -61,6 +61,23 @@ class Project extends Model
         return $this->translation($locale)?->meta_description ?: $this->meta_description;
     }
 
+    /**
+     * Locales with a real translation for this project.
+     *
+     * @return array<int, string>
+     */
+    public function availableLocales(): array
+    {
+        $translated = $this->relationLoaded('translations')
+            ? $this->translations->pluck('locale')->all()
+            : $this->translations()->pluck('locale')->all();
+
+        return array_values(array_filter(
+            array_keys(config('locales.supported')),
+            fn (string $locale) => $locale === 'en' || in_array($locale, $translated, true)
+        ));
+    }
+
     public function nearbyPlaces(): HasMany
     {
         return $this->hasMany(ProjectNearbyPlace::class)

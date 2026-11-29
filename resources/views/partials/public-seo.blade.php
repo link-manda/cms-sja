@@ -4,6 +4,8 @@
     $seoUrl = $url ?? url()->current();
     $seoImage = $image ?? asset('assets/hero_villa.jpg');
     $seoImageAlt = $imageAlt ?? $seoTitle;
+    $currentLocale = app()->getLocale();
+    $localeAlternates = $alternates ?? locale_alternates();
 @endphp
 
 <meta name="description" content="{{ $seoDescription }}">
@@ -11,10 +13,13 @@
 <link rel="canonical" href="{{ $seoUrl }}">
 <meta property="og:type" content="{{ $type ?? 'website' }}">
 <meta property="og:site_name" content="PT Sistem Jaya Abadi">
-<meta property="og:locale" content="{{ app()->getLocale() === 'id' ? 'id_ID' : 'en_US' }}">
-@if (count(locale_alternates()) > 1)
-    <meta property="og:locale:alternate" content="{{ app()->getLocale() === 'id' ? 'en_US' : 'id_ID' }}">
-@endif
+<meta property="og:locale" content="{{ locale_config($currentLocale)['og'] ?? 'en_US' }}">
+@foreach ($localeAlternates as $alternateLocale => $alternateUrl)
+    @continue($alternateLocale === 'x-default' || $alternateLocale === $currentLocale)
+    @if ($alternateOg = locale_config($alternateLocale)['og'] ?? null)
+        <meta property="og:locale:alternate" content="{{ $alternateOg }}">
+    @endif
+@endforeach
 <meta property="og:title" content="{{ $seoTitle }}">
 <meta property="og:description" content="{{ $seoDescription }}">
 <meta property="og:url" content="{{ $seoUrl }}">

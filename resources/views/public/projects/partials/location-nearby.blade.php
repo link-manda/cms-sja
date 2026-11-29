@@ -46,7 +46,7 @@
             <div class="mt-5">
                 <div class="flex items-center justify-between mb-2.5">
                     <p class="text-[10px] font-bold text-muted uppercase tracking-[0.18em]">{{ __('public.nearby.amenities') }}</p>
-                    <span class="text-[10px] font-bold text-muted">{{ __('public.nearby.places', ['count' => $project->nearbyPlaces->count()]) }}</span>
+                    <span class="text-[10px] font-bold text-muted">{{ trans_choice('public.nearby.places', $project->nearbyPlaces->count(), ['count' => $project->nearbyPlaces->count()]) }}</span>
                 </div>
 
                 <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2">

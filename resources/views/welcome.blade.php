@@ -3,9 +3,9 @@
 
 <head>
     @php
-        $isIndonesian = app()->getLocale() === 'id';
-        $homeTitle = $isIndonesian ? __('public.seo.title') : setting('site_title', 'Construction Company in Bali | PT Sistem Jaya Abadi');
-        $homeDescription = $isIndonesian ? __('public.seo.description') : setting('site_description', 'Bali-based general contractor for villa, residential, commercial, and civil construction. PT Sistem Jaya Abadi delivers design-build projects across Indonesia.');
+        $isEnglish = app()->getLocale() === 'en';
+        $homeTitle = $isEnglish ? setting('site_title', 'Construction Company in Bali | PT Sistem Jaya Abadi') : __('public.seo.title');
+        $homeDescription = $isEnglish ? setting('site_description', 'Bali-based general contractor for villa, residential, commercial, and civil construction. PT Sistem Jaya Abadi delivers design-build projects across Indonesia.') : __('public.seo.description');
     @endphp
 
     @include('partials.public-head', [

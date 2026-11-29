@@ -61,10 +61,10 @@ class ProjectController extends Controller
     {
         $validatedData = $request->validated();
         $validatedData['is_for_sale_or_rent'] = $request->boolean('is_for_sale_or_rent');
-        unset($validatedData['translation_id']);
+        unset($validatedData['translations']);
 
         $project = $this->projectService->createProject($validatedData);
-        $this->saveIndonesianTranslation($project, $request);
+        $this->saveTranslations($project, $request);
 
         return redirect()->route('projects.index')->with('success', 'Project created successfully!');
     }
@@ -207,10 +207,10 @@ class ProjectController extends Controller
     {
         $validatedData = $request->validated();
         $validatedData['is_for_sale_or_rent'] = $request->boolean('is_for_sale_or_rent');
-        unset($validatedData['translation_id']);
+        unset($validatedData['translations']);
 
         $this->projectService->updateProject($project, $validatedData);
-        $this->saveIndonesianTranslation($project, $request);
+        $this->saveTranslations($project, $request);
 
         return redirect()->route('projects.index')->with('success', 'Project updated successfully!');
     }
@@ -295,31 +295,38 @@ class ProjectController extends Controller
     }
 
     /**
-     * Save the optional Indonesian translation submitted with the project form.
+     * Save the optional translations submitted with the project form.
      */
-    private function saveIndonesianTranslation(Project $project, Request $request): void
+    private function saveTranslations(Project $project, Request $request): void
     {
-        $data = $request->input('translation_id');
+        $data = $request->input('translations');
 
         if (! is_array($data)) {
             return;
         }
 
-        $title = trim((string) ($data['title'] ?? ''));
-        $description = trim((string) ($data['description'] ?? ''));
+        foreach (array_keys(config('locales.supported')) as $locale) {
+            if ($locale === 'en' || ! is_array($data[$locale] ?? null)) {
+                continue;
+            }
 
-        if ($title === '' && $description === '') {
-            return;
+            $translation = $data[$locale];
+            $title = trim((string) ($translation['title'] ?? ''));
+            $description = trim((string) ($translation['description'] ?? ''));
+
+            if ($title === '' && $description === '') {
+                continue;
+            }
+
+            $project->translations()->updateOrCreate(
+                ['locale' => $locale],
+                [
+                    'title' => $title !== '' ? $title : $project->title,
+                    'description' => $description !== '' ? $description : $project->description,
+                    'meta_title' => $translation['meta_title'] ?? null,
+                    'meta_description' => $translation['meta_description'] ?? null,
+                ]
+            );
         }
-
-        $project->translations()->updateOrCreate(
-            ['locale' => 'id'],
-            [
-                'title' => $title !== '' ? $title : $project->title,
-                'description' => $description !== '' ? $description : $project->description,
-                'meta_title' => $data['meta_title'] ?? null,
-                'meta_description' => $data['meta_description'] ?? null,
-            ]
-        );
     }
 }

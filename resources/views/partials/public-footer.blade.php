@@ -20,7 +20,7 @@
                     </div>
                 </a>
                 <p class="text-muted-light text-sm leading-relaxed max-w-sm">
-                    {{ app()->getLocale() === 'id' ? __('public.footer.description') : setting('site_description', 'Delivering exceptional structural engineering, premium architectural developments, and general contracting across Indonesia with precision, safety, and unwavering integrity.') }}
+                    {{ app()->getLocale() === 'en' ? setting('site_description', 'Delivering exceptional structural engineering, premium architectural developments, and general contracting across Indonesia with precision, safety, and unwavering integrity.') : __('public.footer.description') }}
                 </p>
                 <div class="flex items-center gap-3 pt-2">
                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-mono text-muted-light">

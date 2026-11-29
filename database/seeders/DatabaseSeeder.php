@@ -27,6 +27,7 @@ class DatabaseSeeder extends Seeder
             PortfolioBatchTwoSeeder::class,
             PortfolioBatchThreeSeeder::class,
             ProjectIndonesianSeeder::class,
+            ProjectSpanishRussianSeeder::class,
         ]);
     }
 }

@@ -8,24 +8,28 @@ use Illuminate\Http\Response;
 class SitemapController extends Controller
 {
     /**
-     * Return a dynamic XML sitemap containing every public page in both locales.
+     * Return a dynamic XML sitemap containing every public page in every locale.
      */
     public function index(): Response
     {
+        $locales = array_keys(config('locales.supported'));
+
         $pages = [
-            ['name' => 'home', 'params' => [], 'changefreq' => 'weekly', 'priority' => '1.0'],
-            ['name' => 'public.projects.index', 'params' => [], 'changefreq' => 'weekly', 'priority' => '0.9'],
-            ['name' => 'public.calculator.index', 'params' => [], 'changefreq' => 'monthly', 'priority' => '0.7'],
+            ['name' => 'home', 'params' => [], 'locales' => $locales, 'changefreq' => 'weekly', 'priority' => '1.0'],
+            ['name' => 'public.projects.index', 'params' => [], 'locales' => $locales, 'changefreq' => 'weekly', 'priority' => '0.9'],
+            ['name' => 'public.calculator.index', 'params' => [], 'locales' => $locales, 'changefreq' => 'monthly', 'priority' => '0.7'],
         ];
 
         Project::query()
-            ->select(['slug', 'updated_at'])
+            ->select(['id', 'slug', 'updated_at'])
+            ->with('translations')
             ->orderByDesc('updated_at')
             ->get()
             ->each(function (Project $project) use (&$pages) {
                 $pages[] = [
                     'name' => 'public.projects.show',
                     'params' => ['slug' => $project->slug],
+                    'locales' => $project->availableLocales(),
                     'lastmod' => $project->updated_at?->toAtomString(),
                     'changefreq' => 'monthly',
                     'priority' => '0.8',
@@ -35,17 +39,19 @@ class SitemapController extends Controller
         $urls = [];
 
         foreach ($pages as $page) {
-            $english = route($page['name'], $page['params']);
-            $indonesian = route('id.'.$page['name'], $page['params']);
-            $alternates = [
-                'en' => $english,
-                'id' => $indonesian,
-                'x-default' => $english,
-            ];
+            $alternates = [];
 
-            foreach ([$english, $indonesian] as $loc) {
+            foreach ($page['locales'] as $locale) {
+                $alternates[$locale] = localized_route($page['name'], $page['params'], true, $locale);
+            }
+
+            if (isset($alternates['en'])) {
+                $alternates['x-default'] = $alternates['en'];
+            }
+
+            foreach ($page['locales'] as $locale) {
                 $urls[] = [
-                    'loc' => $loc,
+                    'loc' => $alternates[$locale],
                     'alternates' => $alternates,
                     'lastmod' => $page['lastmod'] ?? null,
                     'changefreq' => $page['changefreq'],

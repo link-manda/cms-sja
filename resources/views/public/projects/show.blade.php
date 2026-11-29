@@ -21,6 +21,8 @@
         'seoUrl' => localized_route('public.projects.show', $project->slug),
         'seoImage' => $seoImage,
         'seoType' => 'article',
+        'seoAlternates' => locale_alternates($availableLocales),
+        'seoRobots' => in_array(app()->getLocale(), $availableLocales, true) ? null : 'noindex, follow',
     ])
 
     <link rel="preload" as="image" href="{{ $project->cardImageUrl() }}" media="(max-width: 767px)" fetchpriority="high">

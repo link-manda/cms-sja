@@ -300,5 +300,7 @@ return [
     'language' => [
         'en' => 'English',
         'id' => 'Bahasa Indonesia',
+        'es' => 'Español',
+        'ru' => 'Русский',
     ],
 ];

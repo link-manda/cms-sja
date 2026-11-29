@@ -4,6 +4,7 @@ use App\Models\Category;
 use App\Models\Setting;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Str;
 
 if (! function_exists('setting')) {
     /**
@@ -44,13 +45,44 @@ if (! function_exists('format_wa_number')) {
     }
 }
 
+if (! function_exists('locale_config')) {
+    /**
+     * Get the configuration for a supported locale.
+     *
+     * @return array<string, string>
+     */
+    function locale_config(?string $locale = null): array
+    {
+        $locale ??= app()->getLocale();
+
+        return config('locales.supported.'.$locale, config('locales.supported.en', []));
+    }
+}
+
+if (! function_exists('locale_base_route_name')) {
+    /**
+     * Strip a locale prefix from a route name.
+     */
+    function locale_base_route_name(string $name): string
+    {
+        foreach (array_keys(config('locales.supported')) as $locale) {
+            if ($locale !== 'en' && str_starts_with($name, $locale.'.')) {
+                return substr($name, strlen($locale) + 1);
+            }
+        }
+
+        return $name;
+    }
+}
+
 if (! function_exists('localized_route')) {
     /**
-     * Generate the route for the active public locale.
+     * Generate the route for a public locale.
      */
-    function localized_route(string $name, $parameters = [], bool $absolute = true): string
+    function localized_route(string $name, $parameters = [], bool $absolute = true, ?string $locale = null): string
     {
-        $target = app()->getLocale() === 'id' ? 'id.'.$name : $name;
+        $locale ??= app()->getLocale();
+        $target = $locale === 'en' ? $name : $locale.'.'.$name;
 
         if (! Route::has($target)) {
             $target = $name;
@@ -61,9 +93,9 @@ if (! function_exists('localized_route')) {
 }
 
 if (! function_exists('localized_home_url')) {
-    function localized_home_url(): string
+    function localized_home_url(?string $locale = null): string
     {
-        return app()->getLocale() === 'id' ? route('id.home') : route('home');
+        return localized_route('home', [], true, $locale);
     }
 }
 
@@ -76,17 +108,20 @@ if (! function_exists('locale_route')) {
         $current = $name ?? request()->route()?->getName();
 
         if (! $current) {
-            return $locale === 'id' ? route('id.home') : route('home');
+            return localized_home_url($locale);
         }
 
-        $base = str_starts_with($current, 'id.') ? substr($current, 3) : $current;
-        $target = $locale === 'id' ? 'id.'.$base : $base;
+        $base = locale_base_route_name($current);
+        $target = $locale === 'en' ? $base : $locale.'.'.$base;
 
         if (! Route::has($target)) {
-            return $locale === 'id' ? route('id.home') : route('home');
+            return localized_home_url($locale);
         }
 
-        return route($target, $parameters ?: request()->route()->parameters());
+        $url = route($target, $parameters ?: request()->route()->parameters());
+        $query = request()->getQueryString();
+
+        return $query ? $url.'?'.$query : $url;
     }
 }
 
@@ -94,9 +129,10 @@ if (! function_exists('locale_alternates')) {
     /**
      * Return the reciprocal hreflang URLs for the current page.
      *
+     * @param  array<int, string>|null  $locales
      * @return array<string, string>
      */
-    function locale_alternates(): array
+    function locale_alternates(?array $locales = null): array
     {
         $current = request()->route()?->getName();
 
@@ -104,19 +140,41 @@ if (! function_exists('locale_alternates')) {
             return [];
         }
 
-        $base = str_starts_with($current, 'id.') ? substr($current, 3) : $current;
+        $base = locale_base_route_name($current);
 
-        if (! Route::has($base) || ! Route::has('id.'.$base)) {
+        if (! Route::has($base)) {
             return [];
         }
 
+        $locales ??= array_keys(config('locales.supported'));
         $parameters = request()->route()->parameters();
+        $alternates = [];
 
-        return [
-            'en' => route($base, $parameters),
-            'id' => route('id.'.$base, $parameters),
-            'x-default' => route($base, $parameters),
-        ];
+        foreach ($locales as $locale) {
+            $target = $locale === 'en' ? $base : $locale.'.'.$base;
+
+            if (Route::has($target)) {
+                $alternates[$locale] = route($target, $parameters);
+            }
+        }
+
+        if (isset($alternates['en'])) {
+            $alternates['x-default'] = $alternates['en'];
+        }
+
+        return $alternates;
+    }
+}
+
+if (! function_exists('public_route_is')) {
+    /**
+     * Match a public route name regardless of its locale prefix.
+     */
+    function public_route_is(string $pattern): bool
+    {
+        $name = request()->route()?->getName();
+
+        return $name !== null && Str::is($pattern, locale_base_route_name($name));
     }
 }
 
