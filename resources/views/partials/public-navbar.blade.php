@@ -10,7 +10,7 @@
                         onerror="this.src='https://ui-avatars.com/api/?name=SJA&background=11161B&color=FAF9F6'">
                 </div>
                 <div class="flex flex-col">
-                    <span class="font-display font-bold text-primary tracking-tight text-base sm:text-lg group-hover:text-secondary transition-colors duration-200">
+                    <span class="font-display font-bold text-primary tracking-tight text-base sm:text-lg whitespace-nowrap group-hover:text-secondary transition-colors duration-200">
                         Sistem Jaya Abadi
                     </span>
                     <span class="text-[9px] uppercase tracking-[0.2em] font-medium text-muted -mt-1 hidden sm:block">
@@ -20,7 +20,7 @@
             </a>
 
             <!-- Desktop Navigation Links -->
-            <nav class="hidden lg:flex items-center space-x-1 sm:space-x-2">
+            <nav class="hidden xl:flex items-center space-x-1 sm:space-x-2">
                 <a href="{{ $homeUrl }}#home"
                     class="px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-muted hover:text-primary hover:bg-black/5 transition-all duration-200">
                     {{ __('public.nav.home') }}
@@ -65,7 +65,7 @@
                 <!-- Nested Island CTA with Kinetic Motion -->
                 <a href="https://wa.me/{{ format_wa_number(setting('contact_whatsapp', '628123456789')) }}?text=Hello%20PT%20Sistem%20Jaya%20Abadi,%20I%20would%20like%20to%20consult%20about%20a%20construction%20project."
                     target="_blank" rel="noopener noreferrer"
-                    class="rounded-full bg-secondary hover:bg-secondary-hover text-white pl-4 sm:pl-5 pr-2 py-2 flex items-center gap-2.5 font-semibold text-xs uppercase tracking-wider shadow-sm hover:shadow-glow active:scale-[0.98] transition-all duration-300 group">
+                    class="rounded-full bg-secondary hover:bg-secondary-hover text-white pl-4 sm:pl-5 pr-2 py-2 flex items-center gap-2.5 font-semibold text-xs uppercase tracking-wider whitespace-nowrap shadow-sm hover:shadow-glow active:scale-[0.98] transition-all duration-300 group">
                     <span>{{ __('public.nav.consult') }}</span>
                     <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:scale-110 transition-transform duration-300">
                         <span class="material-symbols-outlined text-sm font-bold">north_east</span>
@@ -74,7 +74,7 @@
             </div>
 
             <!-- Mobile Hamburger Morph Trigger -->
-            <button class="lg:hidden p-2 text-primary focus:outline-none rounded-full hover:bg-black/5 transition"
+            <button class="xl:hidden p-2 text-primary focus:outline-none rounded-full hover:bg-black/5 transition"
                 id="mobile-menu-btn"
                 aria-label="{{ __('public.nav.toggle_menu') }}"
                 onclick="toggleMobileMenu()">
@@ -88,7 +88,7 @@
 
         <!-- Mobile Full-Screen Glass Menu Modal -->
         <div id="mobile-menu"
-            class="hidden lg:hidden glass-card mt-3 rounded-3xl p-6 flex flex-col space-y-4 shadow-ambient transition-all duration-500 ease-haptic border border-white/80">
+            class="hidden xl:hidden glass-card mt-3 rounded-3xl p-6 flex flex-col space-y-4 shadow-ambient transition-all duration-500 ease-haptic border border-white/80">
             <div class="flex flex-col space-y-2">
                 <a href="{{ $homeUrl }}#home" onclick="toggleMobileMenu()"
                     class="text-sm font-semibold uppercase tracking-wider text-muted hover:text-primary p-2.5 rounded-xl hover:bg-black/5 transition">

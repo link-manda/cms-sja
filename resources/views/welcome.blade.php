@@ -45,7 +45,7 @@
                 </div>
 
                 <!-- Editorial Headline -->
-                <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold text-primary leading-[1.08] tracking-tight mb-6">
+                <h1 class="font-display text-3xl sm:text-5xl xl:text-6xl font-extrabold text-primary leading-[1.08] tracking-tight mb-6">
                     {{ __('public.hero.title_before') }}<span class="text-gradient">{{ __('public.hero.title_highlight') }}</span>{{ __('public.hero.title_after') }}
                 </h1>
 
@@ -134,16 +134,7 @@
                     </div>
                 </div>
 
-                <!-- Floating Showcase Card (Bottom-Left) -->
-                <div class="absolute -bottom-6 -left-6 glass-card rounded-2xl p-4 sm:p-5 shadow-2xl border border-white/80 flex items-center gap-4 max-w-xs hidden sm:flex">
-                    <div class="w-12 h-12 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center font-bold shrink-0">
-                        <span class="material-symbols-outlined text-2xl">architecture</span>
-                    </div>
-                    <div>
-                        <p class="text-xs font-bold text-primary">{{ __('public.hero.structural') }}</p>
-                        <p class="text-[11px] text-muted leading-tight mt-0.5">{{ __('public.hero.structural_desc') }}</p>
-                    </div>
-                </div>
+
             </div>
 
         </div>
