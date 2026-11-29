@@ -22,7 +22,7 @@ class PublicIndonesianTest extends TestCase
         $response->assertSee('<link rel="alternate" hreflang="en" href="'.url('/').'">', false);
         $response->assertSee('<link rel="alternate" hreflang="id" href="'.url('/id').'">', false);
         $response->assertSee('<link rel="alternate" hreflang="x-default" href="'.url('/').'">', false);
-        $response->assertSee('Konstruksi Bali');
+        $response->assertSee('Kontraktor Bali');
         $response->assertSee('Konsultasikan Proyek Anda');
         $response->assertSee('Tentang Kami');
         $response->assertDontSee('Consult Your Project');
