@@ -22,23 +22,23 @@
             <!-- Desktop Navigation Links -->
             <nav class="hidden xl:flex items-center space-x-1 sm:space-x-2">
                 <a href="{{ $homeUrl }}#home"
-                    class="px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-muted hover:text-primary hover:bg-black/5 transition-all duration-200">
+                    class="px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider whitespace-nowrap text-muted hover:text-primary hover:bg-black/5 transition-all duration-200">
                     {{ __('public.nav.home') }}
                 </a>
                 <a href="{{ $homeUrl }}#about"
-                    class="px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-muted hover:text-primary hover:bg-black/5 transition-all duration-200">
+                    class="px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider whitespace-nowrap text-muted hover:text-primary hover:bg-black/5 transition-all duration-200">
                     {{ __('public.nav.about') }}
                 </a>
                 <a href="{{ $homeUrl }}#services"
-                    class="px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-muted hover:text-primary hover:bg-black/5 transition-all duration-200">
+                    class="px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider whitespace-nowrap text-muted hover:text-primary hover:bg-black/5 transition-all duration-200">
                     {{ __('public.nav.services') }}
                 </a>
                 <a href="{{ localized_route('public.projects.index') }}"
-                    class="px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-200 {{ public_route_is('public.projects.*') ? 'bg-primary text-white shadow-sm' : 'text-muted hover:text-primary hover:bg-black/5' }}">
+                    class="px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-all duration-200 {{ public_route_is('public.projects.*') ? 'bg-primary text-white shadow-sm' : 'text-muted hover:text-primary hover:bg-black/5' }}">
                     {{ __('public.nav.projects') }}
                 </a>
                 <a href="{{ localized_route('public.calculator.index') }}"
-                    class="px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-200 {{ public_route_is('public.calculator.*') ? 'bg-primary text-white shadow-sm' : 'text-muted hover:text-primary hover:bg-black/5' }}">
+                    class="px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-all duration-200 {{ public_route_is('public.calculator.*') ? 'bg-primary text-white shadow-sm' : 'text-muted hover:text-primary hover:bg-black/5' }}">
                     {{ __('public.nav.calculator') }}
                 </a>
 

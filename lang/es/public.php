@@ -8,7 +8,7 @@ return [
 
     'nav' => [
         'home' => 'Inicio',
-        'about' => 'Sobre nosotros',
+        'about' => 'Nosotros',
         'services' => 'Servicios',
         'projects' => 'Proyectos',
         'projects_portfolio' => 'Portafolio de proyectos',
