@@ -11,6 +11,10 @@
 <link rel="canonical" href="{{ $seoUrl }}">
 <meta property="og:type" content="{{ $type ?? 'website' }}">
 <meta property="og:site_name" content="PT Sistem Jaya Abadi">
+<meta property="og:locale" content="{{ app()->getLocale() === 'id' ? 'id_ID' : 'en_US' }}">
+@if (request()->routeIs('home') || request()->routeIs('id.home'))
+    <meta property="og:locale:alternate" content="{{ app()->getLocale() === 'id' ? 'en_US' : 'id_ID' }}">
+@endif
 <meta property="og:title" content="{{ $seoTitle }}">
 <meta property="og:description" content="{{ $seoDescription }}">
 <meta property="og:url" content="{{ $seoUrl }}">

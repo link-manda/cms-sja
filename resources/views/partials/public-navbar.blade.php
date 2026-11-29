@@ -1,9 +1,10 @@
 <!-- Floating Island Navigation (Architectural Edition) -->
+@php($homeUrl = app()->getLocale() === 'id' ? url('/id') : url('/'))
 <header class="fixed top-4 inset-x-0 z-50 transition-all duration-500 ease-haptic" id="navbar">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="glass-pill rounded-full px-5 sm:px-6 py-3 flex justify-between items-center transition-all duration-300">
             <!-- Brand Identity -->
-            <a href="{{ url('/') }}" class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-xl">
+            <a href="{{ $homeUrl }}" class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-xl">
                 <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center p-1.5 shadow-sm border border-black/5 group-hover:shadow-md group-hover:scale-105 transition-all duration-300">
                     <img src="{{ asset('assets/logo-256.png') }}" alt="PT Sistem Jaya Abadi Logo" class="w-full h-full object-contain"
                         onerror="this.src='https://ui-avatars.com/api/?name=SJA&background=11161B&color=FAF9F6'">
@@ -13,33 +14,42 @@
                         Sistem Jaya Abadi
                     </span>
                     <span class="text-[9px] uppercase tracking-[0.2em] font-medium text-muted -mt-1 hidden sm:block">
-                        General Contractor
+                        {{ __('public.nav.general_contractor') }}
                     </span>
                 </div>
             </a>
 
             <!-- Desktop Navigation Links -->
             <nav class="hidden lg:flex items-center space-x-1 sm:space-x-2">
-                <a href="{{ url('/') }}#home"
+                <a href="{{ $homeUrl }}#home"
                     class="px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-muted hover:text-primary hover:bg-black/5 transition-all duration-200">
-                    Home
+                    {{ __('public.nav.home') }}
                 </a>
-                <a href="{{ url('/') }}#about"
+                <a href="{{ $homeUrl }}#about"
                     class="px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-muted hover:text-primary hover:bg-black/5 transition-all duration-200">
-                    About Us
+                    {{ __('public.nav.about') }}
                 </a>
-                <a href="{{ url('/') }}#services"
+                <a href="{{ $homeUrl }}#services"
                     class="px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-muted hover:text-primary hover:bg-black/5 transition-all duration-200">
-                    Services
+                    {{ __('public.nav.services') }}
                 </a>
                 <a href="{{ route('public.projects.index') }}"
                     class="px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-200 {{ request()->routeIs('public.projects.*') ? 'bg-primary text-white shadow-sm' : 'text-muted hover:text-primary hover:bg-black/5' }}">
-                    Projects
+                    {{ __('public.nav.projects') }}
                 </a>
                 <a href="{{ route('public.calculator.index') }}"
                     class="px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-200 {{ request()->routeIs('public.calculator.*') ? 'bg-primary text-white shadow-sm' : 'text-muted hover:text-primary hover:bg-black/5' }}">
-                    Price Calculator
+                    {{ __('public.nav.calculator') }}
                 </a>
+
+                @if (request()->routeIs('home') || request()->routeIs('id.home'))
+                    <div class="ml-2 flex items-center rounded-full border border-black/10 bg-white/70 p-1 text-[10px] font-bold uppercase tracking-wider" aria-label="{{ __('public.nav.language') }}">
+                        <a href="{{ url('/') }}" hreflang="en" @if (app()->getLocale() === 'en') aria-current="page" @endif
+                            class="rounded-full px-2.5 py-1 transition {{ app()->getLocale() === 'en' ? 'bg-primary text-white' : 'text-muted hover:text-primary' }}">EN</a>
+                        <a href="{{ url('/id') }}" hreflang="id" @if (app()->getLocale() === 'id') aria-current="page" @endif
+                            class="rounded-full px-2.5 py-1 transition {{ app()->getLocale() === 'id' ? 'bg-primary text-white' : 'text-muted hover:text-primary' }}">ID</a>
+                    </div>
+                @endif
             </nav>
 
             <!-- Right Actions: Auth & Button-in-Button CTA -->
@@ -48,7 +58,7 @@
                     <a href="{{ url('/dashboard') }}"
                         class="text-xs font-semibold uppercase tracking-wider text-primary hover:text-secondary px-3 py-2 rounded-full hover:bg-black/5 transition flex items-center gap-1.5">
                         <span class="material-symbols-outlined text-base">dashboard</span>
-                        <span>Dashboard</span>
+                        <span>{{ __('public.nav.dashboard') }}</span>
                     </a>
                 @endauth
 
@@ -56,7 +66,7 @@
                 <a href="https://wa.me/{{ format_wa_number(setting('contact_whatsapp', '628123456789')) }}?text=Hello%20PT%20Sistem%20Jaya%20Abadi,%20I%20would%20like%20to%20consult%20about%20a%20construction%20project."
                     target="_blank" rel="noopener noreferrer"
                     class="rounded-full bg-secondary hover:bg-secondary-hover text-white pl-4 sm:pl-5 pr-2 py-2 flex items-center gap-2.5 font-semibold text-xs uppercase tracking-wider shadow-sm hover:shadow-glow active:scale-[0.98] transition-all duration-300 group">
-                    <span>Project Consultation</span>
+                    <span>{{ __('public.nav.consult') }}</span>
                     <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:scale-110 transition-transform duration-300">
                         <span class="material-symbols-outlined text-sm font-bold">north_east</span>
                     </span>
@@ -66,7 +76,7 @@
             <!-- Mobile Hamburger Morph Trigger -->
             <button class="lg:hidden p-2 text-primary focus:outline-none rounded-full hover:bg-black/5 transition"
                 id="mobile-menu-btn"
-                aria-label="Toggle navigation menu"
+                aria-label="{{ __('public.nav.toggle_menu') }}"
                 onclick="toggleMobileMenu()">
                 <div class="w-6 h-5 flex flex-col justify-between items-center relative" id="hamburger-icon">
                     <span class="w-full h-0.5 bg-primary rounded-full transition-all duration-300 ease-haptic origin-left" id="line-1"></span>
@@ -80,31 +90,42 @@
         <div id="mobile-menu"
             class="hidden lg:hidden glass-card mt-3 rounded-3xl p-6 flex flex-col space-y-4 shadow-ambient transition-all duration-500 ease-haptic border border-white/80">
             <div class="flex flex-col space-y-2">
-                <a href="{{ url('/') }}#home" onclick="toggleMobileMenu()"
+                <a href="{{ $homeUrl }}#home" onclick="toggleMobileMenu()"
                     class="text-sm font-semibold uppercase tracking-wider text-muted hover:text-primary p-2.5 rounded-xl hover:bg-black/5 transition">
-                    Home
+                    {{ __('public.nav.home') }}
                 </a>
-                <a href="{{ url('/') }}#about" onclick="toggleMobileMenu()"
+                <a href="{{ $homeUrl }}#about" onclick="toggleMobileMenu()"
                     class="text-sm font-semibold uppercase tracking-wider text-muted hover:text-primary p-2.5 rounded-xl hover:bg-black/5 transition">
-                    About Us
+                    {{ __('public.nav.about') }}
                 </a>
-                <a href="{{ url('/') }}#services" onclick="toggleMobileMenu()"
+                <a href="{{ $homeUrl }}#services" onclick="toggleMobileMenu()"
                     class="text-sm font-semibold uppercase tracking-wider text-muted hover:text-primary p-2.5 rounded-xl hover:bg-black/5 transition">
-                    Services
+                    {{ __('public.nav.services') }}
                 </a>
                 <a href="{{ route('public.projects.index') }}" onclick="toggleMobileMenu()"
                     class="text-sm font-semibold uppercase tracking-wider p-2.5 rounded-xl transition {{ request()->routeIs('public.projects.*') ? 'bg-primary text-white font-bold' : 'text-muted hover:text-primary hover:bg-black/5' }}">
-                    Projects Portfolio
+                    {{ __('public.nav.projects_portfolio') }}
                 </a>
                 <a href="{{ route('public.calculator.index') }}" onclick="toggleMobileMenu()"
                     class="text-sm font-semibold uppercase tracking-wider p-2.5 rounded-xl transition {{ request()->routeIs('public.calculator.*') ? 'bg-primary text-white font-bold' : 'text-muted hover:text-primary hover:bg-black/5' }}">
-                    Price Calculator
+                    {{ __('public.nav.calculator') }}
                 </a>
+                @if (request()->routeIs('home') || request()->routeIs('id.home'))
+                    <div class="flex items-center justify-between border-t border-black/5 pt-3 mt-1">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-muted">{{ __('public.nav.language') }}</span>
+                        <div class="flex items-center rounded-full border border-black/10 bg-white/70 p-1 text-[10px] font-bold uppercase tracking-wider">
+                            <a href="{{ url('/') }}" hreflang="en" @if (app()->getLocale() === 'en') aria-current="page" @endif
+                                class="rounded-full px-2.5 py-1 transition {{ app()->getLocale() === 'en' ? 'bg-primary text-white' : 'text-muted hover:text-primary' }}">EN</a>
+                            <a href="{{ url('/id') }}" hreflang="id" @if (app()->getLocale() === 'id') aria-current="page" @endif
+                                class="rounded-full px-2.5 py-1 transition {{ app()->getLocale() === 'id' ? 'bg-primary text-white' : 'text-muted hover:text-primary' }}">ID</a>
+                        </div>
+                    </div>
+                @endif
                 @auth
                     <a href="{{ url('/dashboard') }}"
                         class="text-sm font-semibold uppercase tracking-wider text-primary p-2.5 rounded-xl hover:bg-black/5 transition flex items-center gap-2">
                         <span class="material-symbols-outlined text-lg">dashboard</span>
-                        <span>Admin Dashboard</span>
+                        <span>{{ __('public.nav.admin_dashboard') }}</span>
                     </a>
                 @endauth
             </div>
@@ -113,7 +134,7 @@
                 <a href="https://wa.me/{{ format_wa_number(setting('contact_whatsapp', '628123456789')) }}?text=Hello%20PT%20Sistem%20Jaya%20Abadi,%20I%20would%20like%20to%20consult%20about%20a%20construction%20project."
                     target="_blank" rel="noopener noreferrer"
                     class="w-full rounded-2xl bg-secondary hover:bg-secondary-hover text-white py-3.5 px-5 flex items-center justify-center gap-2 font-bold text-xs uppercase tracking-wider shadow-sm transition-all duration-200">
-                    <span>Project Consultation</span>
+                    <span>{{ __('public.nav.consult') }}</span>
                     <span class="material-symbols-outlined text-sm">north_east</span>
                 </a>
             </div>

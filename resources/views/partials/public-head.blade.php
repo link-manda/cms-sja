@@ -10,6 +10,12 @@
     'type' => $seoType ?? 'website',
 ])
 
+@if (request()->routeIs('home') || request()->routeIs('id.home'))
+    <link rel="alternate" hreflang="en" href="{{ url('/') }}">
+    <link rel="alternate" hreflang="id" href="{{ url('/id') }}">
+    <link rel="alternate" hreflang="x-default" href="{{ url('/') }}">
+@endif
+
 <link rel="icon" type="image/png" href="{{ asset('assets/logo-256.png') }}" />
 
 @php

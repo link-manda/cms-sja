@@ -14,7 +14,7 @@ use App\Http\Controllers\SitemapController;
 use App\Models\Project;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
+$home = function () {
     $projects = Project::with('category')
         ->orderByRaw("CASE WHEN status = 'Ongoing' THEN 0 ELSE 1 END")
         ->latest()
@@ -22,7 +22,15 @@ Route::get('/', function () {
         ->get();
 
     return view('welcome', compact('projects'));
-});
+};
+
+Route::get('/', $home)->name('home');
+
+Route::get('/id', function () use ($home) {
+    app()->setLocale('id');
+
+    return $home();
+})->name('id.home');
 
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 Route::get('/robots.txt', [RobotsController::class, 'index'])->name('robots');

@@ -12,9 +12,22 @@ class SitemapController extends Controller
      */
     public function index(): Response
     {
+        $homeAlternates = [
+            'en' => url('/'),
+            'id' => url('/id'),
+            'x-default' => url('/'),
+        ];
+
         $urls = [
             [
                 'loc' => url('/'),
+                'alternates' => $homeAlternates,
+                'changefreq' => 'weekly',
+                'priority' => '1.0',
+            ],
+            [
+                'loc' => url('/id'),
+                'alternates' => $homeAlternates,
                 'changefreq' => 'weekly',
                 'priority' => '1.0',
             ],
