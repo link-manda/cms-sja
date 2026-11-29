@@ -7,7 +7,7 @@
     <div class="glass-card rounded-[2rem] p-6 sm:p-8 border border-black/5 shadow-ambient">
         <div class="flex items-start justify-between gap-4 mb-5">
             <div>
-                <h3 class="font-display text-xl sm:text-2xl font-bold text-primary tracking-tight">Location &amp; Nearby</h3>
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-primary tracking-tight">{{ __('public.nearby.title') }}</h3>
             </div>
             <div class="w-11 h-11 rounded-2xl bg-secondary/10 text-secondary flex items-center justify-center shrink-0">
                 <span class="material-symbols-outlined text-2xl">explore</span>
@@ -23,7 +23,7 @@
                     data-tile-attribution="{{ \App\Support\MapTiles::attribution() }}"
                     data-tile-max-zoom="{{ \App\Support\MapTiles::maxZoom() }}"
                     data-title="{{ $project->title }}" data-location="{{ $project->location ?? 'Indonesia' }}"
-                    aria-label="Map showing the location of {{ $project->title }}"></div>
+                    aria-label="{{ __('public.nearby.map_aria', ['title' => $project->translatedTitle()]) }}"></div>
 
                 <div class="absolute top-3 left-3 z-[500] inline-flex max-w-[80%] items-center gap-1.5 rounded-full bg-white/90 backdrop-blur-md border border-black/5 px-3 py-1.5 shadow-sm pointer-events-none">
                     <span class="material-symbols-outlined text-sm text-secondary shrink-0" aria-hidden="true">location_on</span>
@@ -36,7 +36,7 @@
                     <span class="material-symbols-outlined text-xl" aria-hidden="true">location_on</span>
                 </div>
                 <div class="min-w-0">
-                    <p class="text-[10px] font-bold uppercase tracking-wider text-muted">Project Location</p>
+                    <p class="text-[10px] font-bold uppercase tracking-wider text-muted">{{ __('public.nearby.project_location') }}</p>
                     <p class="text-sm font-bold text-primary truncate">{{ $project->location ?? 'Indonesia' }}</p>
                 </div>
             </div>
@@ -45,8 +45,8 @@
         @if ($hasNearby)
             <div class="mt-5">
                 <div class="flex items-center justify-between mb-2.5">
-                    <p class="text-[10px] font-bold text-muted uppercase tracking-[0.18em]">Nearby Amenities</p>
-                    <span class="text-[10px] font-bold text-muted">{{ $project->nearbyPlaces->count() }} places</span>
+                    <p class="text-[10px] font-bold text-muted uppercase tracking-[0.18em]">{{ __('public.nearby.amenities') }}</p>
+                    <span class="text-[10px] font-bold text-muted">{{ __('public.nearby.places', ['count' => $project->nearbyPlaces->count()]) }}</span>
                 </div>
 
                 <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -60,7 +60,7 @@
                             </div>
 
                             <div class="mt-2 flex items-center justify-between gap-2">
-                                <span class="text-[9px] text-muted font-semibold uppercase tracking-wider truncate">{{ $place->category_label }}</span>
+                                <span class="text-[9px] text-muted font-semibold uppercase tracking-wider truncate">{{ nearby_category_label($place->category) }}</span>
                                 <span class="text-[9px] font-bold text-primary whitespace-nowrap">
                                     @if ($place->distance_label)
                                         {{ $place->distance_label }}
@@ -79,7 +79,7 @@
         <a href="{{ $project->googleMapsUrl() }}" target="_blank" rel="noopener noreferrer"
             class="mt-5 w-full inline-flex items-center justify-center gap-2 rounded-xl border border-primary/15 bg-white/70 hover:bg-primary hover:border-primary text-primary hover:text-white py-3.5 px-4 text-xs font-bold uppercase tracking-wider transition-all duration-200 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
             <span class="material-symbols-outlined text-base" aria-hidden="true">map</span>
-            <span>Visit Location</span>
+            <span>{{ __('public.nearby.visit') }}</span>
             <span class="material-symbols-outlined text-sm" aria-hidden="true">north_east</span>
         </a>
     </div>

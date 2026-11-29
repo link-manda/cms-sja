@@ -12,7 +12,7 @@
 <meta property="og:type" content="{{ $type ?? 'website' }}">
 <meta property="og:site_name" content="PT Sistem Jaya Abadi">
 <meta property="og:locale" content="{{ app()->getLocale() === 'id' ? 'id_ID' : 'en_US' }}">
-@if (request()->routeIs('home') || request()->routeIs('id.home'))
+@if (count(locale_alternates()) > 1)
     <meta property="og:locale:alternate" content="{{ app()->getLocale() === 'id' ? 'en_US' : 'id_ID' }}">
 @endif
 <meta property="og:title" content="{{ $seoTitle }}">

@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Models\Category;
+use App\Models\Project;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -46,5 +48,124 @@ class PublicIndonesianTest extends TestCase
         $response->assertSee('hreflang="id"', false);
         $response->assertSee('hreflang="en"', false);
         $response->assertSee('hreflang="x-default"', false);
+    }
+
+    public function test_indonesian_projects_index_is_fully_localized(): void
+    {
+        $category = Category::factory()->create(['name' => 'Residential', 'slug' => 'residential']);
+        $project = Project::factory()->create([
+            'category_id' => $category->id,
+            'title' => 'Tropical Villa',
+            'slug' => 'tropical-villa',
+            'description' => 'English description.',
+            'status' => 'Ongoing',
+        ]);
+        $project->translations()->create([
+            'locale' => 'id',
+            'title' => 'Villa Tropis',
+            'description' => 'Deskripsi proyek tropis.',
+            'meta_title' => 'Villa Tropis | Proyek',
+            'meta_description' => 'Deskripsi meta proyek tropis.',
+        ]);
+
+        $response = $this->get('/id/projects');
+
+        $response->assertOk();
+        $response->assertSee('<html lang="id"', false);
+        $response->assertSee('<title>Proyek Konstruksi di Bali &amp; Indonesia | PT Sistem Jaya Abadi</title>', false);
+        $response->assertSee('Portofolio Proyek');
+        $response->assertSee('Filter Berdasarkan Sektor');
+        $response->assertSee('Villa Tropis');
+        $response->assertSee('<link rel="canonical" href="'.url('/id/projects').'">', false);
+        $response->assertSee('<link rel="alternate" hreflang="en" href="'.url('/projects').'">', false);
+        $response->assertSee('<link rel="alternate" hreflang="id" href="'.url('/id/projects').'">', false);
+        $response->assertSee('hreflang="en" href="'.url('/projects').'"', false);
+        $response->assertSee('hreflang="id" href="'.url('/id/projects').'"', false);
+        $response->assertDontSee('Projects Portfolio');
+    }
+
+    public function test_indonesian_project_detail_uses_translated_content_and_metadata(): void
+    {
+        $project = Project::factory()->create([
+            'title' => 'Tropical Villa',
+            'slug' => 'tropical-villa',
+            'description' => 'English description.',
+            'status' => 'Completed',
+            'meta_title' => 'English meta title',
+            'meta_description' => 'English meta description.',
+        ]);
+        $project->translations()->create([
+            'locale' => 'id',
+            'title' => 'Villa Tropis',
+            'description' => 'Deskripsi proyek tropis yang lengkap.',
+            'meta_title' => 'Villa Tropis | Studi Kasus',
+            'meta_description' => 'Deskripsi meta proyek tropis.',
+        ]);
+
+        $response = $this->get('/id/case-study/tropical-villa');
+
+        $response->assertOk();
+        $response->assertSee('<html lang="id"', false);
+        $response->assertSee('<title>Villa Tropis | Studi Kasus</title>', false);
+        $response->assertSee('<meta name="description" content="Deskripsi meta proyek tropis.">', false);
+        $response->assertSee('Deskripsi proyek tropis yang lengkap.');
+        $response->assertSee('Kembali ke Portofolio Proyek');
+        $response->assertSee('Spesifikasi Teknis Arsitektur');
+        $response->assertSee('<link rel="canonical" href="'.url('/id/case-study/tropical-villa').'">', false);
+        $response->assertSee('<link rel="alternate" hreflang="en" href="'.url('/case-study/tropical-villa').'">', false);
+        $response->assertDontSee('English description.');
+        $this->assertStringNotContainsString('__contextArgs', $response->getContent());
+    }
+
+    public function test_indonesian_project_detail_falls_back_to_english_content(): void
+    {
+        $project = Project::factory()->create([
+            'title' => 'Fallback Villa',
+            'slug' => 'fallback-villa',
+            'description' => 'English fallback description.',
+            'status' => 'Ongoing',
+            'meta_title' => 'Fallback English Meta',
+            'meta_description' => 'Fallback English meta description.',
+        ]);
+
+        $response = $this->get('/id/case-study/fallback-villa');
+
+        $response->assertOk();
+        $response->assertSee('<html lang="id"', false);
+        $response->assertSee('Fallback Villa');
+        $response->assertSee('English fallback description.');
+        $response->assertSee('Kembali ke Portofolio Proyek');
+        $response->assertSee('<title>Fallback English Meta</title>', false);
+    }
+
+    public function test_indonesian_calculator_is_localized(): void
+    {
+        $response = $this->get('/id/pricing-calculator');
+
+        $response->assertOk();
+        $response->assertSee('<html lang="id"', false);
+        $response->assertSee('<title>Kalkulator Biaya Konstruksi Bali | PT Sistem Jaya Abadi</title>', false);
+        $response->assertSee('Kalkulator Biaya Bangun');
+        $response->assertSee('Estimator Visual');
+        $response->assertSee('<link rel="canonical" href="'.url('/id/pricing-calculator').'">', false);
+        $response->assertSee('<link rel="alternate" hreflang="en" href="'.url('/pricing-calculator').'">', false);
+        $response->assertDontSee('Construction Cost Calculator Bali | PT Sistem Jaya Abadi</title>', false);
+    }
+
+    public function test_sitemap_lists_every_page_in_both_locales(): void
+    {
+        Project::factory()->create(['slug' => 'sitemap-project']);
+
+        $response = $this->get('/sitemap.xml');
+
+        $response->assertOk();
+
+        foreach (['/projects', '/pricing-calculator', '/case-study/sitemap-project'] as $path) {
+            $response->assertSee('<loc>'.url($path).'</loc>', false);
+            $response->assertSee('<loc>'.url('/id'.$path).'</loc>', false);
+        }
+
+        // Home, projects index, calculator, and one project page in two locales.
+        $this->assertSame(8, substr_count($response->getContent(), '<loc>'));
     }
 }

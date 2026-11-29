@@ -116,6 +116,47 @@ class ProjectCrudTest extends TestCase
         Storage::disk('public')->assertExists('projects/'.$project->image);
     }
 
+    public function test_authenticated_user_can_store_indonesian_translation(): void
+    {
+        Storage::fake('public');
+
+        $image = UploadedFile::fake()->image('project.jpg');
+        $category = Category::factory()->create();
+
+        $response = $this->actingAs($this->user)->post(route('projects.store'), [
+            'title' => 'Modern Residence',
+            'slug' => 'modern-residence',
+            'category_id' => $category->id,
+            'location' => 'Jakarta',
+            'description' => 'Minimalist modern townhouse.',
+            'image' => $image,
+            'status' => 'Ongoing',
+            'translation_id' => [
+                'title' => 'Hunian Modern',
+                'description' => 'Rumah kota modern minimalis.',
+                'meta_title' => 'Hunian Modern | Proyek',
+                'meta_description' => 'Deskripsi meta hunian modern.',
+            ],
+        ]);
+
+        $response->assertRedirect(route('projects.index'));
+
+        $project = Project::where('slug', 'modern-residence')->firstOrFail();
+
+        $this->assertDatabaseHas('project_translations', [
+            'project_id' => $project->id,
+            'locale' => 'id',
+            'title' => 'Hunian Modern',
+            'description' => 'Rumah kota modern minimalis.',
+        ]);
+
+        $this->actingAs($this->user)
+            ->get(route('projects.edit', $project))
+            ->assertOk()
+            ->assertSee('Hunian Modern')
+            ->assertSee('Rumah kota modern minimalis.');
+    }
+
     public function test_authenticated_user_can_view_edit_form(): void
     {
         $project = Project::factory()->create([
@@ -159,6 +200,12 @@ class ProjectCrudTest extends TestCase
             'description' => 'Modern renovated house.',
             'image' => $newImage,
             'status' => 'Completed',
+            'translation_id' => [
+                'title' => 'Rumah Renovasi',
+                'description' => 'Rumah modern hasil renovasi.',
+                'meta_title' => 'Rumah Renovasi | Proyek',
+                'meta_description' => 'Deskripsi meta rumah renovasi.',
+            ],
         ]);
 
         $response->assertRedirect(route('projects.index'));
@@ -168,6 +215,12 @@ class ProjectCrudTest extends TestCase
             'slug' => 'renovated-house',
             'category_id' => $category->id,
             'status' => 'Completed',
+        ]);
+        $this->assertDatabaseHas('project_translations', [
+            'project_id' => $project->id,
+            'locale' => 'id',
+            'title' => 'Rumah Renovasi',
+            'description' => 'Rumah modern hasil renovasi.',
         ]);
 
         $project->refresh();

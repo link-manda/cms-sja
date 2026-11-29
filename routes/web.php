@@ -11,11 +11,12 @@ use App\Http\Controllers\RobotsController;
 use App\Http\Controllers\RoutingController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\SitemapController;
+use App\Http\Middleware\SetLocale;
 use App\Models\Project;
 use Illuminate\Support\Facades\Route;
 
 $home = function () {
-    $projects = Project::with('category')
+    $projects = Project::with(['category', 'translations'])
         ->orderByRaw("CASE WHEN status = 'Ongoing' THEN 0 ELSE 1 END")
         ->latest()
         ->take(4)
@@ -24,22 +25,23 @@ $home = function () {
     return view('welcome', compact('projects'));
 };
 
-Route::get('/', $home)->name('home');
-
-Route::get('/id', function () use ($home) {
-    app()->setLocale('id');
-
-    return $home();
-})->name('id.home');
+Route::get('/', $home)->middleware(SetLocale::class.':en')->name('home');
 
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 Route::get('/robots.txt', [RobotsController::class, 'index'])->name('robots');
 
-Route::get('/projects', [PublicProjectController::class, 'index'])->name('public.projects.index');
-Route::get('/case-study/{slug}', [PublicProjectController::class, 'show'])->name('public.projects.show');
+Route::get('/projects', [PublicProjectController::class, 'index'])->middleware(SetLocale::class.':en')->name('public.projects.index');
+Route::get('/case-study/{slug}', [PublicProjectController::class, 'show'])->middleware(SetLocale::class.':en')->name('public.projects.show');
 
 // Public pricing calculator: WAJIB di atas grup catch-all {any} agar tidak tertangkap auth middleware.
-Route::get('/pricing-calculator', [PublicCalculatorController::class, 'index'])->name('public.calculator.index');
+Route::get('/pricing-calculator', [PublicCalculatorController::class, 'index'])->middleware(SetLocale::class.':en')->name('public.calculator.index');
+
+Route::prefix('id')->name('id.')->middleware(SetLocale::class.':id')->group(function () use ($home) {
+    Route::get('/', $home)->name('home');
+    Route::get('/projects', [PublicProjectController::class, 'index'])->name('public.projects.index');
+    Route::get('/case-study/{slug}', [PublicProjectController::class, 'show'])->name('public.projects.show');
+    Route::get('/pricing-calculator', [PublicCalculatorController::class, 'index'])->name('public.calculator.index');
+});
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::redirect('/admin', '/dashboard');

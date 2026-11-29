@@ -61,8 +61,10 @@ class ProjectController extends Controller
     {
         $validatedData = $request->validated();
         $validatedData['is_for_sale_or_rent'] = $request->boolean('is_for_sale_or_rent');
+        unset($validatedData['translation_id']);
 
-        $this->projectService->createProject($validatedData);
+        $project = $this->projectService->createProject($validatedData);
+        $this->saveIndonesianTranslation($project, $request);
 
         return redirect()->route('projects.index')->with('success', 'Project created successfully!');
     }
@@ -191,7 +193,7 @@ class ProjectController extends Controller
     public function edit(Project $project)
     {
         $categories = Category::orderBy('name')->get();
-        $project->load('nearbyPlaces');
+        $project->load('nearbyPlaces', 'translations');
 
         return view('projects.edit', compact('project', 'categories'));
     }
@@ -205,8 +207,10 @@ class ProjectController extends Controller
     {
         $validatedData = $request->validated();
         $validatedData['is_for_sale_or_rent'] = $request->boolean('is_for_sale_or_rent');
+        unset($validatedData['translation_id']);
 
         $this->projectService->updateProject($project, $validatedData);
+        $this->saveIndonesianTranslation($project, $request);
 
         return redirect()->route('projects.index')->with('success', 'Project updated successfully!');
     }
@@ -288,5 +292,34 @@ class ProjectController extends Controller
         ]);
 
         return back()->with('success', 'Gallery image deleted successfully!');
+    }
+
+    /**
+     * Save the optional Indonesian translation submitted with the project form.
+     */
+    private function saveIndonesianTranslation(Project $project, Request $request): void
+    {
+        $data = $request->input('translation_id');
+
+        if (! is_array($data)) {
+            return;
+        }
+
+        $title = trim((string) ($data['title'] ?? ''));
+        $description = trim((string) ($data['description'] ?? ''));
+
+        if ($title === '' && $description === '') {
+            return;
+        }
+
+        $project->translations()->updateOrCreate(
+            ['locale' => 'id'],
+            [
+                'title' => $title !== '' ? $title : $project->title,
+                'description' => $description !== '' ? $description : $project->description,
+                'meta_title' => $data['meta_title'] ?? null,
+                'meta_description' => $data['meta_description'] ?? null,
+            ]
+        );
     }
 }

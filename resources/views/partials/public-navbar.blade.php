@@ -1,5 +1,5 @@
 <!-- Floating Island Navigation (Architectural Edition) -->
-@php($homeUrl = app()->getLocale() === 'id' ? url('/id') : url('/'))
+@php($homeUrl = localized_home_url())
 <header class="fixed top-4 inset-x-0 z-50 transition-all duration-500 ease-haptic" id="navbar">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="glass-pill rounded-full px-5 sm:px-6 py-3 flex justify-between items-center transition-all duration-300">
@@ -33,20 +33,20 @@
                     class="px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-muted hover:text-primary hover:bg-black/5 transition-all duration-200">
                     {{ __('public.nav.services') }}
                 </a>
-                <a href="{{ route('public.projects.index') }}"
-                    class="px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-200 {{ request()->routeIs('public.projects.*') ? 'bg-primary text-white shadow-sm' : 'text-muted hover:text-primary hover:bg-black/5' }}">
+                <a href="{{ localized_route('public.projects.index') }}"
+                    class="px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-200 {{ request()->routeIs('public.projects.*', 'id.public.projects.*') ? 'bg-primary text-white shadow-sm' : 'text-muted hover:text-primary hover:bg-black/5' }}">
                     {{ __('public.nav.projects') }}
                 </a>
-                <a href="{{ route('public.calculator.index') }}"
-                    class="px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-200 {{ request()->routeIs('public.calculator.*') ? 'bg-primary text-white shadow-sm' : 'text-muted hover:text-primary hover:bg-black/5' }}">
+                <a href="{{ localized_route('public.calculator.index') }}"
+                    class="px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-200 {{ request()->routeIs('public.calculator.*', 'id.public.calculator.*') ? 'bg-primary text-white shadow-sm' : 'text-muted hover:text-primary hover:bg-black/5' }}">
                     {{ __('public.nav.calculator') }}
                 </a>
 
-                @if (request()->routeIs('home') || request()->routeIs('id.home'))
+                @if (request()->routeIs('home', 'id.home', 'public.*', 'id.public.*'))
                     <div class="ml-2 flex items-center rounded-full border border-black/10 bg-white/70 p-1 text-[10px] font-bold uppercase tracking-wider" aria-label="{{ __('public.nav.language') }}">
-                        <a href="{{ url('/') }}" hreflang="en" @if (app()->getLocale() === 'en') aria-current="page" @endif
+                        <a href="{{ locale_route('en') }}" hreflang="en" @if (app()->getLocale() === 'en') aria-current="page" @endif
                             class="rounded-full px-2.5 py-1 transition {{ app()->getLocale() === 'en' ? 'bg-primary text-white' : 'text-muted hover:text-primary' }}">EN</a>
-                        <a href="{{ url('/id') }}" hreflang="id" @if (app()->getLocale() === 'id') aria-current="page" @endif
+                        <a href="{{ locale_route('id') }}" hreflang="id" @if (app()->getLocale() === 'id') aria-current="page" @endif
                             class="rounded-full px-2.5 py-1 transition {{ app()->getLocale() === 'id' ? 'bg-primary text-white' : 'text-muted hover:text-primary' }}">ID</a>
                     </div>
                 @endif
@@ -63,7 +63,7 @@
                 @endauth
 
                 <!-- Nested Island CTA with Kinetic Motion -->
-                <a href="https://wa.me/{{ format_wa_number(setting('contact_whatsapp', '628123456789')) }}?text=Hello%20PT%20Sistem%20Jaya%20Abadi,%20I%20would%20like%20to%20consult%20about%20a%20construction%20project."
+                <a href="https://wa.me/{{ format_wa_number(setting('contact_whatsapp', '628123456789')) }}?text={{ urlencode(__('public.wa.consult')) }}"
                     target="_blank" rel="noopener noreferrer"
                     class="rounded-full bg-secondary hover:bg-secondary-hover text-white pl-4 sm:pl-5 pr-2 py-2 flex items-center gap-2.5 font-semibold text-xs uppercase tracking-wider whitespace-nowrap shadow-sm hover:shadow-glow active:scale-[0.98] transition-all duration-300 group">
                     <span>{{ __('public.nav.consult') }}</span>
@@ -102,21 +102,21 @@
                     class="text-sm font-semibold uppercase tracking-wider text-muted hover:text-primary p-2.5 rounded-xl hover:bg-black/5 transition">
                     {{ __('public.nav.services') }}
                 </a>
-                <a href="{{ route('public.projects.index') }}" onclick="toggleMobileMenu()"
-                    class="text-sm font-semibold uppercase tracking-wider p-2.5 rounded-xl transition {{ request()->routeIs('public.projects.*') ? 'bg-primary text-white font-bold' : 'text-muted hover:text-primary hover:bg-black/5' }}">
+                <a href="{{ localized_route('public.projects.index') }}" onclick="toggleMobileMenu()"
+                    class="text-sm font-semibold uppercase tracking-wider p-2.5 rounded-xl transition {{ request()->routeIs('public.projects.*', 'id.public.projects.*') ? 'bg-primary text-white font-bold' : 'text-muted hover:text-primary hover:bg-black/5' }}">
                     {{ __('public.nav.projects_portfolio') }}
                 </a>
-                <a href="{{ route('public.calculator.index') }}" onclick="toggleMobileMenu()"
-                    class="text-sm font-semibold uppercase tracking-wider p-2.5 rounded-xl transition {{ request()->routeIs('public.calculator.*') ? 'bg-primary text-white font-bold' : 'text-muted hover:text-primary hover:bg-black/5' }}">
+                <a href="{{ localized_route('public.calculator.index') }}" onclick="toggleMobileMenu()"
+                    class="text-sm font-semibold uppercase tracking-wider p-2.5 rounded-xl transition {{ request()->routeIs('public.calculator.*', 'id.public.calculator.*') ? 'bg-primary text-white font-bold' : 'text-muted hover:text-primary hover:bg-black/5' }}">
                     {{ __('public.nav.calculator') }}
                 </a>
-                @if (request()->routeIs('home') || request()->routeIs('id.home'))
+                @if (request()->routeIs('home', 'id.home', 'public.*', 'id.public.*'))
                     <div class="flex items-center justify-between border-t border-black/5 pt-3 mt-1">
                         <span class="text-[10px] font-bold uppercase tracking-wider text-muted">{{ __('public.nav.language') }}</span>
                         <div class="flex items-center rounded-full border border-black/10 bg-white/70 p-1 text-[10px] font-bold uppercase tracking-wider">
-                            <a href="{{ url('/') }}" hreflang="en" @if (app()->getLocale() === 'en') aria-current="page" @endif
+                            <a href="{{ locale_route('en') }}" hreflang="en" @if (app()->getLocale() === 'en') aria-current="page" @endif
                                 class="rounded-full px-2.5 py-1 transition {{ app()->getLocale() === 'en' ? 'bg-primary text-white' : 'text-muted hover:text-primary' }}">EN</a>
-                            <a href="{{ url('/id') }}" hreflang="id" @if (app()->getLocale() === 'id') aria-current="page" @endif
+                            <a href="{{ locale_route('id') }}" hreflang="id" @if (app()->getLocale() === 'id') aria-current="page" @endif
                                 class="rounded-full px-2.5 py-1 transition {{ app()->getLocale() === 'id' ? 'bg-primary text-white' : 'text-muted hover:text-primary' }}">ID</a>
                         </div>
                     </div>
@@ -131,7 +131,7 @@
             </div>
 
             <div class="pt-2 border-t border-black/5">
-                <a href="https://wa.me/{{ format_wa_number(setting('contact_whatsapp', '628123456789')) }}?text=Hello%20PT%20Sistem%20Jaya%20Abadi,%20I%20would%20like%20to%20consult%20about%20a%20construction%20project."
+                <a href="https://wa.me/{{ format_wa_number(setting('contact_whatsapp', '628123456789')) }}?text={{ urlencode(__('public.wa.consult')) }}"
                     target="_blank" rel="noopener noreferrer"
                     class="w-full rounded-2xl bg-secondary hover:bg-secondary-hover text-white py-3.5 px-5 flex items-center justify-center gap-2 font-bold text-xs uppercase tracking-wider shadow-sm transition-all duration-200">
                     <span>{{ __('public.nav.consult') }}</span>

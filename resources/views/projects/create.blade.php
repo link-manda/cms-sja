@@ -394,6 +394,38 @@
 
                 @include('projects.partials.location-nearby-fields', ['nearbyPlaces' => []])
 
+                <!-- Indonesian Translation (Optional) -->
+                <div class="border-t border-default-200 pt-5">
+                    <h6 class="text-sm font-semibold text-default-800 mb-1 flex items-center gap-1">
+                        <i class="size-4" data-lucide="languages"></i> Indonesian Translation (Optional)
+                    </h6>
+                    <p class="text-xs text-default-500 mb-4">Leave blank to use the English content as fallback.</p>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block font-medium text-default-900 text-sm mb-2" for="translation_id_title">Title (Indonesian)</label>
+                            <input class="form-input" id="translation_id_title" name="translation_id[title]" value="{{ old('translation_id.title') }}" placeholder="Indonesian project title..." type="text" />
+                            <x-input-error :messages="$errors->get('translation_id.title')" class="mt-2" />
+                        </div>
+                        <div>
+                            <label class="block font-medium text-default-900 text-sm mb-2" for="translation_id_description">Description (Indonesian)</label>
+                            <textarea class="form-input min-h-[120px]" id="translation_id_description" name="translation_id[description]" placeholder="Indonesian project description...">{{ old('translation_id.description') }}</textarea>
+                            <x-input-error :messages="$errors->get('translation_id.description')" class="mt-2" />
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block font-medium text-default-900 text-sm mb-2" for="translation_id_meta_title">Meta Title (Indonesian)</label>
+                                <input class="form-input" id="translation_id_meta_title" name="translation_id[meta_title]" value="{{ old('translation_id.meta_title') }}" placeholder="Indonesian SEO title..." type="text" />
+                                <x-input-error :messages="$errors->get('translation_id.meta_title')" class="mt-2" />
+                            </div>
+                            <div>
+                                <label class="block font-medium text-default-900 text-sm mb-2" for="translation_id_meta_description">Meta Description (Indonesian)</label>
+                                <textarea class="form-input min-h-[80px]" id="translation_id_meta_description" name="translation_id[meta_description]" placeholder="Indonesian SEO description...">{{ old('translation_id.meta_description') }}</textarea>
+                                <x-input-error :messages="$errors->get('translation_id.meta_description')" class="mt-2" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- SEO Settings (Optional) -->
                 <div class="border-t border-default-200 pt-5">
                     <h6 class="text-sm font-semibold text-default-800 mb-4 flex items-center gap-1">

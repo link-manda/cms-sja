@@ -14,10 +14,11 @@ class PublicProjectController extends Controller
      */
     public function show(string $slug): View
     {
-        $project = Project::where('slug', $slug)->with(['images', 'nearbyPlaces'])->firstOrFail();
+        $project = Project::where('slug', $slug)->with(['category', 'images', 'nearbyPlaces', 'translations'])->firstOrFail();
 
         // Fetch related projects (excluding current) to display in the bottom section
         $relatedProjects = Project::where('id', '!=', $project->id)
+            ->with(['category', 'translations'])
             ->latest()
             ->take(3)
             ->get();
@@ -31,7 +32,7 @@ class PublicProjectController extends Controller
                 'srcset' => $project->heroSrcset(),
                 'embedUrl' => null,
                 'thumb' => $project->cardImageUrl(),
-                'alt' => $project->title.($project->location ? ' in '.$project->location : ''),
+                'alt' => $project->translatedTitle().($project->location ? ' in '.$project->location : ''),
             ],
         ];
 
@@ -45,7 +46,7 @@ class PublicProjectController extends Controller
                 'videoUrl' => $isR2Video ? $img->video_stream_url : null,
                 'storageDisk' => $img->storage_disk ?? 'public',
                 'thumb' => ($img->type === 'video') ? ($img->thumbnail_url ?: $imagePath) : ($img->thumb_url ?: $imagePath),
-                'alt' => $img->alt_text ?: $project->title,
+                'alt' => $img->alt_text ?: $project->translatedTitle(),
             ];
         }
 
@@ -57,7 +58,7 @@ class PublicProjectController extends Controller
      */
     public function index(Request $request): View
     {
-        $query = Project::query();
+        $query = Project::with(['category', 'translations']);
 
         if ($request->filled('category')) {
             $query->where('category_id', $request->category);

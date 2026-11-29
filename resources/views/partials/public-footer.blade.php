@@ -1,5 +1,5 @@
 <!-- Master Architectural Footer -->
-@php($homeUrl = app()->getLocale() === 'id' ? url('/id') : url('/'))
+@php($homeUrl = localized_home_url())
 <footer class="bg-surface-dark text-white relative z-10 overflow-hidden border-t border-white/10 mt-auto">
     <!-- Subtle Background Ambient Mesh -->
     <div class="absolute -top-32 -right-32 w-96 h-96 bg-secondary/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -25,7 +25,7 @@
                 <div class="flex items-center gap-3 pt-2">
                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-mono text-muted-light">
                         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        ISO & LPJK Certified Standards
+                        {{ __('public.footer.certified') }}
                     </span>
                 </div>
             </div>
@@ -37,8 +37,8 @@
                     <li><a href="{{ $homeUrl }}#home" class="text-muted-light hover:text-white transition-colors duration-200">{{ __('public.footer.home') }}</a></li>
                     <li><a href="{{ $homeUrl }}#about" class="text-muted-light hover:text-white transition-colors duration-200">{{ __('public.footer.about') }}</a></li>
                     <li><a href="{{ $homeUrl }}#services" class="text-muted-light hover:text-white transition-colors duration-200">{{ __('public.footer.services') }}</a></li>
-                    <li><a href="{{ route('public.projects.index') }}" class="text-muted-light hover:text-white transition-colors duration-200">{{ __('public.footer.projects') }}</a></li>
-                    <li><a href="{{ route('public.calculator.index') }}" class="text-muted-light hover:text-white transition-colors duration-200">{{ __('public.footer.calculator') }}</a></li>
+                    <li><a href="{{ localized_route('public.projects.index') }}" class="text-muted-light hover:text-white transition-colors duration-200">{{ __('public.footer.projects') }}</a></li>
+                    <li><a href="{{ localized_route('public.calculator.index') }}" class="text-muted-light hover:text-white transition-colors duration-200">{{ __('public.footer.calculator') }}</a></li>
                 </ul>
             </div>
 

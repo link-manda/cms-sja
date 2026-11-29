@@ -25,6 +25,42 @@ class Project extends Model
         return $this->hasMany(ProjectImage::class);
     }
 
+    public function translations(): HasMany
+    {
+        return $this->hasMany(ProjectTranslation::class);
+    }
+
+    public function translation(?string $locale = null): ?ProjectTranslation
+    {
+        $locale ??= app()->getLocale();
+
+        if ($this->relationLoaded('translations')) {
+            return $this->translations->firstWhere('locale', $locale);
+        }
+
+        return $this->translations()->where('locale', $locale)->first();
+    }
+
+    public function translatedTitle(?string $locale = null): string
+    {
+        return $this->translation($locale)?->title ?: $this->title;
+    }
+
+    public function translatedDescription(?string $locale = null): string
+    {
+        return $this->translation($locale)?->description ?: $this->description;
+    }
+
+    public function translatedMetaTitle(?string $locale = null): ?string
+    {
+        return $this->translation($locale)?->meta_title ?: $this->meta_title;
+    }
+
+    public function translatedMetaDescription(?string $locale = null): ?string
+    {
+        return $this->translation($locale)?->meta_description ?: $this->meta_description;
+    }
+
     public function nearbyPlaces(): HasMany
     {
         return $this->hasMany(ProjectNearbyPlace::class)

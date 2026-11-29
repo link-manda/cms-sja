@@ -3,9 +3,9 @@
 
 <head>
     @php
-        $seoTitle = $project->meta_title ?? $project->title.' - Case Study | PT Sistem Jaya Abadi';
-        $seoDescription = $project->meta_description
-            ?: Str::limit(preg_replace('/\s+/', ' ', strip_tags($project->description)), 155);
+        $seoTitle = $project->translatedMetaTitle() ?: $project->translatedTitle().__('public.show.case_study_suffix');
+        $seoDescription = $project->translatedMetaDescription()
+            ?: Str::limit(preg_replace('/\s+/', ' ', strip_tags($project->translatedDescription())), 155);
         $seoImage = str_starts_with($project->image, 'http')
             ? $project->image
             : (file_exists(public_path('assets/' . $project->image))
@@ -18,7 +18,7 @@
         'pageTitle' => $seoTitle,
         'seoTitle' => $seoTitle,
         'seoDescription' => $seoDescription,
-        'seoUrl' => route('public.projects.show', $project->slug),
+        'seoUrl' => localized_route('public.projects.show', $project->slug),
         'seoImage' => $seoImage,
         'seoType' => 'article',
     ])
@@ -31,10 +31,10 @@
 
         <script type="application/ld+json">
             {!! json_encode([
-                '@context' => 'https://schema.org',
+                '@@context' => 'https://schema.org',
                 '@type' => 'Place',
-                'name' => $project->title,
-                'url' => route('public.projects.show', $project->slug),
+                'name' => $project->translatedTitle(),
+                'url' => localized_route('public.projects.show', $project->slug),
                 'image' => $seoImage,
                 'description' => $seoDescription,
                 'address' => [
@@ -54,26 +54,26 @@
 
     <script type="application/ld+json">
         {!! json_encode([
-            '@context' => 'https://schema.org',
+            '@@context' => 'https://schema.org',
             '@type' => 'BreadcrumbList',
             'itemListElement' => [
                 [
                     '@type' => 'ListItem',
                     'position' => 1,
-                    'name' => 'Home',
-                    'item' => url('/'),
+                    'name' => __('public.show.home'),
+                    'item' => localized_route('home'),
                 ],
                 [
                     '@type' => 'ListItem',
                     'position' => 2,
-                    'name' => 'Projects',
-                    'item' => route('public.projects.index'),
+                    'name' => __('public.show.projects'),
+                    'item' => localized_route('public.projects.index'),
                 ],
                 [
                     '@type' => 'ListItem',
                     'position' => 3,
-                    'name' => $project->title,
-                    'item' => route('public.projects.show', $project->slug),
+                    'name' => $project->translatedTitle(),
+                    'item' => localized_route('public.projects.show', $project->slug),
                 ],
             ],
         ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
@@ -94,10 +94,10 @@
     <section class="pt-36 sm:pt-44 md:pt-48 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto z-10 relative w-full">
         <!-- Breadcrumbs -->
         <div class="mb-8 animate-reveal-up">
-            <a href="{{ route('public.projects.index') }}"
+            <a href="{{ localized_route('public.projects.index') }}"
                 class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted hover:text-primary transition-all group px-4 py-2 rounded-full glass-card border border-black/5 shadow-ambient">
                 <span class="material-symbols-outlined text-sm transform group-hover:-translate-x-1 transition-transform">arrow_back</span>
-                <span>Back to Projects Portfolio</span>
+                <span>{{ __('public.show.back') }}</span>
             </a>
         </div>
 
@@ -105,15 +105,15 @@
         <div class="max-w-4xl mb-12">
             <div class="flex items-center gap-3 mb-4 flex-wrap">
                 <span class="px-3.5 py-1.5 rounded-full bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-widest border border-primary/10">
-                    {{ $project->category->name ?? 'General Contractor' }}
+                    {{ category_label($project->category) }}
                 </span>
                 <span class="px-3.5 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest {{ $project->status === 'Completed' ? 'bg-emerald-500/10 text-emerald-600 border border-emerald-500/20' : 'bg-secondary/10 text-secondary border border-secondary/20' }}">
-                    {{ $project->status }}
+                    {{ status_label($project->status) }}
                 </span>
             </div>
 
             <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold text-primary leading-[1.1] tracking-tight mb-4 break-words">
-                {{ $project->title }}
+                {{ $project->translatedTitle() }}
             </h1>
 
             <p class="text-sm sm:text-base text-muted flex items-center gap-2 font-medium">
@@ -137,7 +137,7 @@
                         'srcset' => $project->heroSrcset(),
                         'embedUrl' => null,
                         'thumb' => $project->cardImageUrl(),
-                        'alt' => $project->title.($project->location ? ' in '.$project->location : ''),
+                        'alt' => $project->translatedTitle().($project->location ? ' in '.$project->location : ''),
                     ],
                 ];
 
@@ -152,7 +152,7 @@
                             'videoUrl' => $isR2Video ? $img->video_stream_url : null,
                             'storageDisk' => $img->storage_disk ?? 'public',
                             'thumb' => ($img->type === 'video') ? ($img->thumbnail_url ?: $imagePath) : ($img->thumb_url ?: $imagePath),
-                            'alt' => $img->alt_text ?: $project->title,
+                            'alt' => $img->alt_text ?: $project->translatedTitle(),
                         ];
                     }
                 }
@@ -168,7 +168,7 @@
             <div class="relative rounded-[2.5rem] overflow-hidden glass-card shadow-2xl border border-black/5 w-full aspect-video md:aspect-[21/9] bg-neutral-950 group">
                 
                 <!-- Main Image Element -->
-                <img id="main-carousel-img" src="{{ $allMediaItems[0]['src'] }}" alt="{{ $allMediaItems[0]['alt'] ?? $project->title }}"
+                <img id="main-carousel-img" src="{{ $allMediaItems[0]['src'] }}" alt="{{ $allMediaItems[0]['alt'] ?? $project->translatedTitle() }}"
                     @if (!empty($allMediaItems[0]['srcset'])) srcset="{{ $allMediaItems[0]['srcset'] }}" sizes="(min-width: 1024px) 1200px, 100vw" @endif
                     class="w-full h-full object-cover transition-transform duration-700 ease-haptic cursor-pointer"
                     onclick="openLightbox(currentImageIndex)" decoding="async" fetchpriority="high">
@@ -177,7 +177,7 @@
                 <div id="main-video-container" class="hidden absolute inset-0 w-full h-full flex items-center justify-center bg-neutral-950 p-4 sm:p-8">
                     <!-- Video Facade (Poster + Play Button) -->
                     <div id="video-facade" class="relative w-full h-full max-w-5xl aspect-video mx-auto flex items-center justify-center cursor-pointer group/facade overflow-hidden rounded-2xl shadow-2xl border border-white/10" onclick="playCurrentVideo()">
-                        <img id="video-facade-thumb" src="" alt="Video thumbnail" class="w-full h-full object-cover group-hover/facade:scale-105 transition-transform duration-500">
+                        <img id="video-facade-thumb" src="" alt="{{ __('public.show.video_thumb') }}" class="w-full h-full object-cover group-hover/facade:scale-105 transition-transform duration-500">
                         <div class="absolute inset-0 bg-black/40 group-hover/facade:bg-black/30 transition-colors flex items-center justify-center">
                             <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-red-600/90 hover:bg-red-600 text-white flex items-center justify-center shadow-2xl group-hover/facade:scale-110 transition-all">
                                 <span class="material-symbols-outlined text-4xl sm:text-5xl ml-1">play_arrow</span>
@@ -199,7 +199,7 @@
 
                 <!-- Status Pill on Cinema Frame -->
                 <div class="absolute top-6 right-6 glass-card px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase border border-white/40 shadow-sm z-20 pointer-events-none {{ $project->status === 'Completed' ? 'text-emerald-400' : 'text-secondary' }}">
-                    {{ $project->status }}
+                    {{ status_label($project->status) }}
                 </div>
 
                 <!-- Fullscreen Cinema / Expand Button Overlay -->
@@ -207,16 +207,16 @@
                     aria-haspopup="dialog" aria-controls="gallery-lightbox"
                     class="group/expand absolute bottom-4 left-4 sm:bottom-6 sm:left-6 glass-card hover:bg-white px-4 sm:px-5 py-2.5 min-h-[44px] rounded-full text-xs font-bold text-primary hover:text-secondary tracking-wider uppercase border border-white/80 shadow-ambient hover:shadow-lg z-20 transition-all duration-300 ease-haptic flex items-center gap-2 cursor-pointer select-none whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary active:scale-95">
                     <span class="material-symbols-outlined text-base text-secondary group-hover/expand:scale-110 transition-transform shrink-0" aria-hidden="true">fullscreen</span>
-                    <span id="expand-label">Click Image to Expand</span>
+                    <span id="expand-label">{{ __('public.show.expand') }}</span>
                 </button>
 
                 @if (count($allMediaItems) > 1)
                     <!-- Navigation Arrows -->
-                    <button onclick="prevImage(event)" aria-label="Previous media"
+                    <button onclick="prevImage(event)" aria-label="{{ __('public.show.prev') }}"
                         class="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 w-12 h-12 flex items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-md hover:bg-secondary transition-all opacity-0 group-hover:opacity-100 z-20 border border-white/20 hover:scale-110 shadow-lg cursor-pointer">
                         <span class="material-symbols-outlined text-3xl font-light">chevron_left</span>
                     </button>
-                    <button onclick="nextImage(event)" aria-label="Next media"
+                    <button onclick="nextImage(event)" aria-label="{{ __('public.show.next') }}"
                         class="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 w-12 h-12 flex items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-md hover:bg-secondary transition-all opacity-0 group-hover:opacity-100 z-20 border border-white/20 hover:scale-110 shadow-lg cursor-pointer">
                         <span class="material-symbols-outlined text-3xl font-light">chevron_right</span>
                     </button>
@@ -230,7 +230,7 @@
                         <button onclick="setImage({{ $index }})" id="thumb-{{ $index }}"
                             class="carousel-thumb snap-start relative shrink-0 w-28 h-20 md:w-36 md:h-24 rounded-2xl overflow-hidden border-2 {{ $index === 0 ? 'border-secondary opacity-100 scale-100 shadow-md' : 'border-transparent opacity-50 hover:opacity-100 scale-95 hover:scale-100' }} transition-all duration-300 cursor-pointer">
                             <img src="{{ $item['thumb'] }}" class="w-full h-full object-cover"
-                                alt="{{ $item['alt'] ?? $project->title }}" loading="lazy" decoding="async">
+                                alt="{{ $item['alt'] ?? $project->translatedTitle() }}" loading="lazy" decoding="async">
                             @if ($item['type'] === 'video')
                                 <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider {{ ($item['storageDisk'] ?? '') === 'r2' ? 'bg-primary' : 'bg-red-600' }} text-white rounded flex items-center gap-0.5 shadow pointer-events-none">
                                     <span class="material-symbols-outlined text-[11px]">{{ ($item['storageDisk'] ?? '') === 'r2' ? 'videocam' : 'play_arrow' }}</span>
@@ -250,12 +250,12 @@
             <div class="lg:col-span-7 space-y-8">
                 <!-- Overview Card -->
                 <div class="glass-card rounded-[2rem] p-8 sm:p-10 border border-black/5 shadow-ambient">
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-secondary mb-2 inline-block">Scope &amp; Narrative</span>
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-secondary mb-2 inline-block">{{ __('public.show.scope') }}</span>
                     <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-primary mb-6 border-b border-black/5 pb-4 tracking-tight">
-                        Project Overview &amp; Execution
+                        {{ __('public.show.overview') }}
                     </h2>
                     <div class="text-muted text-sm sm:text-base leading-relaxed whitespace-pre-line space-y-4">
-                        {{ $project->description }}
+                        {{ $project->translatedDescription() }}
                     </div>
                 </div>
 
@@ -263,28 +263,30 @@
                 @if ($project->is_for_sale_or_rent)
                     @php
                         $listingTitle = match($project->property_type) {
-                            'Rent' => 'Rental Property Offering',
-                            'Sale' => 'Property For Sale',
-                            'Investment' => 'Commercial & Property Investment',
-                            default => 'Commercial & Property Offering',
+                            'Rent' => __('public.show.listing_title_rent'),
+                            'Sale' => __('public.show.listing_title_sale'),
+                            'Investment' => __('public.show.listing_title_investment'),
+                            default => __('public.show.listing_title_default'),
                         };
                         $listingBadge = match($project->property_type) {
-                            'Rent' => 'For Rent',
-                            'Sale' => 'For Sale',
-                            'Investment' => 'Investment Opportunity',
-                            default => !empty($project->property_type) ? 'For ' . $project->property_type : 'Property Offering',
+                            'Rent' => __('public.show.listing_badge_rent'),
+                            'Sale' => __('public.show.listing_badge_sale'),
+                            'Investment' => __('public.show.listing_badge_investment'),
+                            default => !empty($project->property_type)
+                                ? __('public.show.listing_badge_for_type', ['type' => $project->property_type])
+                                : __('public.show.listing_badge_default'),
                         };
                         $waBtnLabel = match($project->property_type) {
-                            'Rent' => 'Inquire Rental Availability',
-                            'Sale' => 'Inquire Property Purchase',
-                            'Investment' => 'Inquire Investment Specifications',
-                            default => 'Inquire About This Property',
+                            'Rent' => __('public.show.wa_label_rent'),
+                            'Sale' => __('public.show.wa_label_sale'),
+                            'Investment' => __('public.show.wa_label_investment'),
+                            default => __('public.show.wa_label_default'),
                         };
                         $waText = match($project->property_type) {
-                            'Rent' => 'Hello PT Sistem Jaya Abadi, I am interested in renting / boarding room for ' . $project->title,
-                            'Sale' => 'Hello PT Sistem Jaya Abadi, I am interested in purchasing property ' . $project->title,
-                            'Investment' => 'Hello PT Sistem Jaya Abadi, I am interested in the property investment opportunity for ' . $project->title,
-                            default => 'Hello PT Sistem Jaya Abadi, I am interested in the property for ' . $project->title,
+                            'Rent' => __('public.show.wa_message_rent', ['title' => $project->translatedTitle()]),
+                            'Sale' => __('public.show.wa_message_sale', ['title' => $project->translatedTitle()]),
+                            'Investment' => __('public.show.wa_message_investment', ['title' => $project->translatedTitle()]),
+                            default => __('public.show.wa_message_default', ['title' => $project->translatedTitle()]),
                         };
                     @endphp
                     <div class="glass-card rounded-[2rem] p-8 sm:p-10 border border-emerald-500/20 shadow-2xl relative overflow-hidden bg-linear-to-br from-white via-white to-emerald-50/30">
@@ -300,22 +302,22 @@
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                             <div class="bg-white/90 p-4 rounded-2xl border border-black/5 shadow-sm">
-                                <span class="block text-[10px] font-bold text-muted uppercase tracking-wider mb-1">Listing Type</span>
+                                <span class="block text-[10px] font-bold text-muted uppercase tracking-wider mb-1">{{ __('public.show.listing_type') }}</span>
                                 <span class="font-display font-bold text-primary text-lg">{{ $listingBadge }}</span>
                             </div>
                             <div class="bg-white/90 p-4 rounded-2xl border border-secondary/20 shadow-sm">
-                                <span class="block text-[10px] font-bold text-muted uppercase tracking-wider mb-1">Pricing Valuation</span>
+                                <span class="block text-[10px] font-bold text-muted uppercase tracking-wider mb-1">{{ __('public.show.pricing') }}</span>
                                 @if ($project->price !== null)
                                     <span class="font-display font-bold text-secondary text-lg sm:text-xl">Rp {{ number_format((float) $project->price, 0, ',', '.') }}</span>
                                 @else
-                                    <span class="font-display font-bold text-slate-500 text-base italic">Price on Request</span>
+                                    <span class="font-display font-bold text-slate-500 text-base italic">{{ __('public.show.price_on_request') }}</span>
                                 @endif
                             </div>
                         </div>
 
                         @if (strcasecmp($project->property_type ?? '', 'Rent') !== 0 && filled($project->roi_estimation))
                             <div class="bg-emerald-500/10 p-5 rounded-2xl border border-emerald-500/20 mb-6">
-                                <span class="block text-[10px] font-bold text-emerald-700 uppercase tracking-wider mb-1.5">Projected ROI &amp; Feasibility</span>
+                                <span class="block text-[10px] font-bold text-emerald-700 uppercase tracking-wider mb-1.5">{{ __('public.show.roi') }}</span>
                                 <p class="text-xs sm:text-sm text-primary/80 leading-relaxed">{{ $project->roi_estimation }}</p>
                             </div>
                         @endif
@@ -339,59 +341,59 @@
 
                     <h3 class="font-display text-xl font-bold text-white border-b border-white/10 pb-4 mb-6 tracking-tight relative z-10 flex items-center gap-2">
                         <span class="material-symbols-outlined text-secondary text-2xl">tune</span>
-                        <span>Technical Architectural Specs</span>
+                        <span>{{ __('public.show.specs') }}</span>
                     </h3>
 
                     <div class="space-y-4 relative z-10 text-xs sm:text-sm">
                         <div class="flex items-start justify-between gap-4 py-2 border-b border-white/5">
-                            <span class="text-white/50 uppercase tracking-wider font-semibold">Category</span>
-                            <span class="max-w-[65%] break-words text-right font-semibold text-white">{{ $project->category->name ?? 'General' }}</span>
+                            <span class="text-white/50 uppercase tracking-wider font-semibold">{{ __('public.show.category') }}</span>
+                            <span class="max-w-[65%] break-words text-right font-semibold text-white">{{ category_label($project->category) }}</span>
                         </div>
 
                         <div class="flex items-start justify-between gap-4 py-2 border-b border-white/5">
-                            <span class="text-white/50 uppercase tracking-wider font-semibold">Location</span>
+                            <span class="text-white/50 uppercase tracking-wider font-semibold">{{ __('public.show.location') }}</span>
                             <span class="max-w-[65%] break-words text-right font-semibold text-white">{{ $project->location ?? 'Indonesia' }}</span>
                         </div>
 
                         <div class="flex justify-between py-2 border-b border-white/5 items-center">
-                            <span class="text-white/50 uppercase tracking-wider font-semibold">Status</span>
+                            <span class="text-white/50 uppercase tracking-wider font-semibold">{{ __('public.show.status') }}</span>
                             <span class="flex max-w-[65%] items-center justify-end gap-1.5 text-right font-semibold">
                                 <span class="w-2 h-2 rounded-full {{ $project->status === 'Completed' ? 'bg-emerald-400' : 'bg-secondary animate-pulse' }}"></span>
-                                <span>{{ $project->status }}</span>
+                                <span>{{ status_label($project->status) }}</span>
                             </span>
                         </div>
 
                         @if ($project->client)
                             <div class="flex items-start justify-between gap-4 py-2 border-b border-white/5">
-                                <span class="text-white/50 uppercase tracking-wider font-semibold">Client</span>
-                                <span class="max-w-[65%] break-words text-right font-semibold text-white">{{ $project->client }}</span>
+                                <span class="text-white/50 uppercase tracking-wider font-semibold">{{ __('public.show.client') }}</span>
+                                <span class="max-w-[65%] break-words text-right font-semibold text-white">{{ client_label($project->client) }}</span>
                             </div>
                         @endif
 
                         @if ($project->year)
                             <div class="flex items-start justify-between gap-4 py-2 border-b border-white/5">
-                                <span class="text-white/50 uppercase tracking-wider font-semibold">Handover Year</span>
+                                <span class="text-white/50 uppercase tracking-wider font-semibold">{{ __('public.show.handover') }}</span>
                                 <span class="max-w-[65%] break-words text-right font-semibold text-white">{{ $project->year }}</span>
                             </div>
                         @endif
 
                         @if ($project->building_area)
                             <div class="flex items-start justify-between gap-4 py-2 border-b border-white/5">
-                                <span class="text-white/50 uppercase tracking-wider font-semibold">Building Area</span>
+                                <span class="text-white/50 uppercase tracking-wider font-semibold">{{ __('public.show.building_area') }}</span>
                                 <span class="max-w-[65%] break-words text-right font-semibold text-secondary">{{ $project->building_area }}</span>
                             </div>
                         @endif
 
                         @if ($project->land_area)
                             <div class="flex items-start justify-between gap-4 py-2 border-b border-white/5">
-                                <span class="text-white/50 uppercase tracking-wider font-semibold">Land Area</span>
+                                <span class="text-white/50 uppercase tracking-wider font-semibold">{{ __('public.show.land_area') }}</span>
                                 <span class="max-w-[65%] break-words text-right font-semibold text-secondary">{{ $project->land_area }}</span>
                             </div>
                         @endif
 
                         @if ($project->execution_team)
                             <div class="flex items-start justify-between gap-4 py-2 border-b border-white/5">
-                                <span class="text-white/50 uppercase tracking-wider font-semibold">Engineering Team</span>
+                                <span class="text-white/50 uppercase tracking-wider font-semibold">{{ __('public.show.team') }}</span>
                                 <span class="max-w-[65%] break-words text-right font-semibold text-white">{{ $project->execution_team }}</span>
                             </div>
                         @endif
@@ -407,16 +409,16 @@
                     </div>
 
                     <div>
-                        <h4 class="font-display text-xl font-bold text-primary mb-2">Build Your Vision with Us</h4>
+                        <h4 class="font-display text-xl font-bold text-primary mb-2">{{ __('public.show.build_title') }}</h4>
                         <p class="text-xs sm:text-sm text-muted leading-relaxed">
-                            Schedule a technical discussion with our project leaders for custom structural planning, scheduling, and budgeting.
+                            {{ __('public.show.build_desc') }}
                         </p>
                     </div>
 
-                    <a href="https://wa.me/{{ format_wa_number(setting('contact_whatsapp', '628123456789')) }}?text=Hello%20PT%20Sistem%20Jaya%20Abadi,%20I%20would%20like%20to%20consult%20about%20a%20project%20similar%20to%20{{ urlencode($project->title) }}"
+                    <a href="https://wa.me/{{ format_wa_number(setting('contact_whatsapp', '628123456789')) }}?text={{ urlencode(__('public.wa.similar', ['title' => $project->translatedTitle()])) }}"
                         target="_blank" rel="noopener noreferrer"
                         class="w-full bg-secondary hover:bg-secondary-hover text-white py-4 rounded-xl font-bold text-xs uppercase tracking-wider shadow-glow active:scale-[0.98] transition-all flex items-center justify-center gap-2">
-                        <span>Consult via WhatsApp</span>
+                        <span>{{ __('public.show.consult') }}</span>
                         <span class="material-symbols-outlined text-sm">north_east</span>
                     </a>
                 </div>
@@ -429,28 +431,28 @@
             <div class="mt-24 pt-16 border-t border-black/5">
                 <div class="flex items-center justify-between mb-12">
                     <div>
-                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-secondary mb-2 block">Portfolio Insights</span>
-                        <h2 class="font-display text-3xl font-extrabold text-primary tracking-tight">More Featured Projects</h2>
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-secondary mb-2 block">{{ __('public.show.insights') }}</span>
+                        <h2 class="font-display text-3xl font-extrabold text-primary tracking-tight">{{ __('public.show.more') }}</h2>
                     </div>
-                    <a href="{{ route('public.projects.index') }}"
+                    <a href="{{ localized_route('public.projects.index') }}"
                         class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary hover:text-secondary transition-colors">
-                        <span>View All</span>
+                        <span>{{ __('public.show.view_all') }}</span>
                         <span class="material-symbols-outlined text-sm">arrow_forward</span>
                     </a>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                     @foreach ($relatedProjects as $relProject)
-                        <a href="{{ route('public.projects.show', $relProject->slug) }}"
+                        <a href="{{ localized_route('public.projects.show', $relProject->slug) }}"
                             class="group relative overflow-hidden rounded-[2rem] glass-card h-[380px] block border border-black/5 shadow-ambient hover:shadow-2xl transition-all duration-500">
-                            <img src="{{ $relProject->cardImageUrl() }}" alt="{{ $relProject->title }}"
+                            <img src="{{ $relProject->cardImageUrl() }}" alt="{{ $relProject->translatedTitle() }}"
                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-haptic">
                             
                             <div class="absolute inset-0 bg-linear-to-t from-primary/95 via-primary/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
 
                             <div class="absolute top-4 right-4 z-10">
                                 <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest backdrop-blur-md text-white {{ $relProject->status === 'Completed' ? 'bg-emerald-500/80' : 'bg-secondary/80' }}">
-                                    {{ $relProject->status }}
+                                    {{ status_label($relProject->status) }}
                                 </span>
                             </div>
 
@@ -461,7 +463,7 @@
                                         <span>{{ $relProject->location }}</span>
                                     </p>
                                     <h4 class="font-display text-lg font-bold tracking-tight line-clamp-2 group-hover:text-secondary transition-colors">
-                                        {{ $relProject->title }}
+                                        {{ $relProject->translatedTitle() }}
                                     </h4>
                                 </div>
                                 <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-white shrink-0 group-hover:bg-secondary transition-colors">
@@ -490,7 +492,7 @@
         <!-- Close Button -->
         <button type="button"
             class="absolute top-6 right-6 sm:top-10 sm:right-10 text-white/70 hover:text-white transition-colors p-2.5 rounded-full hover:bg-white/10 z-[102] cursor-pointer"
-            onclick="closeLightbox(event)" aria-label="Close fullscreen preview">
+            onclick="closeLightbox(event)" aria-label="{{ __('public.show.close') }}">
             <span class="material-symbols-outlined text-3xl font-light">close</span>
         </button>
 
@@ -501,7 +503,7 @@
                     class="material-symbols-outlined text-white/50 text-4xl animate-spin hidden">progress_activity</span>
             </div>
             <!-- Fullscreen Image -->
-            <img id="lightbox-image" src="" alt="Gallery Preview"
+            <img id="lightbox-image" src="" alt="{{ __('public.show.gallery') }}"
                 class="hidden max-w-full max-h-full object-contain rounded-2xl shadow-2xl scale-95 opacity-0 transition-all duration-300 relative z-10">
 
             <!-- Fullscreen Video Iframe Container (YouTube) -->
@@ -607,7 +609,7 @@
                 if (cinemaGradient) cinemaGradient.classList.add('hidden');
                 if (videoContainer) videoContainer.classList.remove('hidden');
                 if (videoFacadeThumb) videoFacadeThumb.src = media.thumb;
-                if (expandLabel) expandLabel.textContent = 'Fullscreen Cinema';
+                if (expandLabel) expandLabel.textContent = @json(__('public.show.fullscreen'));
 
                 updateThumbnails();
                 isTransitioning = false;
@@ -639,7 +641,7 @@
                         mainImg.alt = media.alt || '';
                         mainImg.style.opacity = '1';
                         mainImg.style.transform = 'scale(1)';
-                        if (expandLabel) expandLabel.textContent = 'Click Image to Expand';
+                        if (expandLabel) expandLabel.textContent = @json(__('public.show.expand'));
                         updateThumbnails();
                         isTransitioning = false;
                     }, 180);

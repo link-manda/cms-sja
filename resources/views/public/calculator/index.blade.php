@@ -3,10 +3,10 @@
 
 <head>
     @include('partials.public-head', [
-        'pageTitle' => 'Construction Cost Calculator Bali | PT Sistem Jaya Abadi',
-        'seoTitle' => 'Construction Cost Calculator Bali | PT Sistem Jaya Abadi',
-        'seoDescription' => 'Estimate construction costs in Bali with PT Sistem Jaya Abadi. Compare building types, price ranges, design packages, and construction timelines.',
-        'seoUrl' => route('public.calculator.index'),
+        'pageTitle' => __('public.calculator.seo_title'),
+        'seoTitle' => __('public.calculator.seo_title'),
+        'seoDescription' => __('public.calculator.seo_description'),
+        'seoUrl' => localized_route('public.calculator.index'),
     ])
 
     @include('partials.public-select-style')
@@ -27,16 +27,16 @@
             <!-- Trust & Transparency Pill -->
             <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-black/5 shadow-ambient text-xs font-semibold text-primary uppercase tracking-widest mb-4 backdrop-blur-md">
                 <span class="material-symbols-outlined text-secondary text-base">calculate</span>
-                <span>Transparent Cost &amp; Blueprint Estimator</span>
+                <span>{{ __('public.calculator.badge') }}</span>
             </div>
 
             <!-- Syne Headline -->
             <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-primary tracking-tight leading-[1.1] mb-6">
-                Building Cost Calculator in Bali &amp; <span class="text-gradient">Visual Estimator</span>
+                {{ __('public.calculator.title_before') }}<span class="text-gradient">{{ __('public.calculator.title_highlight') }}</span>
             </h1>
 
             <p class="text-muted text-base sm:text-lg leading-relaxed">
-                Simulate construction investments in real-time, inspect 2D &amp; 3D architectural renders, and review milestone workflows with total transparency.
+                {{ __('public.calculator.lead') }}
             </p>
         </div>
 
@@ -46,14 +46,14 @@
                 <div class="w-16 h-16 bg-black/5 text-muted rounded-2xl flex items-center justify-center mx-auto mb-4">
                     <span class="material-symbols-outlined text-3xl">calculate</span>
                 </div>
-                <h3 class="font-display text-xl font-bold text-primary mb-2">No Calculator Models Available</h3>
+                <h3 class="font-display text-xl font-bold text-primary mb-2">{{ __('public.calculator.empty_title') }}</h3>
                 <p class="text-muted text-sm max-w-sm mx-auto mb-6">
-                    Our engineering team is currently updating building pricing indices. Please consult directly for a customized quote.
+                    {{ __('public.calculator.empty_desc') }}
                 </p>
-                <a href="https://wa.me/{{ format_wa_number(setting('contact_whatsapp', '628123456789')) }}?text=Hello%20PT%20Sistem%20Jaya%20Abadi,%20I%20would%20like%20to%20request%20a%20building%20cost%20estimation."
+                <a href="https://wa.me/{{ format_wa_number(setting('contact_whatsapp', '628123456789')) }}?text={{ urlencode(__('public.wa.estimate')) }}"
                     target="_blank" rel="noopener noreferrer"
                     class="inline-flex items-center gap-2 rounded-full bg-secondary hover:bg-secondary-hover text-white px-6 py-3 text-xs font-bold uppercase tracking-wider shadow-sm transition-all">
-                    <span>Inquire Direct Estimate</span>
+                    <span>{{ __('public.calculator.empty_cta') }}</span>
                     <span class="material-symbols-outlined text-sm">north_east</span>
                 </a>
             </div>
@@ -61,7 +61,7 @@
             <!-- 2. Interactive Selector Card -->
             <div class="glass-card relative z-30 rounded-[2rem] p-6 sm:p-8 mb-10 shadow-ambient border border-black/5 animate-reveal-up" style="animation-delay: 80ms;">
                 @php
-                    $buildingOptions = ['' => 'Choose a building type to calculate'];
+                    $buildingOptions = ['' => __('public.calculator.choose_type')];
                     foreach ($options as $option) {
                         $buildingOptions[(string) $option['id']] = $option['name'].' — '.$option['price_range'];
                     }
@@ -70,7 +70,7 @@
                 @include('partials.public-select', [
                     'id' => 'option-select',
                     'name' => 'option-select',
-                    'label' => 'Select Building Model & Specification',
+                    'label' => __('public.calculator.select_model'),
                     'options' => $buildingOptions,
                     'size' => 'lg',
                 ])
@@ -87,7 +87,7 @@
                     <div class="relative z-10">
                         <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 text-secondary border border-white/10 text-[10px] font-bold uppercase tracking-widest mb-3 backdrop-blur-md">
                             <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
-                            <span>Verified Cost Range Estimation</span>
+                            <span>{{ __('public.calculator.verified') }}</span>
                         </span>
 
                         <p id="result-price" class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-secondary tracking-tight my-2">
@@ -106,8 +106,8 @@
                             <span class="material-symbols-outlined text-xl">architecture</span>
                         </div>
                         <div>
-                            <span class="text-[10px] font-bold text-secondary uppercase tracking-widest">Layout &amp; Structure</span>
-                            <h3 class="font-display text-xl font-bold text-primary">2D Architectural Blueprints</h3>
+                            <span class="text-[10px] font-bold text-secondary uppercase tracking-widest">{{ __('public.calculator.layout') }}</span>
+                            <h3 class="font-display text-xl font-bold text-primary">{{ __('public.calculator.blueprints') }}</h3>
                         </div>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" data-gallery="2d"></div>
@@ -120,8 +120,8 @@
                             <span class="material-symbols-outlined text-xl">view_in_ar</span>
                         </div>
                         <div>
-                            <span class="text-[10px] font-bold text-secondary uppercase tracking-widest">Realistic Perspectives</span>
-                            <h3 class="font-display text-xl font-bold text-primary">3D Architectural Renderings</h3>
+                            <span class="text-[10px] font-bold text-secondary uppercase tracking-widest">{{ __('public.calculator.realistic') }}</span>
+                            <h3 class="font-display text-xl font-bold text-primary">{{ __('public.calculator.renderings') }}</h3>
                         </div>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" data-gallery="3d"></div>
@@ -134,8 +134,8 @@
                             <span class="material-symbols-outlined text-xl">construction</span>
                         </div>
                         <div>
-                            <span class="text-[10px] font-bold text-secondary uppercase tracking-widest">Execution Methodology</span>
-                            <h3 class="font-display text-xl font-bold text-primary">Construction Workflow &amp; Milestones</h3>
+                            <span class="text-[10px] font-bold text-secondary uppercase tracking-widest">{{ __('public.calculator.methodology') }}</span>
+                            <h3 class="font-display text-xl font-bold text-primary">{{ __('public.calculator.workflow') }}</h3>
                         </div>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" data-gallery="proses"></div>
@@ -143,9 +143,9 @@
 
                 <!-- Technical Description & Scope -->
                 <div class="glass-card rounded-[2rem] p-8 sm:p-10 border border-black/5 shadow-ambient">
-                    <span class="text-[10px] font-bold text-secondary uppercase tracking-[0.2em] mb-2 block">Material &amp; Standard Scope</span>
+                    <span class="text-[10px] font-bold text-secondary uppercase tracking-[0.2em] mb-2 block">{{ __('public.calculator.scope_label') }}</span>
                     <h3 class="font-display text-2xl font-extrabold text-primary mb-4 pb-3 border-b border-black/5 tracking-tight">
-                        Technical Scope &amp; Deliverables
+                        {{ __('public.calculator.scope_title') }}
                     </h3>
                     <p id="result-description" class="text-muted leading-relaxed whitespace-pre-line text-sm sm:text-base"></p>
                 </div>
@@ -153,18 +153,18 @@
                 <!-- Consultation CTA Banner with Selected Model Info -->
                 <div class="p-8 sm:p-10 rounded-[2rem] bg-primary text-white shadow-2xl flex flex-col sm:flex-row items-center justify-between gap-6 border border-white/10">
                     <div>
-                        <span class="text-[10px] font-bold text-secondary uppercase tracking-widest block mb-1">Direct Engineering Dialogue</span>
-                        <h4 class="font-display text-xl sm:text-2xl font-bold">Ready to Start Building This Model?</h4>
+                        <span class="text-[10px] font-bold text-secondary uppercase tracking-widest block mb-1">{{ __('public.calculator.dialogue') }}</span>
+                        <h4 class="font-display text-xl sm:text-2xl font-bold">{{ __('public.calculator.ready') }}</h4>
                         <p class="text-xs sm:text-sm text-white/70 mt-1 max-w-md">
-                            Connect with our estimation engineers on WhatsApp to discuss site conditions, exact land area, and customize this specification.
+                            {{ __('public.calculator.ready_desc') }}
                         </p>
                     </div>
 
                     <a id="calc-whatsapp-btn"
-                        href="https://wa.me/{{ format_wa_number(setting('contact_whatsapp', '628123456789')) }}?text=Hello%20PT%20Sistem%20Jaya%20Abadi,%20I%20would%20like%20to%20consult%20about%20a%20construction%20project."
+                        href="https://wa.me/{{ format_wa_number(setting('contact_whatsapp', '628123456789')) }}?text={{ urlencode(__('public.wa.consult')) }}"
                         target="_blank" rel="noopener noreferrer"
                         class="rounded-full bg-secondary hover:bg-secondary-hover text-white pl-7 pr-3 py-3.5 flex items-center gap-3 font-bold text-xs sm:text-sm uppercase tracking-wider shadow-glow hover:scale-105 active:scale-[0.98] transition-all duration-300 shrink-0 group">
-                        <span>Consult This Model</span>
+                        <span>{{ __('public.calculator.consult') }}</span>
                         <span class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300">
                             <span class="material-symbols-outlined text-base">call</span>
                         </span>
@@ -210,7 +210,7 @@
                         img.src = url;
                         img.loading = 'lazy';
                         img.className = 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-haptic';
-                        img.onerror = () => { img.src = 'https://placehold.co/800x600/11161B/FAF9F6?text=Blueprint+Preview'; };
+                        img.onerror = () => { img.src = 'https://placehold.co/800x600/11161B/FAF9F6?text='+encodeURIComponent(@json(__('public.calculator.blueprint_preview'))); };
                         div.appendChild(img);
                         grid.appendChild(div);
                     });
@@ -230,7 +230,7 @@
                     renderGallery('proses', option.images['proses']);
 
                     if (waBtn) {
-                        const customMsg = "Hello PT Sistem Jaya Abadi, I would like to consult about " + option.name + " with estimated budget range " + option.price_range;
+                        const customMsg = @json(__('public.calculator.wa_message')) + option.name + @json(__('public.calculator.wa_message_budget')) + option.price_range;
                         waBtn.href = "https://wa.me/" + baseWaPhone + "?text=" + encodeURIComponent(customMsg);
                     }
 

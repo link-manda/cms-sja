@@ -16,7 +16,7 @@
         }
 
         function showFallback() {
-            mapElement.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;padding:1rem;text-align:center;color:#5C6B7A;font-size:12px;">Interactive map is unavailable. Use the Visit Location button below.</div>';
+            mapElement.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;padding:1rem;text-align:center;color:#5C6B7A;font-size:12px;">' + @json(__('public.nearby.map_unavailable')) + '</div>';
         }
 
         function initMap() {

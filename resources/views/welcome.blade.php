@@ -12,7 +12,7 @@
         'pageTitle' => $homeTitle,
         'seoTitle' => $homeTitle,
         'seoDescription' => $homeDescription,
-        'seoUrl' => $isIndonesian ? url('/id') : url('/'),
+        'seoUrl' => localized_route('home'),
         'seoImage' => asset('assets/hero_villa.jpg'),
     ])
 
@@ -57,7 +57,7 @@
                 <!-- Action Button Cluster -->
                 <div class="flex flex-col sm:flex-row gap-4 mb-10 items-stretch sm:items-center">
                     <!-- Primary WhatsApp Consultation CTA -->
-                    <a href="https://wa.me/{{ format_wa_number(setting('contact_whatsapp', '628123456789')) }}?text=Hello%20PT%20Sistem%20Jaya%20Abadi,%20I%20would%20like%20to%20consult%20about%20a%20construction%20project."
+                    <a href="https://wa.me/{{ format_wa_number(setting('contact_whatsapp', '628123456789')) }}?text={{ urlencode(__('public.wa.consult')) }}"
                         target="_blank" rel="noopener noreferrer"
                         class="rounded-full bg-secondary hover:bg-secondary-hover text-white pl-7 pr-3 py-3.5 flex items-center justify-between sm:justify-start gap-4 font-bold text-xs sm:text-sm uppercase tracking-wider shadow-sm hover:shadow-glow active:scale-[0.98] transition-all duration-300 group">
                         <span>{{ __('public.hero.cta') }}</span>
@@ -67,7 +67,7 @@
                     </a>
 
                     <!-- Secondary Price Calculator Trigger -->
-                    <a href="{{ route('public.calculator.index') }}"
+                    <a href="{{ localized_route('public.calculator.index') }}"
                         class="rounded-full glass-card hover:bg-white text-primary px-6 py-3.5 font-bold text-xs sm:text-sm uppercase tracking-wider border border-black/5 shadow-ambient hover:shadow-md active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2.5">
                         <span class="material-symbols-outlined text-secondary text-lg">calculate</span>
                         <span>{{ __('public.nav.calculator') }}</span>
@@ -230,7 +230,7 @@
                         </p>
                     </div>
                     <div class="pt-6 mt-6 border-t border-black/5">
-                        <a href="https://wa.me/{{ format_wa_number(setting('contact_whatsapp', '628123456789')) }}?text=Hello%20PT%20Sistem%20Jaya%20Abadi,%20I%20would%20like%20to%20inquire%20about%20General%20Building%20Construction."
+                        <a href="https://wa.me/{{ format_wa_number(setting('contact_whatsapp', '628123456789')) }}?text={{ urlencode(__('public.wa.general_building')) }}"
                             target="_blank" rel="noopener noreferrer"
                             class="text-xs font-bold uppercase tracking-wider text-primary hover:text-secondary flex items-center gap-1.5 transition-colors">
                             <span>{{ __('public.services.consult') }}</span>
@@ -252,7 +252,7 @@
                         </p>
                     </div>
                     <div class="pt-6 mt-6 border-t border-black/5">
-                        <a href="https://wa.me/{{ format_wa_number(setting('contact_whatsapp', '628123456789')) }}?text=Hello%20PT%20Sistem%20Jaya%20Abadi,%20I%20would%20like%20to%20inquire%20about%20Building%20Renovation."
+                        <a href="https://wa.me/{{ format_wa_number(setting('contact_whatsapp', '628123456789')) }}?text={{ urlencode(__('public.wa.renovation')) }}"
                             target="_blank" rel="noopener noreferrer"
                             class="text-xs font-bold uppercase tracking-wider text-primary hover:text-secondary flex items-center gap-1.5 transition-colors">
                             <span>{{ __('public.services.consult') }}</span>
@@ -274,7 +274,7 @@
                         </p>
                     </div>
                     <div class="pt-6 mt-6 border-t border-black/5">
-                        <a href="https://wa.me/{{ format_wa_number(setting('contact_whatsapp', '628123456789')) }}?text=Hello%20PT%20Sistem%20Jaya%20Abadi,%20I%20would%20like%20to%20inquire%20about%20Design%20and%20Build."
+                        <a href="https://wa.me/{{ format_wa_number(setting('contact_whatsapp', '628123456789')) }}?text={{ urlencode(__('public.wa.design_build')) }}"
                             target="_blank" rel="noopener noreferrer"
                             class="text-xs font-bold uppercase tracking-wider text-primary hover:text-secondary flex items-center gap-1.5 transition-colors">
                             <span>{{ __('public.services.consult') }}</span>
@@ -296,7 +296,7 @@
                         </p>
                     </div>
                     <div class="pt-6 mt-6 border-t border-black/5">
-                        <a href="https://wa.me/{{ format_wa_number(setting('contact_whatsapp', '628123456789')) }}?text=Hello%20PT%20Sistem%20Jaya%20Abadi,%20I%20would%20like%20to%20inquire%20about%20Heavy%20Structural%20Works."
+                        <a href="https://wa.me/{{ format_wa_number(setting('contact_whatsapp', '628123456789')) }}?text={{ urlencode(__('public.wa.structural')) }}"
                             target="_blank" rel="noopener noreferrer"
                             class="text-xs font-bold uppercase tracking-wider text-primary hover:text-secondary flex items-center gap-1.5 transition-colors">
                             <span>{{ __('public.services.consult') }}</span>
@@ -318,7 +318,7 @@
                         </p>
                     </div>
                     <div class="pt-6 mt-6 border-t border-black/5">
-                        <a href="https://wa.me/{{ format_wa_number(setting('contact_whatsapp', '628123456789')) }}?text=Hello%20PT%20Sistem%20Jaya%20Abadi,%20I%20would%20like%20to%20inquire%20about%20Interior%20Fit%20Out."
+                        <a href="https://wa.me/{{ format_wa_number(setting('contact_whatsapp', '628123456789')) }}?text={{ urlencode(__('public.wa.interior')) }}"
                             target="_blank" rel="noopener noreferrer"
                             class="text-xs font-bold uppercase tracking-wider text-primary hover:text-secondary flex items-center gap-1.5 transition-colors">
                             <span>{{ __('public.services.consult') }}</span>
@@ -340,7 +340,7 @@
                         </p>
                     </div>
                     <div class="pt-6 mt-6 border-t border-black/5">
-                        <a href="https://wa.me/{{ format_wa_number(setting('contact_whatsapp', '628123456789')) }}?text=Hello%20PT%20Sistem%20Jaya%20Abadi,%20I%20would%20like%20to%20inquire%20about%20Civil%20Infrastructure."
+                        <a href="https://wa.me/{{ format_wa_number(setting('contact_whatsapp', '628123456789')) }}?text={{ urlencode(__('public.wa.civil')) }}"
                             target="_blank" rel="noopener noreferrer"
                             class="text-xs font-bold uppercase tracking-wider text-primary hover:text-secondary flex items-center gap-1.5 transition-colors">
                             <span>{{ __('public.services.consult') }}</span>
@@ -368,7 +368,7 @@
             </div>
 
             <!-- View Complete Catalogue Button -->
-            <a href="{{ route('public.projects.index') }}"
+            <a href="{{ localized_route('public.projects.index') }}"
                 class="inline-flex items-center gap-2 px-6 py-3 rounded-full glass-card hover:bg-white text-primary font-bold text-xs uppercase tracking-wider border border-black/5 shadow-ambient hover:shadow-md transition-all self-start md:self-auto">
                 <span>{{ __('public.portfolio.all') }}</span>
                 <span class="material-symbols-outlined text-sm">arrow_forward</span>
@@ -378,19 +378,11 @@
         @if (isset($projects) && $projects->count() > 0)
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 @foreach ($projects as $index => $project)
-                    @php
-                        $categoryKey = 'public.categories.'.($project->category->slug ?? '');
-                        $categoryLabel = __($categoryKey);
-                        if ($categoryLabel === $categoryKey) {
-                            $categoryLabel = $project->category->name ?? 'Architecture';
-                        }
-                    @endphp
-
-                    <a href="{{ route('public.projects.show', $project->slug) }}"
+                    <a href="{{ localized_route('public.projects.show', $project->slug) }}"
                         class="group relative overflow-hidden rounded-[2.5rem] glass-card h-[420px] sm:h-[480px] block border border-black/5 shadow-ambient hover:shadow-2xl transition-all duration-500">
                         
                         <!-- Background Image with smooth hover scale -->
-                        <img src="{{ $project->cardImageUrl() }}" alt="{{ $project->title }}"
+                        <img src="{{ $project->cardImageUrl() }}" alt="{{ $project->translatedTitle() }}"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-haptic">
 
                         <!-- Multi-stop Gradient Shade -->
@@ -399,10 +391,10 @@
                         <!-- Top Status & Category Badges -->
                         <div class="absolute top-6 inset-x-6 flex items-center justify-between z-10">
                             <span class="px-3.5 py-1.5 rounded-full bg-white/20 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-widest border border-white/20">
-                                {{ $categoryLabel }}
+                                {{ category_label($project->category) }}
                             </span>
                             <span class="px-3.5 py-1.5 rounded-full bg-emerald-500/80 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-widest">
-                                {{ $project->status === 'Completed' ? __('public.status.completed') : __('public.status.ongoing') }}
+                                {{ status_label($project->status) }}
                             </span>
                         </div>
 
@@ -414,7 +406,7 @@
                                     <span>{{ $project->location ?? 'Indonesia' }}</span>
                                 </p>
                                 <h3 class="font-display text-xl sm:text-2xl font-bold tracking-tight group-hover:text-secondary transition-colors duration-200">
-                                    {{ $project->title }}
+                                    {{ $project->translatedTitle() }}
                                 </h3>
                             </div>
 
@@ -488,7 +480,7 @@
                     </div>
 
                     <!-- Direct Launch Action Button -->
-                    <a href="{{ route('public.calculator.index') }}"
+                    <a href="{{ localized_route('public.calculator.index') }}"
                         class="inline-flex items-center gap-3 rounded-full bg-secondary hover:bg-secondary-hover text-white pl-7 pr-3 py-3.5 font-bold text-xs sm:text-sm uppercase tracking-wider shadow-glow hover:scale-105 active:scale-[0.98] transition-all duration-300 group">
                         <span>{{ __('public.calculator_teaser.cta') }}</span>
                         <span class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300">
@@ -528,7 +520,7 @@
                         </div>
 
                         <!-- CTA to Test -->
-                        <a href="{{ route('public.calculator.index') }}"
+                        <a href="{{ localized_route('public.calculator.index') }}"
                             class="w-full rounded-xl bg-white text-primary py-3 px-4 flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider hover:bg-white/90 transition-colors">
                             <span>{{ __('public.calculator_teaser.open') }}</span>
                             <span class="material-symbols-outlined text-sm">arrow_forward</span>
@@ -561,7 +553,7 @@
 
             <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <!-- WhatsApp CTA -->
-                <a href="https://wa.me/{{ format_wa_number(setting('contact_whatsapp', '628123456789')) }}?text=Hello%20PT%20Sistem%20Jaya%20Abadi,%20I%20would%20like%20to%20discuss%20a%20new%20construction%20project."
+                <a href="https://wa.me/{{ format_wa_number(setting('contact_whatsapp', '628123456789')) }}?text={{ urlencode(__('public.wa.discuss')) }}"
                     target="_blank" rel="noopener noreferrer"
                     class="rounded-full bg-secondary hover:bg-secondary-hover text-white pl-7 pr-3 py-3.5 flex items-center gap-3 font-bold text-xs sm:text-sm uppercase tracking-wider shadow-glow hover:scale-105 active:scale-[0.98] transition-all duration-300 group">
                     <span>{{ __('public.cta.whatsapp') }}</span>
@@ -571,7 +563,7 @@
                 </a>
 
                 <!-- Request Quote CTA -->
-                <a href="https://wa.me/{{ format_wa_number(setting('contact_whatsapp', '628123456789')) }}?text=Hello,%20I%20would%20like%20to%20request%20a%20quotation%20(RAB)%20for%20a%20project."
+                <a href="https://wa.me/{{ format_wa_number(setting('contact_whatsapp', '628123456789')) }}?text={{ urlencode(__('public.wa.quote')) }}"
                     target="_blank" rel="noopener noreferrer"
                     class="rounded-full bg-white/10 hover:bg-white text-white hover:text-primary px-7 py-3.5 font-bold text-xs sm:text-sm uppercase tracking-wider border border-white/20 shadow-sm transition-all duration-200">
                     <span>{{ __('public.cta.quote') }}</span>
