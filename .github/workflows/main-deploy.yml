@@ -95,7 +95,7 @@ jobs:
           set -euo pipefail
           tar -czf core.tar.gz \
             --exclude='bootstrap/cache/*' \
-            app bootstrap config database resources routes artisan composer.json composer.lock
+            app bootstrap config database resources routes lang artisan composer.json composer.lock
           tar -czf public.tar.gz \
             --exclude=index.php \
             --exclude=.htaccess \
