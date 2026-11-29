@@ -194,7 +194,13 @@
                 const waBtn = document.getElementById('calc-whatsapp-btn');
                 const baseWaPhone = "{{ format_wa_number(setting('contact_whatsapp', '628123456789')) }}";
 
-                const renderGallery = (type, urls) => {
+                const galleryLabels = {
+                    '2d': @json(__('public.calculator.blueprints')),
+                    '3d': @json(__('public.calculator.renderings')),
+                    'proses': @json(__('public.calculator.workflow')),
+                };
+
+                const renderGallery = (type, urls, optionName) => {
                     const wrapper = document.getElementById('gallery-' + type);
                     const grid = wrapper.querySelector('[data-gallery]');
                     grid.innerHTML = '';
@@ -203,11 +209,12 @@
                         return;
                     }
                     wrapper.classList.remove('hidden');
-                    urls.forEach(url => {
+                    urls.forEach((url, index) => {
                         const div = document.createElement('div');
                         div.className = 'rounded-2xl overflow-hidden border border-black/5 shadow-ambient bg-white aspect-[4/3] group';
                         const img = document.createElement('img');
                         img.src = url;
+                        img.alt = optionName + ' - ' + (galleryLabels[type] || '') + ' ' + (index + 1);
                         img.loading = 'lazy';
                         img.className = 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-haptic';
                         img.onerror = () => { img.src = 'https://placehold.co/800x600/11161B/FAF9F6?text='+encodeURIComponent(@json(__('public.calculator.blueprint_preview'))); };
@@ -225,9 +232,9 @@
                     priceEl.textContent = option.price_range;
                     nameEl.textContent = option.name;
                     descEl.textContent = option.description;
-                    renderGallery('2d', option.images['2d']);
-                    renderGallery('3d', option.images['3d']);
-                    renderGallery('proses', option.images['proses']);
+                    renderGallery('2d', option.images['2d'], option.name);
+                    renderGallery('3d', option.images['3d'], option.name);
+                    renderGallery('proses', option.images['proses'], option.name);
 
                     if (waBtn) {
                         const customMsg = @json(__('public.calculator.wa_message')) + option.name + @json(__('public.calculator.wa_message_budget')) + option.price_range;

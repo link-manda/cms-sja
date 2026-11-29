@@ -51,16 +51,18 @@
                 popupAnchor: [0, -40],
             });
 
+            var fallbackLocationTitle = @json(__('public.nearby.project_location'));
+
             var marker = L.marker([latitude, longitude], {
                 icon: icon,
                 keyboard: true,
-                title: mapElement.dataset.title || 'Project location',
+                title: mapElement.dataset.title || fallbackLocationTitle,
             }).addTo(map);
 
             var popup = document.createElement('div');
             var popupTitle = document.createElement('span');
             popupTitle.className = 'sja-map-popup-title';
-            popupTitle.textContent = mapElement.dataset.title || 'Project location';
+            popupTitle.textContent = mapElement.dataset.title || fallbackLocationTitle;
             var popupLocation = document.createElement('span');
             popupLocation.className = 'sja-map-popup-location';
             popupLocation.textContent = mapElement.dataset.location || 'Indonesia';

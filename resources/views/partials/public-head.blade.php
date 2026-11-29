@@ -1,5 +1,6 @@
 <meta charset="utf-8" />
 <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+<meta http-equiv="content-language" content="{{ str_replace('_', '-', app()->getLocale()) }}" />
 <title>{{ $pageTitle ?? setting('site_title', 'Construction Company in Bali | PT Sistem Jaya Abadi') }}</title>
 
 @php
@@ -78,6 +79,7 @@
             '@type' => 'ContactPoint',
             'telephone' => $phone,
             'contactType' => 'customer service',
+            'availableLanguage' => ['English', 'Indonesian', 'Spanish', 'Russian'],
         ];
     }
 

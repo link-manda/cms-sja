@@ -33,7 +33,9 @@ class PublicProjectController extends Controller
                 'srcset' => $project->heroSrcset(),
                 'embedUrl' => null,
                 'thumb' => $project->cardImageUrl(),
-                'alt' => $project->translatedTitle().($project->location ? ' in '.$project->location : ''),
+                'alt' => $project->location
+                    ? __('public.show.hero_alt_location', ['title' => $project->translatedTitle(), 'location' => $project->location])
+                    : $project->translatedTitle(),
             ],
         ];
 

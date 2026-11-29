@@ -3,6 +3,11 @@
 namespace Tests\Feature;
 
 use App\Models\Project;
+use Database\Seeders\PortfolioBatchThreeSeeder;
+use Database\Seeders\PortfolioBatchTwoSeeder;
+use Database\Seeders\PortfolioSeeder;
+use Database\Seeders\ProjectIndonesianSeeder;
+use Database\Seeders\ProjectSpanishRussianSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -201,5 +206,51 @@ class PublicSpanishRussianTest extends TestCase
         $response->assertSee('<meta name="robots" content="noindex, follow">', false);
         $response->assertSee('<link rel="alternate" hreflang="en" href="'.url('/case-study/fallback-villa').'">', false);
         $response->assertDontSee('<link rel="alternate" hreflang="es" href="'.url('/es/case-study/fallback-villa').'">', false);
+    }
+
+    public function test_russian_pluralization_handles_zero_and_compound_numbers(): void
+    {
+        app()->setLocale('ru');
+
+        $this->assertSame('0 проектов в портфолио', trans_choice('public.projects_index.portfolio_count', 0, ['count' => 0]));
+        $this->assertSame('1 проект в портфолио', trans_choice('public.projects_index.portfolio_count', 1, ['count' => 1]));
+        $this->assertSame('2 проекта в портфолио', trans_choice('public.projects_index.portfolio_count', 2, ['count' => 2]));
+        $this->assertSame('21 проект в портфолио', trans_choice('public.projects_index.portfolio_count', 21, ['count' => 21]));
+        $this->assertSame('22 проекта в портфолио', trans_choice('public.projects_index.portfolio_count', 22, ['count' => 22]));
+        $this->assertSame('21 место', trans_choice('public.nearby.places', 21, ['count' => 21]));
+    }
+
+    public function test_portfolio_seo_copy_refresh_keeps_metadata_in_bounds_and_preserves_coordinates(): void
+    {
+        $this->seed([
+            PortfolioSeeder::class,
+            PortfolioBatchTwoSeeder::class,
+            PortfolioBatchThreeSeeder::class,
+            ProjectIndonesianSeeder::class,
+            ProjectSpanishRussianSeeder::class,
+        ]);
+
+        // Simulate a dashboard coordinate edit before running copy-only refresh.
+        Project::where('slug', 'kost-perintis-utama')->update(['latitude' => -8.7000000, 'longitude' => 115.2000000]);
+        (new PortfolioSeeder)->run(copyOnly: true);
+
+        $edited = Project::where('slug', 'kost-perintis-utama')->firstOrFail();
+        $this->assertEqualsWithDelta(-8.7, $edited->latitude, 0.0001);
+        $this->assertEqualsWithDelta(115.2, $edited->longitude, 0.0001);
+
+        $projects = Project::with('translations')->get();
+        $this->assertCount(9, $projects);
+
+        foreach ($projects as $project) {
+            $this->assertLessThanOrEqual(60, mb_strlen((string) $project->meta_title), "EN meta_title too long for {$project->slug}");
+            $this->assertLessThanOrEqual(160, mb_strlen((string) $project->meta_description), "EN meta_description too long for {$project->slug}");
+
+            foreach (['id', 'es', 'ru'] as $locale) {
+                $translation = $project->translation($locale);
+                $this->assertNotNull($translation, "Missing {$locale} translation for {$project->slug}");
+                $this->assertLessThanOrEqual(60, mb_strlen((string) $translation->meta_title), "{$locale} meta_title too long for {$project->slug}");
+                $this->assertLessThanOrEqual(160, mb_strlen((string) $translation->meta_description), "{$locale} meta_description too long for {$project->slug}");
+            }
+        }
     }
 }

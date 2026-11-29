@@ -123,7 +123,7 @@
                 <span>{{ $project->location ?? 'Indonesia' }}</span>
                 @if ($project->year)
                     <span class="text-black/20">&bull;</span>
-                    <span>Year {{ $project->year }}</span>
+                    <span>{{ __('public.show.year', ['year' => $project->year]) }}</span>
                 @endif
             </p>
         </div>
@@ -139,7 +139,9 @@
                         'srcset' => $project->heroSrcset(),
                         'embedUrl' => null,
                         'thumb' => $project->cardImageUrl(),
-                        'alt' => $project->translatedTitle().($project->location ? ' in '.$project->location : ''),
+                        'alt' => $project->location
+                            ? __('public.show.hero_alt_location', ['title' => $project->translatedTitle(), 'location' => $project->location])
+                            : $project->translatedTitle(),
                     ],
                 ];
 
@@ -188,7 +190,7 @@
                     </div>
                     <!-- Active Video Iframe Container (YouTube) -->
                     <div id="video-iframe-wrapper" class="hidden w-full h-full max-w-5xl aspect-video mx-auto rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black">
-                        <iframe id="main-video-iframe" class="w-full h-full" src="" title="Project Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        <iframe id="main-video-iframe" class="w-full h-full" src="" title="{{ __('public.show.video_title') }}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                     </div>
                     <!-- Active HTML5 Native Video Container (Cloudflare R2) -->
                     <div id="video-native-wrapper" class="hidden w-full h-full max-w-5xl aspect-video mx-auto rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black flex items-center justify-center">
@@ -236,7 +238,7 @@
                             @if ($item['type'] === 'video')
                                 <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider {{ ($item['storageDisk'] ?? '') === 'r2' ? 'bg-primary' : 'bg-red-600' }} text-white rounded flex items-center gap-0.5 shadow pointer-events-none">
                                     <span class="material-symbols-outlined text-[11px]">{{ ($item['storageDisk'] ?? '') === 'r2' ? 'videocam' : 'play_arrow' }}</span>
-                                    VIDEO
+                                    {{ __('public.show.video') }}
                                 </span>
                             @endif
                         </button>
@@ -510,7 +512,7 @@
 
             <!-- Fullscreen Video Iframe Container (YouTube) -->
             <div id="lightbox-video-container" class="hidden w-full max-w-5xl aspect-video rounded-2xl overflow-hidden shadow-2xl border border-white/10 relative z-10 bg-black">
-                <iframe id="lightbox-video-iframe" class="w-full h-full" src="" title="Fullscreen Project Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                <iframe id="lightbox-video-iframe" class="w-full h-full" src="" title="{{ __('public.show.video_fullscreen_title') }}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
             </div>
 
             <!-- Fullscreen HTML5 Native Video Container (Cloudflare R2) -->

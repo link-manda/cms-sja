@@ -555,7 +555,7 @@ class ProjectCrudTest extends TestCase
         $responseRent->assertSee('Rental Property Offering');
         $responseRent->assertSee('For Rent');
         $responseRent->assertSee('Inquire Rental Availability');
-        $responseRent->assertSee(urlencode('interested in renting / boarding room'));
+        $responseRent->assertSee(urlencode('interested in renting at Modern Boarding House'));
         $responseRent->assertDontSee('Projected ROI & Feasibility');
         $responseRent->assertDontSee('Secret ROI that must be suppressed for Rent');
 
@@ -575,7 +575,7 @@ class ProjectCrudTest extends TestCase
         $responseSale->assertSee('Property For Sale');
         $responseSale->assertSee('For Sale');
         $responseSale->assertSee('Inquire Property Purchase');
-        $responseSale->assertSee(urlencode('interested in purchasing property'));
+        $responseSale->assertSee(urlencode('interested in purchasing Hillside Villa Canggu'));
         $responseSale->assertSee('Projected ROI & Feasibility');
         $responseSale->assertSee('Estimated capital gain 15% within 3 years.');
 

@@ -14,7 +14,7 @@ class PortfolioSeeder extends Seeder
      * The seeder is idempotent by project slug, so it can be run again
      * without creating duplicate entries or gallery rows.
      */
-    public function run(): void
+    public function run(bool $copyOnly = false): void
     {
         $categories = collect([
             ['name' => 'Villa Development', 'slug' => 'villa-development'],
@@ -37,12 +37,10 @@ class PortfolioSeeder extends Seeder
                 'category_id' => $categories['residential-construction']->id,
                 'location' => 'Perintis Utama, Bali',
                 'description' => implode("\n\n", [
-                    'A two-storey boarding house in Bali, designed for long-term tenants who need a quiet, well-managed place to live. The building brings together compact private rooms, wide shared corridors, and outdoor areas that support daily routines.',
-                    'The facade uses white rendered walls, timber doors and windows, and black metal railings. A paved courtyard and a small Balinese shrine give the entrance a clear sense of place. A covered canopy provides parking for motorcycles and a car, separated from the pedestrian route.',
-                    'Each room has its own utility meter and a sheltered entry. Glazed tiles, deep roof overhangs, and cross ventilation keep the corridors bright and comfortable in tropical weather. On the upper level, a shared balcony lounge with timber seating and a glass railing offers an outdoor space for residents.',
-                    'The ground-floor lobby uses timber sofas, stone columns, and a carved Balinese panel as the main gathering area. Planting, drainage, and service access are integrated into the layout so the building can be maintained without disturbing tenants.',
-                    'The room layout keeps private spaces compact and gives each tenant a clear entry, window, and meter point. Shared corridors are wide enough for movement, deliveries, and routine maintenance. Plumbing and electrical runs are grouped for straightforward servicing, while the parking canopy is separated from the residential walkway.',
-                    'Durable finishes throughout the building include rendered walls, glazed floor tiles, powder-coated metal, and rot-resistant timber. Landscape planting softens the paved areas and helps manage runoff, while the shrine and lobby give the property a recognisable identity for tenants and visitors.',
+                    'Built for steady long-term occupancy in Bali, Kost Perintis Utama is a two-storey boarding house that pairs compact private rooms with wide, easy-to-navigate shared spaces. Every element of the layout is planned around quiet daily living and straightforward building management.',
+                    'The exterior finishes combine white rendered walls, timber doors and windows, and matte-black steel railings. At the front, a paved forecourt and traditional Balinese shrine establish a welcoming arrival, while a covered canopy separates car and motorcycle parking cleanly from the resident walkway.',
+                    'Each room is equipped with a sheltered entry and an individual electricity meter, with plumbing and electrical lines grouped into accessible service zones. Deep roof overhangs, glazed floor tiles, and cross ventilation keep corridors bright and cool throughout the year. Upstairs, residents share an open balcony lounge fitted with timber seating and glass balustrades.',
+                    'On the ground floor, a communal lobby with stone columns, timber seating, and a carved Balinese relief panel anchors the entrance. Integrated drainage, perimeter planting, and rot-resistant materials keep upkeep simple without disrupting tenants.',
                 ]),
                 'image' => 'projects/kost-perintis-utama/main.jpg',
                 'status' => 'Completed',
@@ -51,8 +49,8 @@ class PortfolioSeeder extends Seeder
                 'building_area' => null,
                 'land_area' => null,
                 'execution_team' => 'SJA Engineering Team',
-                'meta_title' => 'Kost Perintis Utama | Boarding House in Bali',
-                'meta_description' => 'A two-storey boarding house by PT Sistem Jaya Abadi with covered parking, shared balconies, a planted courtyard, and durable tropical finishes.',
+                'meta_title' => 'Kost Perintis Utama | Bali Boarding House Contractor',
+                'meta_description' => 'Completed two-storey boarding house in Bali by PT Sistem Jaya Abadi with covered parking, shared balcony lounge, grouped MEP utilities, and tropical finishes.',
                 'latitude' => null,
                 'longitude' => null,
                 'gallery' => [
@@ -69,12 +67,10 @@ class PortfolioSeeder extends Seeder
                 'category_id' => $categories['residential-construction']->id,
                 'location' => 'Jl. Cendrawasih No.9, Benoa, Kuta Selatan, Badung, Bali',
                 'description' => implode("\n\n", [
-                    'A single-storey boarding house on Jalan Cendrawasih in Benoa, Kuta Selatan. The project combines a row of letting rooms with a shared courtyard, a traditional Balinese pavilion, and a planted garden.',
-                    'The building has white rendered walls, timber doors and windows, and a stone-clad base. Carved panels above the doors and a traditional roofed gate tie the new building to the local architectural language. A paved courtyard connects the rooms, the pavilion, and the entrance.',
-                    'Each room opens onto a sheltered walkway. Deep roof overhangs and cross ventilation keep the walkways and rooms comfortable, while the garden and pavilion provide shaded outdoor space for residents. Motorcycles park within the site, separated from the main walkway.',
-                    'The entrance gate uses stone pillars, dark timber doors, and a carved roof. Inside, the shared areas are finished with durable tiles and low-maintenance planting, making the property practical to operate and easy to maintain.',
-                    'The room rows are set back from the courtyard, creating a shaded transition between private and shared space. Windows and doors are positioned for cross ventilation, and the stone base protects the lower walls from splash and damp. The pavilion provides a shaded outdoor room for meetings, meals, or quiet work.',
-                    'The gate and boundary wall create a clear threshold from the street. Inside, the paving, planting, and drainage are detailed for daily use, with space for motorcycles away from the rooms. The result is a small rental property that is easy to supervise, clean, and maintain.',
+                    'Set along Jalan Cendrawasih in Benoa, Kuta Selatan, Kost Cendrawasih is a single-storey rental property that blends practical boarding-house rooms with traditional Balinese architectural character. A paved central courtyard links the row of rooms directly to a planted garden and an open-air Balinese pavilion.',
+                    'White rendered walls, timber openings, and carved reliefs above the doorways tie the build to local craftsmanship. Along the lower facade, natural stone cladding protects the walls from rain splash and ground moisture, while a stone-pillared entrance gate with dark timber doors and a carved roof defines a private boundary from the street.',
+                    'Rooms are set back behind a sheltered verandah, giving tenants a cool transition between private quarters and communal grounds. Deep eaves and aligned window openings encourage cross ventilation, and the shaded pavilion works naturally as a shared spot for dining, conversation, or quiet work.',
+                    'Dedicated on-site motorcycle parking sits clear of the main walkway, while hardwearing floor tiles, integrated courtyard drainage, and low-maintenance tropical planting keep daily operations straightforward for the owner.',
                 ]),
                 'image' => 'projects/kost-cendrawasih/main.jpg',
                 'status' => 'Completed',
@@ -83,8 +79,8 @@ class PortfolioSeeder extends Seeder
                 'building_area' => null,
                 'land_area' => null,
                 'execution_team' => 'SJA Engineering Team',
-                'meta_title' => 'Kost Cendrawasih, Benoa | Boarding House by SJA',
-                'meta_description' => 'A single-storey boarding house in Benoa, Bali by PT Sistem Jaya Abadi, with a Balinese pavilion, planted courtyard, and covered motorcycle parking.',
+                'meta_title' => 'Kost Cendrawasih Benoa | Bali Rental Property Build',
+                'meta_description' => 'Single-storey boarding house in Benoa, Bali built by PT Sistem Jaya Abadi with a Balinese pavilion, stone-clad base, garden courtyard, and covered parking.',
                 'latitude' => -8.8087840,
                 'longitude' => 115.1999510,
                 'gallery' => [
@@ -106,12 +102,10 @@ class PortfolioSeeder extends Seeder
                 'category_id' => $categories['commercial-building']->id,
                 'location' => 'Benoa, Kuta Selatan, Badung, Bali',
                 'description' => implode("\n\n", [
-                    'A two-storey homestay in Benoa, Kuta Selatan, organised around a central swimming pool and a planted courtyard. The project includes guest rooms, balconies, a front office, and shared outdoor areas for short stays.',
-                    'The building forms a protected courtyard around the pool. White walls, dark timber railings, stone columns, and full-height glazing create a calm tropical character. Rooms on both levels open onto terraces or balconies, with timber seating and views across the water.',
-                    'The entrance uses a carved timber door frame, a traditional roof, and a pair of sculptural planters. Inside, the lobby and circulation areas are finished with polished tiles and warm timber, with carved details and a clear front-office sign.',
-                    'The pool terrace is edged with stone and planting, with sun loungers and a small garden. Service areas, parking, and drainage are kept separate from the guest routes, so the courtyard remains quiet and uncluttered.',
-                    'Guest rooms are arranged on two levels around the pool, with shaded terraces and balconies that give each room an outdoor extension. The layout separates guest circulation from service access, and the front office sits close to the entrance for check-in and daily operations.',
-                    'The pool and courtyard are the focus of the project. Stone edges, planting beds, and a compact garden screen the neighbouring buildings while keeping the space open to the sky. Durable tiles and treated timber are used in the wet areas, and drainage is integrated into the terrace design.',
+                    'Karang Graha Homestay is a two-storey hospitality build in Benoa, Kuta Selatan, arranged around a central swimming pool and lush courtyard. Designed for short-stay travellers near Nusa Dua and Benoa Beach, the layout places guest comfort and calm visual privacy at the centre of the site.',
+                    'The massing wraps around the pool to screen neighbouring properties while keeping the courtyard open to daylight and breeze. White rendered walls, stone columns, dark timber railings, and full-height glazing establish a refined tropical atmosphere. Every room on both levels opens onto a shaded terrace or balcony with timber seating overlooking the water.',
+                    'Guests arrive through a carved timber portal under a traditional roof flanked by sculptural planters. Inside, polished floor tiles, warm woodwork, and a clearly marked reception desk sit near the entrance so check-ins and daily operations run smoothly without disturbing the courtyard.',
+                    'Around the pool deck, natural stone coping, weather-treated timber, and compact garden borders soften the hardscape. Terrace drainage is built flush into the paving, and parking plus back-of-house service routes remain cleanly separated from guest circulation.',
                 ]),
                 'image' => 'projects/karang-graha-homestay/main.jpg',
                 'status' => 'Completed',
@@ -120,8 +114,8 @@ class PortfolioSeeder extends Seeder
                 'building_area' => null,
                 'land_area' => null,
                 'execution_team' => 'SJA Engineering Team',
-                'meta_title' => 'Karang Graha Homestay, Benoa | PT Sistem Jaya Abadi',
-                'meta_description' => 'A two-storey homestay in Benoa, Bali by PT Sistem Jaya Abadi, built around a pool courtyard with guest balconies, tropical planting, and carved timber details.',
+                'meta_title' => 'Karang Graha Homestay Benoa | Hospitality Build Bali',
+                'meta_description' => 'Two-storey pool courtyard homestay in Benoa, Bali built by PT Sistem Jaya Abadi with guest balconies, reception lobby, stone decking, and carved timberwork.',
                 'latitude' => -8.8060480,
                 'longitude' => 115.2242580,
                 'gallery' => [
@@ -141,6 +135,16 @@ class PortfolioSeeder extends Seeder
         ];
 
         foreach ($projects as $data) {
+            if ($copyOnly) {
+                Project::where('slug', $data['slug'])->update([
+                    'description' => $data['description'],
+                    'meta_title' => $data['meta_title'],
+                    'meta_description' => $data['meta_description'],
+                ]);
+
+                continue;
+            }
+
             $gallery = $data['gallery'];
             $nearby = $data['nearby'];
             unset($data['gallery'], $data['nearby']);

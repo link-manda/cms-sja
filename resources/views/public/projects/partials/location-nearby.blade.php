@@ -22,7 +22,7 @@
                     data-tile-url="{{ \App\Support\MapTiles::rasterUrl() }}"
                     data-tile-attribution="{{ \App\Support\MapTiles::attribution() }}"
                     data-tile-max-zoom="{{ \App\Support\MapTiles::maxZoom() }}"
-                    data-title="{{ $project->title }}" data-location="{{ $project->location ?? 'Indonesia' }}"
+                    data-title="{{ $project->translatedTitle() }}" data-location="{{ $project->location ?? 'Indonesia' }}"
                     aria-label="{{ __('public.nearby.map_aria', ['title' => $project->translatedTitle()]) }}"></div>
 
                 <div class="absolute top-3 left-3 z-[500] inline-flex max-w-[80%] items-center gap-1.5 rounded-full bg-white/90 backdrop-blur-md border border-black/5 px-3 py-1.5 shadow-sm pointer-events-none">
@@ -66,7 +66,7 @@
                                         {{ $place->distance_label }}
                                     @endif
                                     @if ($place->travel_time_minutes !== null)
-                                        <span class="text-muted font-medium">&middot; {{ $place->travel_time_minutes }} min</span>
+                                        <span class="text-muted font-medium">&middot; {{ __('public.nearby.minutes', ['count' => $place->travel_time_minutes]) }}</span>
                                     @endif
                                 </span>
                             </div>

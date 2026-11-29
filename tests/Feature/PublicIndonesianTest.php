@@ -17,6 +17,7 @@ class PublicIndonesianTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('<html lang="id"', false);
+        $response->assertSee('<meta http-equiv="content-language" content="id" />', false);
         $response->assertSee('<link rel="canonical" href="'.url('/id').'">', false);
         $response->assertSee('<link rel="alternate" hreflang="en" href="'.url('/').'">', false);
         $response->assertSee('<link rel="alternate" hreflang="id" href="'.url('/id').'">', false);
@@ -178,5 +179,39 @@ class PublicIndonesianTest extends TestCase
 
         // Home, projects index, calculator, and one project page in four locales.
         $this->assertSame(16, substr_count($response->getContent(), '<loc>'));
+    }
+
+    public function test_indonesian_project_detail_localizes_year_map_title_alt_and_minutes(): void
+    {
+        $project = Project::factory()->create([
+            'title' => 'Tropical Villa',
+            'slug' => 'tropical-villa-localized',
+            'location' => 'Benoa, Bali',
+            'year' => '2025',
+            'latitude' => -8.8087,
+            'longitude' => 115.1999,
+            'description' => 'English description.',
+        ]);
+        $project->translations()->create([
+            'locale' => 'id',
+            'title' => 'Villa Tropis Benoa',
+            'description' => 'Deskripsi lengkap dalam bahasa Indonesia.',
+        ]);
+        $project->nearbyPlaces()->create([
+            'category' => 'beach',
+            'name' => 'Benoa Beach',
+            'distance_meters' => 1500,
+            'travel_time_minutes' => 5,
+            'sort_order' => 0,
+        ]);
+
+        $response = $this->get('/id/case-study/tropical-villa-localized');
+
+        $response->assertOk();
+        $response->assertSee('Tahun 2025');
+        $response->assertDontSee('Year 2025');
+        $response->assertSee('alt="Villa Tropis Benoa di Benoa, Bali"', false);
+        $response->assertSee('data-title="Villa Tropis Benoa"', false);
+        $response->assertSee('5 mnt');
     }
 }

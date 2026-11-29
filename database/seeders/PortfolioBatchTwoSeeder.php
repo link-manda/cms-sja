@@ -14,7 +14,7 @@ class PortfolioBatchTwoSeeder extends Seeder
      * Kept separate from PortfolioSeeder so running this batch cannot overwrite
      * later dashboard edits (for example, coordinates on the first batch).
      */
-    public function run(): void
+    public function run(bool $copyOnly = false): void
     {
         $category = Category::firstOrCreate(
             ['slug' => 'residential-construction'],
@@ -28,11 +28,10 @@ class PortfolioBatchTwoSeeder extends Seeder
                 'category_id' => $category->id,
                 'location' => 'Benoa, Kuta Selatan, Badung, Bali',
                 'description' => implode("\n\n", [
-                    'A two-storey boarding house under construction in Benoa, Kuta Selatan. The building uses a white rendered facade, orange clay-tile roofs, timber windows and doors, and black metal railings, with a shaded balcony across the upper floor.',
-                    'The plan places a row of letting rooms around a paved courtyard. Wide corridors, tiled wall finishes, and decorative breeze panels give the shared areas a durable, easy-clean surface. Each room has a timber door, window, and individual utility meter, with wiring and plumbing runs grouped for straightforward servicing.',
-                    'The structure is built with a reinforced concrete frame, brick infill, and a concrete roof slab. An external staircase provides direct access to the upper level, while the ground-floor rooms open onto the courtyard. The site also includes a boundary wall, entrance gate, and space for motorcycle parking.',
-                    'The material palette is deliberately low-maintenance: glazed floor tiles, rendered walls, powder-coated steel, and sealed timber. Deep roof overhangs protect the openings from sun and rain, and the courtyard orientation supports natural light through the shared corridors.',
-                    'Landscaping and finishing works are progressing around the building. Once complete, the property will provide long-stay rooms with cross ventilation, shaded outdoor space, and a clear separation between resident circulation and service access.',
+                    'Currently in its finishing stage in Benoa, Kuta Selatan, Kost Gandamayu is a two-storey boarding house built for durable, low-upkeep rental operations. The elevation pairs crisp white render and terracotta clay-tile roofing with timber doors, black steel railings, and a shaded upper-level balcony.',
+                    'Structural works use a reinforced concrete frame with brick masonry infill and a cast concrete roof slab for long-term stability in South Bali’s coastal climate. An exterior staircase gives direct access to the upper floor, while ground-level rooms open directly onto a paved courtyard alongside perimeter walls, an entrance gate, and dedicated motorcycle parking.',
+                    'Inside the shared corridors, full-height wall tiling and decorative ventilation blocks (roster) create bright, easy-to-clean walkways with steady airflow. Every letting room includes an individual utility meter, and plumbing and electrical runs are consolidated to simplify future servicing.',
+                    'Selected finishes focus on longevity: glazed floor tiles, powder-coated metalwork, weather-sealed timber, and deep eaves that shield windows from tropical sun and rain. Final landscaping and architectural detailing are underway ahead of handover.',
                 ]),
                 'image' => 'projects/kost-gandamayu/main.jpg',
                 'status' => 'Ongoing',
@@ -41,8 +40,8 @@ class PortfolioBatchTwoSeeder extends Seeder
                 'building_area' => null,
                 'land_area' => null,
                 'execution_team' => 'SJA Engineering Team',
-                'meta_title' => 'Kost Gandamayu, Benoa | Boarding House by SJA',
-                'meta_description' => 'An ongoing two-storey boarding house in Benoa, Bali by PT Sistem Jaya Abadi, with tiled corridors, timber joinery, balconies, and a sheltered courtyard.',
+                'meta_title' => 'Kost Gandamayu Benoa | 2-Storey Boarding House Build',
+                'meta_description' => 'Ongoing two-storey boarding house in Benoa, Bali by PT Sistem Jaya Abadi with reinforced concrete framing, tiled corridors, roster walls, and balconies.',
                 'latitude' => -8.8111210,
                 'longitude' => 115.1999660,
                 'gallery' => [
@@ -65,11 +64,10 @@ class PortfolioBatchTwoSeeder extends Seeder
                 'category_id' => $category->id,
                 'location' => 'Jimbaran, Kuta Selatan, Badung, Bali',
                 'description' => implode("\n\n", [
-                    'A two-storey boarding house under construction in Jimbaran, Kuta Selatan. The project is organised around a central courtyard, with two parallel room blocks connected by open corridors and an external staircase.',
-                    'The structure uses a reinforced concrete frame with brick infill and rendered walls. Timber doors and window frames are being installed, and the corridors are finished with large floor tiles. The roof slab and upper-level openings are in place, while finishing works continue across the facade and interiors.',
-                    'Each letting room opens onto a covered walkway. The layout separates the two blocks with a service court and a central circulation spine, allowing deliveries, maintenance, and resident movement to operate independently. The upper level includes a shared balcony area with views across the courtyard.',
-                    'The material palette combines rendered walls, concrete floors, timber joinery, and powder-coated railings. Deep overhangs and cross ventilation are designed for tropical conditions, and the courtyard brings daylight into the centre of the plan. Landscaping and the final entrance works are still in progress.',
-                    'The construction sequence prioritises the structural frame, roof, and wet areas before finishes, so the building is protected from rain during the interior fit-out. Services are coordinated with the room layout to keep future maintenance simple.',
+                    'Located near Jimbaran Beach and Udayana University in Kuta Selatan, Kost Bukit Hijau Jimbaran is an ongoing two-storey boarding house laid out as two parallel room blocks facing a bright central courtyard. Open walkways and an external concrete staircase connect both wings efficiently.',
+                    'Our engineering sequence prioritised completing the reinforced concrete frame, brick infill, roof slab, and wet areas before moving into interior fit-out, keeping joinery and finishes protected from tropical rainfall. Timber doors, window frames, and large-format corridor tiles are now being installed across both floors.',
+                    'A central circulation corridor and service court separate the two residential blocks so deliveries, routine maintenance, and tenant movement do not interfere with one another. Upstairs, a shared balcony looks out across the courtyard and pulls natural daylight into the centre of the plan.',
+                    'Durable concrete floors, rendered walls, timber joinery, and powder-coated railings are paired with deep roof overhangs for natural cross ventilation. Final facade finishing, landscaping, and entrance gate works are in progress.',
                 ]),
                 'image' => 'projects/kost-bukit-hijau-jimbaran/main.jpg',
                 'status' => 'Ongoing',
@@ -78,8 +76,8 @@ class PortfolioBatchTwoSeeder extends Seeder
                 'building_area' => null,
                 'land_area' => null,
                 'execution_team' => 'SJA Engineering Team',
-                'meta_title' => 'Kost Bukit Hijau, Jimbaran | Boarding House by SJA',
-                'meta_description' => 'An ongoing two-storey boarding house in Jimbaran, Bali by PT Sistem Jaya Abadi, with a concrete frame, tiled corridors, timber doors, and a central courtyard.',
+                'meta_title' => 'Kost Bukit Hijau Jimbaran | Construction Project Bali',
+                'meta_description' => 'Ongoing two-storey dual-block boarding house in Jimbaran, Bali by PT Sistem Jaya Abadi with concrete framing, central courtyard, and tiled walkways.',
                 'latitude' => -8.7977710,
                 'longitude' => 115.1599430,
                 'gallery' => [
@@ -102,11 +100,10 @@ class PortfolioBatchTwoSeeder extends Seeder
                 'category_id' => $category->id,
                 'location' => 'Benoa, Kuta Selatan, Badung, Bali',
                 'description' => implode("\n\n", [
-                    'A completed two-storey boarding house in Benoa, Kuta Selatan. The building has a grey rendered facade, black steel railings, air-conditioned rooms, and a gated entrance with paired statues and a paved forecourt.',
-                    'The plan places rooms along an open corridor on both levels. Each room has a timber door, window, air-conditioning unit, and individual utility meter. Upper rooms open onto a continuous balcony with planted pots, while the ground floor connects directly to the paved parking area.',
-                    'A lightweight canopy provides covered parking for motorcycles, separated from the resident walkway. The forecourt is paved with grey blocks and edged with planting, giving the property a clean, low-maintenance entrance. A boundary wall and steel gate provide security and a clear threshold from the street.',
-                    'The building is now occupied. Durable tiles, rendered walls, powder-coated steel, and tropical planting keep the property practical to operate, while the balconies and open corridors provide ventilation and outdoor space for tenants.',
-                    'The project was delivered as a turnkey boarding house, with structural works, architectural finishes, electrical and plumbing services, and external landscaping coordinated by one team.',
+                    'Delivered turnkey and now actively occupied in Benoa, Kuta Selatan, Kos D-Mundeh is a completed two-storey air-conditioned boarding house with a clean contemporary exterior. Its grey rendered facade and matte-black steel railings contrast with a gated entrance framed by paired Balinese statues and a neat paved forecourt.',
+                    'Both floors align private rooms along open-air corridors so tenants benefit from natural ventilation alongside in-room air conditioning. Each unit includes a timber door, window, dedicated AC installation, and individual utility meter, with upper rooms stepping out onto a continuous planted balcony.',
+                    'At ground level, a lightweight steel canopy shelters motorcycle parking away from the residential walkway. Grey interlocking pavers, perimeter planting, a solid boundary wall, and a steel entrance gate keep the frontage tidy, secure, and low-maintenance.',
+                    'PT Sistem Jaya Abadi coordinated the entire turnkey delivery under one team, covering structural construction, architectural finishes, electrical and plumbing installations, and external landscaping ready for immediate rental operation.',
                 ]),
                 'image' => 'projects/kos-d-mundeh/main.jpg',
                 'status' => 'Completed',
@@ -115,8 +112,8 @@ class PortfolioBatchTwoSeeder extends Seeder
                 'building_area' => null,
                 'land_area' => null,
                 'execution_team' => 'SJA Engineering Team',
-                'meta_title' => 'Kos D-Mundeh, Benoa | Boarding House by SJA',
-                'meta_description' => 'A completed two-storey boarding house in Benoa, Bali by PT Sistem Jaya Abadi, with air-conditioned rooms, balconies, covered parking, and a gated entrance.',
+                'meta_title' => 'Kos D-Mundeh Benoa | Turnkey Boarding House in Bali',
+                'meta_description' => 'Completed turnkey two-storey AC boarding house in Benoa, Bali by PT Sistem Jaya Abadi with gated forecourt, continuous balconies, and covered parking.',
                 'latitude' => -8.8085450,
                 'longitude' => 115.2026980,
                 'gallery' => [
@@ -138,11 +135,10 @@ class PortfolioBatchTwoSeeder extends Seeder
                 'category_id' => $category->id,
                 'location' => 'Benoa, Kuta Selatan, Badung, Bali',
                 'description' => implode("\n\n", [
-                    'A two-storey boarding house under construction in Benoa, Kuta Selatan. The building forms a U-shaped courtyard with a continuous balcony, large glass doors, cream and peach wall finishes, and a pitched orange-tile roof.',
-                    'The ground floor opens onto the courtyard through full-height glass doors, while the upper level uses a black steel railing and a covered corridor. Decorative breeze-block panels, stone-clad columns, and wall-mounted lanterns give the facade a distinct tropical character. A carved Balinese shrine sits within the entrance area.',
-                    'The rooms are finished with large-format wall tiles, timber wardrobes, desks, and compact kitchenettes. Wet areas and service points are grouped for straightforward maintenance, and the corridor layout keeps resident circulation separate from the courtyard.',
-                    'The structural frame, roof, and glazing are in place. Current works focus on the courtyard paving, landscaping, and final finishes. Once complete, the U-shaped plan will provide sheltered outdoor space, cross ventilation, and a clear central gathering area for tenants.',
-                    'The material palette combines ceramic tiles, rendered walls, natural stone, timber, and black metalwork, selected for durability in a coastal climate.',
+                    'Shaped around an inviting U-plan courtyard in Benoa, Kuta Selatan, Kost Kedaung is an ongoing two-storey rental build that brings generous daylight and coastal durability together. Warm cream-and-peach render, pitched terracotta roofs, and full-height glass doors give the property a brighter residential feel than conventional boarding houses.',
+                    'Ground-floor suites open directly onto the courtyard through wide glass sliding doors, while the upper storey wraps around a shaded corridor with black steel balustrades. Stone-clad columns, decorative roster screens, warm wall sconces, and a carved Balinese shrine at the entrance anchor the building in local character.',
+                    'Inside, rooms are fitted out for comfortable long stays with large-format ceramic wall tiles, custom timber wardrobes, study desks, and compact kitchenettes. Wet areas and utility risers are grouped for straightforward maintenance, keeping resident walkways clear of the central garden court.',
+                    'With the reinforced concrete frame, roofing, and glazing complete, site work is now focused on courtyard paving, tropical landscaping, and final finishes selected to withstand South Bali’s coastal air.',
                 ]),
                 'image' => 'projects/kost-kedaung/main.jpg',
                 'status' => 'Ongoing',
@@ -151,8 +147,8 @@ class PortfolioBatchTwoSeeder extends Seeder
                 'building_area' => null,
                 'land_area' => null,
                 'execution_team' => 'SJA Engineering Team',
-                'meta_title' => 'Kost Kedaung, Benoa | Boarding House by SJA',
-                'meta_description' => 'An ongoing two-storey boarding house in Benoa, Bali by PT Sistem Jaya Abadi, with a U-shaped courtyard, glass doors, tiled corridors, and timber-finished rooms.',
+                'meta_title' => 'Kost Kedaung Benoa | U-Plan Boarding House Build Bali',
+                'meta_description' => 'Ongoing two-storey U-shaped boarding house in Benoa, Bali by PT Sistem Jaya Abadi with full-height glazing, fitted timber rooms, kitchenettes, and roster walls.',
                 'latitude' => -8.8044590,
                 'longitude' => 115.1996380,
                 'gallery' => [
@@ -173,6 +169,16 @@ class PortfolioBatchTwoSeeder extends Seeder
         ];
 
         foreach ($projects as $data) {
+            if ($copyOnly) {
+                Project::where('slug', $data['slug'])->update([
+                    'description' => $data['description'],
+                    'meta_title' => $data['meta_title'],
+                    'meta_description' => $data['meta_description'],
+                ]);
+
+                continue;
+            }
+
             $gallery = $data['gallery'];
             $nearby = $data['nearby'];
             unset($data['gallery'], $data['nearby']);

@@ -12,7 +12,7 @@ class PortfolioBatchThreeSeeder extends Seeder
      * Add the guest house and homestay that share an owner and neighbourhood
      * with the boarding-house projects.
      */
-    public function run(): void
+    public function run(bool $copyOnly = false): void
     {
         $category = Category::firstOrCreate(
             ['slug' => 'commercial-building'],
@@ -26,11 +26,10 @@ class PortfolioBatchThreeSeeder extends Seeder
                 'category_id' => $category->id,
                 'location' => 'Perintis Utama, Bali',
                 'description' => implode("\n\n", [
-                    'A two-storey guest house under construction in the Perintis Utama area of Bali. The building uses a reinforced concrete frame, rendered walls, a hipped clay-tile roof, and wide open terraces on the upper level.',
-                    'The facade combines large window openings, breeze-block screens, and deep roof overhangs. The upper floor is set back behind a continuous terrace, giving the guest rooms shade and outdoor access. The ground floor is organised around an entrance court and a sheltered drop-off area.',
-                    'The structure is built with a concrete frame, brick infill, and a pitched roof. Scaffolding and material storage occupy the front court while roof tiling, wall finishing, and glazing are completed. Services are being roughed in before the final finishes.',
-                    'The material palette combines rendered walls, ceramic tiles, timber doors, and powder-coated metalwork. Breeze-block panels provide privacy and cross ventilation without closing the facade. Landscaping and the entrance gate are part of the same construction phase.',
-                    'Once complete, the property will operate as a guest house with a clear arrival sequence, shaded terraces, and a direct relationship between the rooms and the outdoor areas.',
+                    'Under construction in the Perintis Utama area of Bali, Guest House Perintis is a two-storey hospitality build centred on breezy upper terraces and a clear, welcoming arrival sequence. A reinforced concrete frame, rendered masonry walls, and a hipped terracotta clay-tile roof establish a sturdy tropical silhouette.',
+                    'On the upper storey, guest rooms are set back behind a wide continuous terrace, giving each unit deep shade and private outdoor space. Downstairs, the plan opens onto an entrance forecourt and sheltered drop-off zone designed for smooth guest arrivals.',
+                    'Wide window openings and perforated breeze-block (roster) screens work together to maintain guest privacy while drawing natural cross ventilation through the facade. Structural framing, brickwork, and roof carpentry are up, with roof tiling, wall plastering, glazing, and MEP rough-in advancing on schedule.',
+                    'Durable ceramic tiles, solid timber doors, powder-coated metalwork, entrance gates, and site landscaping are integrated into the same build contract so the guest house transitions cleanly into commercial operation upon handover.',
                 ]),
                 'image' => 'projects/guest-house-perintis/main.jpg',
                 'status' => 'Ongoing',
@@ -39,8 +38,8 @@ class PortfolioBatchThreeSeeder extends Seeder
                 'building_area' => null,
                 'land_area' => null,
                 'execution_team' => 'SJA Engineering Team',
-                'meta_title' => 'Guest House Perintis, Bali | PT Sistem Jaya Abadi',
-                'meta_description' => 'An ongoing two-storey guest house in Bali by PT Sistem Jaya Abadi, with a tiled hip roof, breeze-block screens, open terraces, and a reinforced concrete frame.',
+                'meta_title' => 'Guest House Perintis Bali | Hospitality Contractor',
+                'meta_description' => 'Ongoing two-storey guest house construction in Bali by PT Sistem Jaya Abadi with hipped clay roof, wide upper terraces, roster screens, and concrete frame.',
                 'latitude' => null,
                 'longitude' => null,
                 'gallery' => [
@@ -57,11 +56,10 @@ class PortfolioBatchThreeSeeder extends Seeder
                 'category_id' => $category->id,
                 'location' => 'Benoa, Kuta Selatan, Badung, Bali',
                 'description' => implode("\n\n", [
-                    'A single-storey homestay under construction in Benoa, Kuta Selatan. The building forms a shallow U around a planted courtyard, with a flat roof, concrete walls, and breeze-block screens at the entrance.',
-                    'The plan places guest rooms along the courtyard edge, with a covered walkway connecting the entrance, shared areas, and rooms. Large openings and breeze-block panels provide cross ventilation and privacy while keeping the interiors connected to the garden.',
-                    'The structure is built with a reinforced concrete frame, brick infill, and a concrete roof slab. The shell is complete, and current works include wall finishing, glazing, plumbing, and electrical rough-in. Material storage and site access are kept within the courtyard during construction.',
-                    'The material palette combines rendered walls, ceramic tiles, timber doors, and painted metalwork. Existing trees are retained around the site, and the courtyard is designed to bring daylight and greenery into the centre of the plan.',
-                    'Once complete, the homestay will provide a small collection of guest rooms, a shaded communal area, and a quiet garden setting close to Benoa.',
+                    'Set in a quiet pocket of Benoa, Kuta Selatan, Kedaung Homestay is a single-storey flat-roof hospitality project wrapped in an open U-shape around a planted garden courtyard. Mature trees around the plot have been preserved from the start to give the completed homestay immediate shade and greenery.',
+                    'Guest rooms line the courtyard perimeter behind a sheltered walkway linking the entrance, communal lounge, and private suites. Large glazed openings and decorative roster screens at the entrance balance guest privacy with natural daylight and tropical airflow.',
+                    'The structural shell, comprising a reinforced concrete frame, brick masonry infill, and monolithic concrete roof slab, is now complete. Active site works are progressing through wall rendering, glazing installation, and concealed electrical and plumbing rough-in.',
+                    'Finished with rendered walls, ceramic flooring, timber doors, and coated metalwork, the completed property will offer a calm, easy-to-manage garden homestay just minutes from Benoa Beach and Nusa Dua.',
                 ]),
                 'image' => 'projects/kedaung-homestay/main.jpg',
                 'status' => 'Ongoing',
@@ -70,8 +68,8 @@ class PortfolioBatchThreeSeeder extends Seeder
                 'building_area' => null,
                 'land_area' => null,
                 'execution_team' => 'SJA Engineering Team',
-                'meta_title' => 'Kedaung Homestay, Benoa | PT Sistem Jaya Abadi',
-                'meta_description' => 'An ongoing single-storey homestay in Benoa, Bali by PT Sistem Jaya Abadi, with a U-shaped courtyard, concrete shell, breeze-block screens, and tropical planting.',
+                'meta_title' => 'Kedaung Homestay Benoa | Boutique Homestay Build Bali',
+                'meta_description' => 'Ongoing single-storey flat-roof homestay in Benoa, Bali by PT Sistem Jaya Abadi with U-shaped garden courtyard, concrete slab structure, and roster facade.',
                 'latitude' => null,
                 'longitude' => null,
                 'gallery' => [
@@ -90,6 +88,16 @@ class PortfolioBatchThreeSeeder extends Seeder
         ];
 
         foreach ($projects as $data) {
+            if ($copyOnly) {
+                Project::where('slug', $data['slug'])->update([
+                    'description' => $data['description'],
+                    'meta_title' => $data['meta_title'],
+                    'meta_description' => $data['meta_description'],
+                ]);
+
+                continue;
+            }
+
             $gallery = $data['gallery'];
             $nearby = $data['nearby'];
             unset($data['gallery'], $data['nearby']);
