@@ -406,7 +406,7 @@
                                 <i class="size-4 text-primary shrink-0 mt-0.5" data-lucide="info"></i>
                                 <div>
                                     <p class="font-semibold text-primary">Rental / Boarding House Information</p>
-                                    <p class="mt-0.5 text-default-500">For boarding-house or rental properties, rental costs and room facilities are covered in the <strong>Project Description</strong>, so ROI estimation is not required and is disabled automatically.</p>
+                                    <p class="mt-0.5 text-default-500">For boarding-house or rental properties, rental costs and room facilities can be managed in the <strong>Facilities</strong> section below, so ROI estimation is not required and is disabled automatically.</p>
                                 </div>
                             </div>
                         </div>
@@ -414,6 +414,8 @@
                 </div>
 
                 @include('projects.partials.location-nearby-fields', ['nearbyPlaces' => $project->nearbyPlaces->toArray()])
+
+                @include('projects.partials.facilities-fields', ['project' => $project])
 
                 @include('projects.partials.translations', ['project' => $project])
 

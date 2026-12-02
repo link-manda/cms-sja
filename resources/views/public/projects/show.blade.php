@@ -15,6 +15,25 @@
                     ? asset('storage/' . $project->image)
                     : asset('storage/projects/' . $project->image)));
         $isRentalListing = $project->is_for_sale_or_rent && strcasecmp($project->property_type ?? '', 'Rent') === 0;
+        $facilityLabels = $project->has_facilities
+            ? collect($project->facilities ?? [])
+                ->map(function ($facility) {
+                    $labels = $facility['label'] ?? [];
+                    $label = $labels[app()->getLocale()] ?? ($labels['en'] ?? '');
+
+                    return $label !== '' ? $label : null;
+                })
+                ->filter()
+                ->values()
+                ->all()
+            : [];
+        $amenityFeatures = collect($facilityLabels)
+            ->map(fn (string $name) => [
+                '@type' => 'LocationFeatureSpecification',
+                'name' => $name,
+                'value' => true,
+            ])
+            ->all();
         $siteUrl = rtrim(url('/'), '/');
         $canonicalProjectUrl = localized_route('public.projects.show', $project->slug);
         $projectAddressSchema = array_filter([
@@ -41,6 +60,10 @@
                 ],
                 'hasMap' => $project->googleMapsUrl(false),
             ];
+
+            if ($amenityFeatures !== []) {
+                $placeSchema['amenityFeature'] = $amenityFeatures;
+            }
         }
 
         $listingSchema = null;
@@ -59,6 +82,10 @@
                     'latitude' => $project->latitude,
                     'longitude' => $project->longitude,
                 ];
+            }
+
+            if ($amenityFeatures !== []) {
+                $itemOffered['amenityFeature'] = $amenityFeatures;
             }
 
             $offerSchema = [
@@ -360,6 +387,13 @@
                     </div>
                 </div>
 
+                @if (! $project->is_for_sale_or_rent && $project->has_facilities)
+                    @include('public.projects.partials.facilities', [
+                        'facilities' => $project->facilities,
+                        'variant' => 'card',
+                    ])
+                @endif
+
                 <!-- Investment Opportunity Card (If Enabled) -->
                 @if ($project->is_for_sale_or_rent)
                     @php
@@ -420,6 +454,13 @@
                                 @endif
                             </div>
                         </div>
+
+                        @if ($project->has_facilities)
+                            @include('public.projects.partials.facilities', [
+                                'facilities' => $project->facilities,
+                                'variant' => 'embedded',
+                            ])
+                        @endif
 
                         @if (strcasecmp($project->property_type ?? '', 'Rent') !== 0 && filled($project->roi_estimation))
                             <div class="bg-emerald-500/10 p-5 rounded-2xl border border-emerald-500/20 mb-6">

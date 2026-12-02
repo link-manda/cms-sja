@@ -167,6 +167,8 @@ return [
         'scope_rent' => 'Rental Listing',
         'overview' => 'Project Overview & Execution',
         'overview_rent' => 'Property Overview & Facilities',
+        'facilities_eyebrow' => 'Property Facilities',
+        'facilities' => 'Facilities',
         'listing_type' => 'Listing Type',
         'pricing' => 'Pricing Valuation',
         'per_month' => '/ month',

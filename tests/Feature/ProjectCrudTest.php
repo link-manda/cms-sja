@@ -84,6 +84,8 @@ class ProjectCrudTest extends TestCase
         $response->assertSee('Español');
         $response->assertSee('Русский');
         $response->assertSee('data-translation-tab', false);
+        $response->assertSee('Facilities (Optional)');
+        $response->assertSee('Show facilities section');
     }
 
     public function test_authenticated_user_can_store_project(): void
@@ -211,6 +213,90 @@ class ProjectCrudTest extends TestCase
             ->assertSee('Современная резиденция');
     }
 
+    public function test_authenticated_user_can_store_project_facilities(): void
+    {
+        Storage::fake('public');
+
+        $image = UploadedFile::fake()->image('project.jpg');
+        $category = Category::factory()->create();
+
+        $response = $this->actingAs($this->user)->post(route('projects.store'), [
+            'title' => 'Furnished Residence',
+            'slug' => 'furnished-residence',
+            'category_id' => $category->id,
+            'location' => 'Benoa, Bali',
+            'description' => 'Furnished rental residence.',
+            'image' => $image,
+            'status' => 'Completed',
+            'has_facilities' => '1',
+            'facilities' => [
+                [
+                    'icon' => 'ac_unit',
+                    'label' => [
+                        'en' => 'Air conditioning (AC)',
+                        'id' => 'AC',
+                        'es' => 'Aire acondicionado',
+                        'ru' => 'Кондиционер',
+                    ],
+                ],
+                [
+                    'icon' => 'bed',
+                    'label' => [
+                        'en' => 'Bed & wardrobe',
+                        'id' => 'Kasur & lemari',
+                    ],
+                ],
+            ],
+        ]);
+
+        $response->assertRedirect(route('projects.index'));
+
+        $project = Project::where('slug', 'furnished-residence')->firstOrFail();
+
+        $this->assertTrue($project->has_facilities);
+        $this->assertCount(2, $project->facilities);
+        $this->assertSame('ac_unit', $project->facilities[0]['icon']);
+        $this->assertSame('Air conditioning (AC)', $project->facilities[0]['label']['en']);
+        $this->assertSame('Kasur & lemari', $project->facilities[1]['label']['id']);
+
+        $this->actingAs($this->user)
+            ->get(route('projects.edit', $project))
+            ->assertOk()
+            ->assertSee('Facilities (Optional)')
+            ->assertSee('Air conditioning (AC)')
+            ->assertSee('Kasur')->assertSee('lemari');
+    }
+
+    public function test_disabling_facilities_keeps_the_existing_data(): void
+    {
+        $project = Project::factory()->create([
+            'has_facilities' => true,
+            'facilities' => [
+                [
+                    'icon' => 'ac_unit',
+                    'label' => ['en' => 'Air conditioning (AC)', 'id' => 'AC'],
+                ],
+            ],
+        ]);
+
+        $response = $this->actingAs($this->user)->put(route('projects.update', $project->id), [
+            'title' => $project->title,
+            'slug' => $project->slug,
+            'category_id' => $project->category_id,
+            'location' => $project->location,
+            'description' => $project->description,
+            'status' => $project->status,
+            'has_facilities' => '0',
+        ]);
+
+        $response->assertRedirect(route('projects.index'));
+
+        $project->refresh();
+        $this->assertFalse($project->has_facilities);
+        $this->assertCount(1, $project->facilities);
+        $this->assertSame('Air conditioning (AC)', $project->facilities[0]['label']['en']);
+    }
+
     public function test_authenticated_user_can_view_edit_form(): void
     {
         $project = Project::factory()->create([
@@ -231,6 +317,8 @@ class ProjectCrudTest extends TestCase
         $response->assertSee('Español');
         $response->assertSee('Русский');
         $response->assertSee('data-translation-tab', false);
+        $response->assertSee('Facilities (Optional)');
+        $response->assertSee('Show facilities section');
     }
 
     public function test_authenticated_user_can_update_project(): void

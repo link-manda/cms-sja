@@ -105,6 +105,8 @@ class Project extends Model
         'meta_description',
         // --- New Columns ---
         'is_for_sale_or_rent',
+        'has_facilities',
+        'facilities',
         'property_type',
         'price',
         'roi_estimation',
@@ -119,6 +121,8 @@ class Project extends Model
     {
         return [
             'is_for_sale_or_rent' => 'boolean',
+            'has_facilities' => 'boolean',
+            'facilities' => 'array',
             'price' => 'decimal:2',
             'latitude' => 'float',
             'longitude' => 'float',

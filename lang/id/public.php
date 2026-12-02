@@ -167,6 +167,8 @@ return [
         'scope_rent' => 'Info Sewa Kost',
         'overview' => 'Detail & Eksekusi Pekerjaan',
         'overview_rent' => 'Detail Properti & Fasilitas',
+        'facilities_eyebrow' => 'Fasilitas Properti',
+        'facilities' => 'Fasilitas',
         'listing_type' => 'Jenis Penawaran',
         'pricing' => 'Harga Penawaran',
         'per_month' => '/ bulan',

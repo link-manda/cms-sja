@@ -61,6 +61,14 @@ class ProjectController extends Controller
     {
         $validatedData = $request->validated();
         $validatedData['is_for_sale_or_rent'] = $request->boolean('is_for_sale_or_rent');
+        $validatedData['has_facilities'] = $request->boolean('has_facilities');
+
+        if ($validatedData['has_facilities']) {
+            $validatedData['facilities'] = $this->normalizeFacilities($validatedData['facilities'] ?? []);
+        } else {
+            unset($validatedData['facilities']);
+        }
+
         unset($validatedData['translations']);
 
         $project = $this->projectService->createProject($validatedData);
@@ -207,6 +215,14 @@ class ProjectController extends Controller
     {
         $validatedData = $request->validated();
         $validatedData['is_for_sale_or_rent'] = $request->boolean('is_for_sale_or_rent');
+        $validatedData['has_facilities'] = $request->boolean('has_facilities');
+
+        if ($validatedData['has_facilities']) {
+            $validatedData['facilities'] = $this->normalizeFacilities($validatedData['facilities'] ?? []);
+        } else {
+            unset($validatedData['facilities']);
+        }
+
         unset($validatedData['translations']);
 
         $this->projectService->updateProject($project, $validatedData);
@@ -292,6 +308,44 @@ class ProjectController extends Controller
         ]);
 
         return back()->with('success', 'Gallery image deleted successfully!');
+    }
+
+    /**
+     * Sanitize the optional facilities list submitted with the project form.
+     */
+    private function normalizeFacilities(array $facilities): array
+    {
+        $icons = array_keys(config('facilities.icons'));
+        $locales = array_keys(config('locales.supported'));
+
+        return collect($facilities)
+            ->filter(fn ($facility) => is_array($facility))
+            ->map(function (array $facility) use ($icons, $locales) {
+                $labels = [];
+
+                foreach ($locales as $locale) {
+                    $labels[$locale] = trim((string) ($facility['label'][$locale] ?? ''));
+                }
+
+                if (implode('', $labels) === '') {
+                    return null;
+                }
+
+                if ($labels['en'] === '') {
+                    $labels['en'] = $labels['id'] ?: $labels['es'] ?: $labels['ru'];
+                }
+
+                $icon = (string) ($facility['icon'] ?? '');
+
+                return [
+                    'icon' => in_array($icon, $icons, true) ? $icon : 'check_circle',
+                    'label' => $labels,
+                ];
+            })
+            ->filter()
+            ->take(8)
+            ->values()
+            ->all();
     }
 
     /**
