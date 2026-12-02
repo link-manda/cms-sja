@@ -164,9 +164,12 @@ return [
     'show' => [
         'back' => 'Volver al portafolio de proyectos',
         'scope' => 'Alcance del proyecto',
+        'scope_rent' => 'Anuncio de alquiler',
         'overview' => 'Resumen y ejecución de la obra',
+        'overview_rent' => 'Detalles de la propiedad y equipamiento',
         'listing_type' => 'Tipo de oferta',
         'pricing' => 'Precio de referencia',
+        'per_month' => '/ mes',
         'price_on_request' => 'Precio a consultar',
         'roi' => 'ROI estimado y viabilidad',
         'specs' => 'Especificaciones técnicas y arquitectónicas',

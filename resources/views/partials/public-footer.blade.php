@@ -32,7 +32,7 @@
 
             <!-- Quick Navigation Links -->
             <div class="space-y-4">
-                <h4 class="font-display text-sm font-bold uppercase tracking-wider text-white">{{ __('public.footer.navigation') }}</h4>
+                <p class="font-display text-sm font-bold uppercase tracking-wider text-white">{{ __('public.footer.navigation') }}</p>
                 <ul class="space-y-2.5 text-sm">
                     <li><a href="{{ $homeUrl }}#home" class="text-muted-light hover:text-white transition-colors duration-200">{{ __('public.footer.home') }}</a></li>
                     <li><a href="{{ $homeUrl }}#about" class="text-muted-light hover:text-white transition-colors duration-200">{{ __('public.footer.about') }}</a></li>
@@ -44,7 +44,7 @@
 
             <!-- Core Capabilities -->
             <div class="space-y-4">
-                <h4 class="font-display text-sm font-bold uppercase tracking-wider text-white">{{ __('public.footer.capabilities') }}</h4>
+                <p class="font-display text-sm font-bold uppercase tracking-wider text-white">{{ __('public.footer.capabilities') }}</p>
                 <ul class="space-y-2.5 text-sm text-muted-light">
                     <li>{{ __('public.footer.c1') }}</li>
                     <li>{{ __('public.footer.c2') }}</li>
@@ -56,23 +56,23 @@
 
             <!-- Direct Contact & Headquarters -->
             <div class="space-y-4">
-                <h4 class="font-display text-sm font-bold uppercase tracking-wider text-white">{{ __('public.footer.inquiries') }}</h4>
+                <p class="font-display text-sm font-bold uppercase tracking-wider text-white">{{ __('public.footer.inquiries') }}</p>
                 <div class="space-y-3 text-sm text-muted-light">
                     @if(setting('company_address'))
                         <div class="flex items-start gap-2.5">
-                            <span class="material-symbols-outlined text-secondary text-lg shrink-0 mt-0.5">location_on</span>
+                            <span class="material-symbols-outlined text-secondary text-lg shrink-0 mt-0.5" aria-hidden="true">location_on</span>
                             <span class="text-xs leading-relaxed">{{ setting('company_address') }}</span>
                         </div>
                     @endif
                     @if(setting('contact_email'))
                         <div class="flex items-center gap-2.5">
-                            <span class="material-symbols-outlined text-secondary text-lg shrink-0">mail</span>
+                            <span class="material-symbols-outlined text-secondary text-lg shrink-0" aria-hidden="true">mail</span>
                             <a href="mailto:{{ setting('contact_email') }}" class="text-xs hover:text-white transition-colors">{{ setting('contact_email') }}</a>
                         </div>
                     @endif
                     @if(setting('contact_whatsapp'))
                         <div class="flex items-center gap-2.5">
-                            <span class="material-symbols-outlined text-secondary text-lg shrink-0">chat</span>
+                            <span class="material-symbols-outlined text-secondary text-lg shrink-0" aria-hidden="true">chat</span>
                             <a href="https://wa.me/{{ format_wa_number(setting('contact_whatsapp')) }}" target="_blank" rel="noopener noreferrer" class="text-xs hover:text-white transition-colors font-mono">
                                 +{{ format_wa_number(setting('contact_whatsapp')) }}
                             </a>
@@ -90,7 +90,7 @@
                 <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
                     class="p-2 rounded-full bg-white/5 hover:bg-white/10 text-white transition flex items-center justify-center"
                     aria-label="{{ __('public.footer.back_to_top') }}">
-                    <span class="material-symbols-outlined text-base">arrow_upward</span>
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_upward</span>
                 </button>
             </div>
         </div>

@@ -7,7 +7,7 @@ use Illuminate\Database\Seeder;
 
 class ProjectSpanishRussianSeeder extends Seeder
 {
-    public function run(): void
+    public function run(?string $onlySlug = null): void
     {
         $translations = [
             'es' => [
@@ -46,13 +46,27 @@ class ProjectSpanishRussianSeeder extends Seeder
                 ],
                 'kost-gandamayu' => [
                     'title' => 'Kost Gandamayu',
-                    'meta_title' => 'Kost Gandamayu Benoa | Obra Residencial 2 Plantas Bali',
-                    'meta_description' => 'Residencia de alquiler de dos plantas en construcción en Benoa, Bali, por PT Sistem Jaya Abadi: estructura de hormigón armado, celosías, pasillos y balcones.',
+                    'meta_title' => 'Kost Gandamayu Benoa Bali | Alquiler con AC 2M IDR/Mes',
+                    'meta_description' => 'Alquila habitación equipada en Kost Gandamayu Benoa, Bali desde 2M IDR/mes: aire acondicionado, baño privado, balcón y parking. Consulta disponibilidad.',
                     'description' => implode("\n\n", [
-                        'Actualmente en fase de acabados en Benoa, Kuta Selatan, Kost Gandamayu es una residencia de alquiler de dos plantas concebida para durar con un mantenimiento mínimo. Su fachada combina revoco blanco, cubierta de teja cerámica naranja, puertas y ventanas de madera, barandillas metálicas negras y un balcón corrido sombreado en la planta superior.',
-                        'La obra emplea pórticos de hormigón armado, cerramiento de ladrillo y losa de cubierta de hormigón pensados para resistir el ambiente costero del sur de Bali. Una escalera exterior da acceso directo al nivel superior, mientras la planta baja se abre a un patio pavimentado con muro perimetral, portón y aparcamiento para motocicletas.',
-                        'En los pasillos comunes, los revestimientos cerámicos y los bloques decorativos de celosía aportan luminosidad, ventilación continua y limpieza sencilla. Cada estancia dispone de contador individual, con las instalaciones eléctricas y de fontanería concentradas para facilitar el mantenimiento.',
-                        'La selección de materiales prioriza la durabilidad: pavimentos cerámicos vidriados, acero lacado al horno, madera sellada frente a la intemperie y aleros profundos contra el sol y la lluvia. Los trabajos actuales se centran en el paisajismo y los remates finales antes de la entrega.',
+                        'Kost Gandamayu es una residencia de alquiler (kost) de dos plantas lista para entrar a vivir en Benoa, Kuta Selatan, Bali, desde Rp 2.000.000 al mes. Cada habitación cuenta con aire acondicionado y equipamiento completo para profesionales, trabajadores hoteleros y residentes de larga estancia que buscan un espacio limpio, tranquilo y seguro cerca de Nusa Dua.',
+                        '### Equipamiento Completo de la Habitación',
+                        implode("\n", [
+                            '- Aire acondicionado (AC) instalado en cada habitación para máximo confort',
+                            '- Cama con colchón y armario listos para entrar a vivir',
+                            '- Baño privado en suite con revestimientos cerámicos de fácil mantenimiento',
+                            '- Contador eléctrico individual por habitación para control transparente del consumo',
+                            '- Puertas y ventanas de madera que aportan luz natural y ventilación continua',
+                        ]),
+                        '### Instalaciones del Edificio y Zonas Comunes',
+                        implode("\n", [
+                            '- Edificio de dos plantas en hormigón armado construido por PT Sistem Jaya Abadi',
+                            '- Balcón corrido sombreado en planta superior y pasillos cerámicos con bloques de celosía',
+                            '- Patio delantero pavimentado, muro perimetral y portón de acceso seguro',
+                            '- Aparcamiento dedicado para motocicletas separado de las zonas de paso',
+                        ]),
+                        '### Ubicación Estratégica en Benoa, Sur de Bali',
+                        'Ubicado en una zona residencial tranquila de Benoa, Kost Gandamayu se encuentra a 5 minutos de la playa de Benoa (1,7 km), 11 minutos de Bali Collection Nusa Dua (4,2 km), 12 minutos de BIMC Hospital Nusa Dua (5 km) y 23 minutos del Aeropuerto Internacional Ngurah Rai (10,5 km). Escríbenos por WhatsApp para consultar disponibilidad o coordinar una visita.',
                     ]),
                 ],
                 'kost-bukit-hijau-jimbaran' => [
@@ -147,13 +161,27 @@ class ProjectSpanishRussianSeeder extends Seeder
                 ],
                 'kost-gandamayu' => [
                     'title' => 'Kost Gandamayu',
-                    'meta_title' => 'Kost Gandamayu Беноа | Строительство коста на Бали',
-                    'meta_description' => 'Строящийся двухэтажный кост в Беноа, Бали, от PT Sistem Jaya Abadi: железобетонный каркас, плиточные коридоры, вентиляционные ростеры и балконы.',
+                    'meta_title' => 'Kost Gandamayu Беноа Бали | Аренда комнат 2 млн/мес',
+                    'meta_description' => 'Аренда комнат в Kost Gandamayu (Беноа, Бали) от 2 млн IDR/мес: кондиционер, свой санузел, мебель, балкон и парковка в 5 мин от пляжа. Узнать наличие!',
                     'description' => implode("\n\n", [
-                        'Находящийся на стадии чистовой отделки в Беноа (Кута Селатан), Kost Gandamayu — двухэтажный доходный дом (кост), спроектированный для долговечной эксплуатации с минимальными затратами на уход. Белый фасад сочетается с терракотовой черепичной крышей, деревянными дверями, чёрными стальными перилами и тенистым балконом второго этажа.',
-                        'Несущая часть выполнена из монолитного железобетонного каркаса, кирпичного заполнения и бетонной плиты перекрытия с учётом прибрежного климата Южного Бали. Наружная лестница ведёт на второй уровень, а комнаты первого этажа выходят в мощёный двор с ограждением по периметру, воротами и парковкой для байков.',
-                        'Общие коридоры отделаны керамической плиткой и декоративными вентиляционными блоками (ростерами), которые обеспечивают постоянный приток воздуха и лёгкую уборку. В каждой комнате предусмотрен отдельный счётчик, а электрика и сантехника сгруппированы для быстрого сервиса.',
-                        'Материалы подобраны с прицелом на долгий срок службы: глазурованная плитка, сталь с порошковым покрытием, защищённая древесина и глубокие свесы крыши от тропических ливней. Сейчас завершаются работы по озеленению и финальной отделке.',
+                        'Kost Gandamayu — готовый к заселению двухэтажный кост (доходный дом для долгосрочной аренды) в районе Беноа, Кута Селатан, Бали, по цене от Rp 2.000.000 в месяц. Каждая комната оснащена кондиционером и всем необходимым для комфортного проживания специалистов и гостей, ищущих чистое, тихое и безопасное жильё рядом с Нуса-Дуа.',
+                        '### Полное оснащение комнат',
+                        implode("\n", [
+                            '- Кондиционер (AC) в каждой комнате для комфортного микроклимата круглый год',
+                            '- Кровать с матрасом и шкаф для одежды, полностью готовые к заселению',
+                            '- Собственный санузел с аккуратной керамической отделкой',
+                            '- Индивидуальный счётчик электроэнергии в каждой комнате',
+                            '- Деревянные двери и окна с естественным освещением и притоком свежего воздуха',
+                        ]),
+                        '### Удобства здания и территории',
+                        implode("\n", [
+                            '- Капитальное двухэтажное здание из монолитного железобетона, построенное PT Sistem Jaya Abadi',
+                            '- Тенистый балкон на втором этаже и светлые плиточные коридоры с вентиляционными ростерами',
+                            '- Мощёный двор, капитальное ограждение по периметру и закрытые входные ворота',
+                            '- Удобная парковка для байков внутри двора отдельно от жилых проходов',
+                        ]),
+                        '### Удобное расположение в Беноа, Южный Бали',
+                        'Kost Gandamayu расположен в спокойном жилом квартале Беноа: 5 минут до пляжа Беноа (1,7 км), 11 минут до Bali Collection в Нуса-Дуа (4,2 км), 12 минут до госпиталя BIMC Nusa Dua (5 км) и 23 минуты до международного аэропорта Нгурах-Рай (10,5 км). Свяжитесь с нами в WhatsApp, чтобы уточнить наличие свободных комнат и договориться о просмотре.',
                     ]),
                 ],
                 'kost-bukit-hijau-jimbaran' => [
@@ -216,6 +244,10 @@ class ProjectSpanishRussianSeeder extends Seeder
 
         foreach ($translations as $locale => $projects) {
             foreach ($projects as $slug => $translation) {
+                if ($onlySlug !== null && $slug !== $onlySlug) {
+                    continue;
+                }
+
                 $project = Project::where('slug', $slug)->first();
 
                 if (! $project) {

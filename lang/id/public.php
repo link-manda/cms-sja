@@ -164,9 +164,12 @@ return [
     'show' => [
         'back' => 'Kembali ke Portofolio Proyek',
         'scope' => 'Ringkasan Proyek',
+        'scope_rent' => 'Info Sewa Kost',
         'overview' => 'Detail & Eksekusi Pekerjaan',
+        'overview_rent' => 'Detail Properti & Fasilitas',
         'listing_type' => 'Jenis Penawaran',
         'pricing' => 'Harga Penawaran',
+        'per_month' => '/ bulan',
         'price_on_request' => 'Harga Sesuai Permintaan',
         'roi' => 'Estimasi ROI & Kelayakan',
         'specs' => 'Spesifikasi Teknis Arsitektur',

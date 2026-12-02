@@ -164,9 +164,12 @@ return [
     'show' => [
         'back' => 'Back to Projects Portfolio',
         'scope' => 'Project Scope',
+        'scope_rent' => 'Rental Listing',
         'overview' => 'Project Overview & Execution',
+        'overview_rent' => 'Property Overview & Facilities',
         'listing_type' => 'Listing Type',
         'pricing' => 'Pricing Valuation',
+        'per_month' => '/ month',
         'price_on_request' => 'Price on Request',
         'roi' => 'Projected ROI & Feasibility',
         'specs' => 'Technical & Architectural Specs',

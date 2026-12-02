@@ -14,7 +14,7 @@ class PortfolioBatchTwoSeeder extends Seeder
      * Kept separate from PortfolioSeeder so running this batch cannot overwrite
      * later dashboard edits (for example, coordinates on the first batch).
      */
-    public function run(bool $copyOnly = false): void
+    public function run(bool $copyOnly = false, ?string $onlySlug = null): void
     {
         $category = Category::firstOrCreate(
             ['slug' => 'residential-construction'],
@@ -28,24 +28,41 @@ class PortfolioBatchTwoSeeder extends Seeder
                 'category_id' => $category->id,
                 'location' => 'Benoa, Kuta Selatan, Badung, Bali',
                 'description' => implode("\n\n", [
-                    'Currently in its finishing stage in Benoa, Kuta Selatan, Kost Gandamayu is a two-storey boarding house built for durable, low-upkeep rental operations. The elevation pairs crisp white render and terracotta clay-tile roofing with timber doors, black steel railings, and a shaded upper-level balcony.',
-                    'Structural works use a reinforced concrete frame with brick masonry infill and a cast concrete roof slab for long-term stability in South Bali’s coastal climate. An exterior staircase gives direct access to the upper floor, while ground-level rooms open directly onto a paved courtyard alongside perimeter walls, an entrance gate, and dedicated motorcycle parking.',
-                    'Inside the shared corridors, full-height wall tiling and decorative ventilation blocks (roster) create bright, easy-to-clean walkways with steady airflow. Every letting room includes an individual utility meter, and plumbing and electrical runs are consolidated to simplify future servicing.',
-                    'Selected finishes focus on longevity: glazed floor tiles, powder-coated metalwork, weather-sealed timber, and deep eaves that shield windows from tropical sun and rain. Final landscaping and architectural detailing are underway ahead of handover.',
+                    'Kost Gandamayu is a two-storey boarding house for rent in Benoa, Kuta Selatan, Bali, available from Rp 2.000.000 per month. Ready to move into, each room comes fully equipped with air conditioning and essential living facilities for professionals, hospitality staff, and long-term residents looking for a clean, quiet home near Nusa Dua.',
+                    '### Complete Room Facilities',
+                    implode("\n", [
+                        '- Air conditioning (AC) installed in every room for year-round tropical comfort',
+                        '- Ready-to-use bed with mattress and wardrobe for practical move-in living',
+                        '- Private en-suite bathroom with clean ceramic finishes',
+                        '- Individual electricity meter per room for transparent utility control',
+                        '- Timber doors and windows designed for natural daylight and steady airflow',
+                    ]),
+                    '### Building & Shared Amenities',
+                    implode("\n", [
+                        '- Two-storey reinforced concrete building built by PT Sistem Jaya Abadi for coastal durability',
+                        '- Shaded upper-level balcony and bright tiled corridors with decorative ventilation blocks (roster)',
+                        '- Paved front courtyard, perimeter security walls, and a gated entrance',
+                        '- Dedicated on-site motorcycle parking kept clear of resident walkways',
+                    ]),
+                    '### Strategic Location in Benoa, South Kuta',
+                    'Positioned in a calm residential pocket of Benoa, Kost Gandamayu offers quick access to Benoa Beach (5 minutes), Bali Collection Nusa Dua (11 minutes), BIMC Hospital Nusa Dua (12 minutes), and Ngurah Rai International Airport (23 minutes). Contact our team via WhatsApp to check room availability or arrange a viewing.',
                 ]),
                 'image' => 'projects/kost-gandamayu/main.jpg',
-                'status' => 'Ongoing',
+                'status' => 'Completed',
                 'client' => 'Private Owner',
                 'year' => null,
                 'building_area' => null,
                 'land_area' => null,
                 'execution_team' => 'SJA Engineering Team',
-                'meta_title' => 'Kost Gandamayu Benoa | 2-Storey Boarding House Build',
-                'meta_description' => 'Ongoing two-storey boarding house in Benoa, Bali by PT Sistem Jaya Abadi with reinforced concrete framing, tiled corridors, roster walls, and balconies.',
+                'meta_title' => 'Kost Gandamayu Benoa Bali | Full-Facility Rent 2M/Month',
+                'meta_description' => 'Rent a fully furnished AC room at Kost Gandamayu Benoa, Bali from IDR 2M/month. En-suite bath, balcony, parking, 5 mins to Benoa Beach. Check units!',
+                'is_for_sale_or_rent' => true,
+                'property_type' => 'Rent',
+                'price' => 2000000,
                 'latitude' => -8.8111210,
                 'longitude' => 115.1999660,
                 'gallery' => [
-                    ['path' => 'projects/kost-gandamayu/facade.webp', 'alt' => 'Front facade of Kost Gandamayu under construction in Benoa'],
+                    ['path' => 'projects/kost-gandamayu/facade.webp', 'alt' => 'Front facade of Kost Gandamayu two-storey boarding house in Benoa, Bali'],
                     ['path' => 'projects/kost-gandamayu/side.webp', 'alt' => 'Side elevation and external staircase at Kost Gandamayu'],
                     ['path' => 'projects/kost-gandamayu/corridor.webp', 'alt' => 'Tiled interior corridor at Kost Gandamayu'],
                     ['path' => 'projects/kost-gandamayu/corridor-2.webp', 'alt' => 'Room corridor with decorative wall tiles at Kost Gandamayu'],
@@ -169,6 +186,10 @@ class PortfolioBatchTwoSeeder extends Seeder
         ];
 
         foreach ($projects as $data) {
+            if ($onlySlug !== null && $data['slug'] !== $onlySlug) {
+                continue;
+            }
+
             if ($copyOnly) {
                 Project::where('slug', $data['slug'])->update([
                     'description' => $data['description'],

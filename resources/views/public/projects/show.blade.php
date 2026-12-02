@@ -4,8 +4,9 @@
 <head>
     @php
         $seoTitle = $project->translatedMetaTitle() ?: $project->translatedTitle().__('public.show.case_study_suffix');
+        $plainDescription = preg_replace('/^\s*(?:#{1,6}\s+|-\s+)/m', '', strip_tags($project->translatedDescription()));
         $seoDescription = $project->translatedMetaDescription()
-            ?: Str::limit(preg_replace('/\s+/', ' ', strip_tags($project->translatedDescription())), 155);
+            ?: Str::limit(preg_replace('/\s+/', ' ', trim((string) $plainDescription)), 155);
         $seoImage = str_starts_with($project->image, 'http')
             ? $project->image
             : (file_exists(public_path('assets/' . $project->image))
@@ -13,12 +14,93 @@
                 : (str_starts_with($project->image, 'projects/')
                     ? asset('storage/' . $project->image)
                     : asset('storage/projects/' . $project->image)));
+        $isRentalListing = $project->is_for_sale_or_rent && strcasecmp($project->property_type ?? '', 'Rent') === 0;
+        $siteUrl = rtrim(url('/'), '/');
+        $canonicalProjectUrl = localized_route('public.projects.show', $project->slug);
+        $projectAddressSchema = array_filter([
+            '@type' => 'PostalAddress',
+            'addressLocality' => $project->location,
+            'addressRegion' => stripos((string) $project->location, 'Bali') !== false ? 'Bali' : null,
+            'addressCountry' => 'ID',
+        ], fn ($value) => $value !== null && $value !== '');
+
+        $placeSchema = null;
+        if ($project->latitude !== null && $project->longitude !== null) {
+            $placeSchema = [
+                '@context' => 'https://schema.org',
+                '@type' => 'Place',
+                'name' => $project->translatedTitle(),
+                'url' => $canonicalProjectUrl,
+                'image' => $seoImage,
+                'description' => $seoDescription,
+                'address' => $projectAddressSchema,
+                'geo' => [
+                    '@type' => 'GeoCoordinates',
+                    'latitude' => $project->latitude,
+                    'longitude' => $project->longitude,
+                ],
+                'hasMap' => $project->googleMapsUrl(false),
+            ];
+        }
+
+        $listingSchema = null;
+        if ($project->is_for_sale_or_rent) {
+            $itemOffered = [
+                '@type' => $isRentalListing ? 'Accommodation' : 'Place',
+                'name' => $project->translatedTitle(),
+                'description' => $seoDescription,
+                'image' => $seoImage,
+                'address' => $projectAddressSchema,
+            ];
+
+            if ($project->latitude !== null && $project->longitude !== null) {
+                $itemOffered['geo'] = [
+                    '@type' => 'GeoCoordinates',
+                    'latitude' => $project->latitude,
+                    'longitude' => $project->longitude,
+                ];
+            }
+
+            $offerSchema = [
+                '@type' => 'Offer',
+                'url' => $canonicalProjectUrl,
+                'availability' => 'https://schema.org/InStock',
+                'seller' => ['@id' => $siteUrl.'/#organization'],
+                'itemOffered' => $itemOffered,
+            ];
+
+            if ($project->price !== null) {
+                $offerSchema['price'] = (float) $project->price;
+                $offerSchema['priceCurrency'] = 'IDR';
+
+                if ($isRentalListing) {
+                    $offerSchema['priceSpecification'] = [
+                        '@type' => 'UnitPriceSpecification',
+                        'price' => (float) $project->price,
+                        'priceCurrency' => 'IDR',
+                        'unitCode' => 'MON',
+                    ];
+                }
+            }
+
+            $listingSchema = [
+                '@context' => 'https://schema.org',
+                '@type' => 'RealEstateListing',
+                'name' => $seoTitle,
+                'description' => $seoDescription,
+                'url' => $canonicalProjectUrl,
+                'image' => $seoImage,
+                'dateModified' => $project->updated_at?->toAtomString(),
+                'publisher' => ['@id' => $siteUrl.'/#organization'],
+                'offers' => $offerSchema,
+            ];
+        }
     @endphp
     @include('partials.public-head', [
         'pageTitle' => $seoTitle,
         'seoTitle' => $seoTitle,
         'seoDescription' => $seoDescription,
-        'seoUrl' => localized_route('public.projects.show', $project->slug),
+        'seoUrl' => $canonicalProjectUrl,
         'seoImage' => $seoImage,
         'seoType' => 'article',
         'seoAlternates' => locale_alternates($availableLocales),
@@ -28,29 +110,17 @@
     <link rel="preload" as="image" href="{{ $project->cardImageUrl() }}" media="(max-width: 767px)" fetchpriority="high">
     <link rel="preload" as="image" href="{{ $project->heroImageUrl() }}" media="(min-width: 768px)" fetchpriority="high">
 
-    @if ($project->latitude !== null && $project->longitude !== null)
+    @if ($placeSchema !== null)
         @include('partials.project-map-style')
 
         <script type="application/ld+json">
-            {!! json_encode([
-                '@@context' => 'https://schema.org',
-                '@type' => 'Place',
-                'name' => $project->translatedTitle(),
-                'url' => localized_route('public.projects.show', $project->slug),
-                'image' => $seoImage,
-                'description' => $seoDescription,
-                'address' => [
-                    '@type' => 'PostalAddress',
-                    'addressLocality' => $project->location,
-                    'addressCountry' => 'ID',
-                ],
-                'geo' => [
-                    '@type' => 'GeoCoordinates',
-                    'latitude' => $project->latitude,
-                    'longitude' => $project->longitude,
-                ],
-                'hasMap' => $project->googleMapsUrl(false),
-            ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+            {!! json_encode($placeSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+        </script>
+    @endif
+
+    @if ($listingSchema !== null)
+        <script type="application/ld+json">
+            {!! json_encode($listingSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
         </script>
     @endif
 
@@ -98,7 +168,7 @@
         <div class="mb-8 animate-reveal-up">
             <a href="{{ localized_route('public.projects.index') }}"
                 class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted hover:text-primary transition-all group px-4 py-2 rounded-full glass-card border border-black/5 shadow-ambient">
-                <span class="material-symbols-outlined text-sm transform group-hover:-translate-x-1 transition-transform">arrow_back</span>
+                <span class="material-symbols-outlined text-sm transform group-hover:-translate-x-1 transition-transform" aria-hidden="true">arrow_back</span>
                 <span>{{ __('public.show.back') }}</span>
             </a>
         </div>
@@ -119,7 +189,7 @@
             </h1>
 
             <p class="text-sm sm:text-base text-muted flex items-center gap-2 font-medium">
-                <span class="material-symbols-outlined text-secondary text-lg">location_on</span>
+                <span class="material-symbols-outlined text-secondary text-lg" aria-hidden="true">location_on</span>
                 <span>{{ $project->location ?? 'Indonesia' }}</span>
                 @if ($project->year)
                     <span class="text-black/20">&bull;</span>
@@ -181,16 +251,16 @@
                 <div id="main-video-container" class="hidden absolute inset-0 w-full h-full flex items-center justify-center bg-neutral-950 p-4 sm:p-8">
                     <!-- Video Facade (Poster + Play Button) -->
                     <div id="video-facade" class="relative w-full h-full max-w-5xl aspect-video mx-auto flex items-center justify-center cursor-pointer group/facade overflow-hidden rounded-2xl shadow-2xl border border-white/10" onclick="playCurrentVideo()">
-                        <img id="video-facade-thumb" src="" alt="{{ __('public.show.video_thumb') }}" class="w-full h-full object-cover group-hover/facade:scale-105 transition-transform duration-500">
+                        <img id="video-facade-thumb" alt="{{ __('public.show.video_thumb') }}" class="w-full h-full object-cover group-hover/facade:scale-105 transition-transform duration-500">
                         <div class="absolute inset-0 bg-black/40 group-hover/facade:bg-black/30 transition-colors flex items-center justify-center">
                             <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-red-600/90 hover:bg-red-600 text-white flex items-center justify-center shadow-2xl group-hover/facade:scale-110 transition-all">
-                                <span class="material-symbols-outlined text-4xl sm:text-5xl ml-1">play_arrow</span>
+                                <span class="material-symbols-outlined text-4xl sm:text-5xl ml-1" aria-hidden="true">play_arrow</span>
                             </div>
                         </div>
                     </div>
                     <!-- Active Video Iframe Container (YouTube) -->
                     <div id="video-iframe-wrapper" class="hidden w-full h-full max-w-5xl aspect-video mx-auto rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black">
-                        <iframe id="main-video-iframe" class="w-full h-full" src="" title="{{ __('public.show.video_title') }}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        <iframe id="main-video-iframe" class="w-full h-full" title="{{ __('public.show.video_title') }}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                     </div>
                     <!-- Active HTML5 Native Video Container (Cloudflare R2) -->
                     <div id="video-native-wrapper" class="hidden w-full h-full max-w-5xl aspect-video mx-auto rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black flex items-center justify-center">
@@ -218,11 +288,11 @@
                     <!-- Navigation Arrows -->
                     <button onclick="prevImage(event)" aria-label="{{ __('public.show.prev') }}"
                         class="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 w-12 h-12 flex items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-md hover:bg-secondary transition-all opacity-0 group-hover:opacity-100 z-20 border border-white/20 hover:scale-110 shadow-lg cursor-pointer">
-                        <span class="material-symbols-outlined text-3xl font-light">chevron_left</span>
+                        <span class="material-symbols-outlined text-3xl font-light" aria-hidden="true">chevron_left</span>
                     </button>
                     <button onclick="nextImage(event)" aria-label="{{ __('public.show.next') }}"
                         class="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 w-12 h-12 flex items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-md hover:bg-secondary transition-all opacity-0 group-hover:opacity-100 z-20 border border-white/20 hover:scale-110 shadow-lg cursor-pointer">
-                        <span class="material-symbols-outlined text-3xl font-light">chevron_right</span>
+                        <span class="material-symbols-outlined text-3xl font-light" aria-hidden="true">chevron_right</span>
                     </button>
                 @endif
             </div>
@@ -237,7 +307,7 @@
                                 alt="{{ $item['alt'] ?? $project->translatedTitle() }}" loading="lazy" decoding="async">
                             @if ($item['type'] === 'video')
                                 <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider {{ ($item['storageDisk'] ?? '') === 'r2' ? 'bg-primary' : 'bg-red-600' }} text-white rounded flex items-center gap-0.5 shadow pointer-events-none">
-                                    <span class="material-symbols-outlined text-[11px]">{{ ($item['storageDisk'] ?? '') === 'r2' ? 'videocam' : 'play_arrow' }}</span>
+                                    <span class="material-symbols-outlined text-[11px]" aria-hidden="true">{{ ($item['storageDisk'] ?? '') === 'r2' ? 'videocam' : 'play_arrow' }}</span>
                                     {{ __('public.show.video') }}
                                 </span>
                             @endif
@@ -254,12 +324,39 @@
             <div class="lg:col-span-7 space-y-8">
                 <!-- Overview Card -->
                 <div class="glass-card rounded-[2rem] p-8 sm:p-10 border border-black/5 shadow-ambient">
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-secondary mb-2 inline-block">{{ __('public.show.scope') }}</span>
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-secondary mb-2 inline-block">
+                        {{ $isRentalListing ? __('public.show.scope_rent') : __('public.show.scope') }}
+                    </span>
                     <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-primary mb-6 border-b border-black/5 pb-4 tracking-tight">
-                        {{ __('public.show.overview') }}
+                        {{ $isRentalListing ? __('public.show.overview_rent') : __('public.show.overview') }}
                     </h2>
-                    <div class="text-muted text-sm sm:text-base leading-relaxed whitespace-pre-line space-y-4">
-                        {{ $project->translatedDescription() }}
+                    @php
+                        $descriptionBlocks = preg_split('/\R{2,}/', trim($project->translatedDescription())) ?: [];
+                    @endphp
+                    <div class="text-muted text-sm sm:text-base leading-relaxed space-y-4">
+                        @foreach ($descriptionBlocks as $block)
+                            @php
+                                $trimmedBlock = trim($block);
+                                $lines = array_values(array_filter(
+                                    array_map('trim', preg_split('/\R/', $trimmedBlock) ?: []),
+                                    fn (string $line) => $line !== ''
+                                ));
+                                $isBulletList = $lines !== [] && collect($lines)->every(fn (string $line) => str_starts_with($line, '- ') || str_starts_with($line, '• '));
+                            @endphp
+                            @if (count($lines) === 1 && str_starts_with($lines[0], '### '))
+                                <h3 class="font-display text-lg sm:text-xl font-bold text-primary pt-2 tracking-tight">
+                                    {{ trim(substr($lines[0], 4)) }}
+                                </h3>
+                            @elseif ($isBulletList)
+                                <ul class="list-disc pl-5 space-y-2 marker:text-secondary">
+                                    @foreach ($lines as $bulletLine)
+                                        <li>{{ trim(preg_replace('/^(?:-\s+|•\s+)/u', '', $bulletLine)) }}</li>
+                                    @endforeach
+                                </ul>
+                            @elseif ($trimmedBlock !== '')
+                                <p>{!! nl2br(e($trimmedBlock)) !!}</p>
+                            @endif
+                        @endforeach
                     </div>
                 </div>
 
@@ -296,7 +393,7 @@
                     <div class="glass-card rounded-[2rem] p-8 sm:p-10 border border-emerald-500/20 shadow-2xl relative overflow-hidden bg-linear-to-br from-white via-white to-emerald-50/30">
                         <div class="flex items-start gap-4 mb-6">
                             <div class="w-12 h-12 bg-emerald-500 text-white rounded-2xl flex items-center justify-center shadow-sm shrink-0">
-                                <span class="material-symbols-outlined text-2xl">real_estate_agent</span>
+                                <span class="material-symbols-outlined text-2xl" aria-hidden="true">real_estate_agent</span>
                             </div>
                             <div>
                                 <span class="text-[10px] font-bold text-secondary uppercase tracking-[0.2em] mb-1 block">{{ $listingBadge }}</span>
@@ -312,7 +409,12 @@
                             <div class="bg-white/90 p-4 rounded-2xl border border-secondary/20 shadow-sm">
                                 <span class="block text-[10px] font-bold text-muted uppercase tracking-wider mb-1">{{ __('public.show.pricing') }}</span>
                                 @if ($project->price !== null)
-                                    <span class="font-display font-bold text-secondary text-lg sm:text-xl">Rp {{ number_format((float) $project->price, 0, ',', '.') }}</span>
+                                    <span class="font-display font-bold text-secondary text-lg sm:text-xl">
+                                        Rp {{ number_format((float) $project->price, 0, ',', '.') }}
+                                        @if ($isRentalListing)
+                                            <span class="text-xs sm:text-sm font-semibold text-muted">{{ __('public.show.per_month') }}</span>
+                                        @endif
+                                    </span>
                                 @else
                                     <span class="font-display font-bold text-slate-500 text-base italic">{{ __('public.show.price_on_request') }}</span>
                                 @endif
@@ -330,7 +432,7 @@
                             target="_blank" rel="noopener noreferrer"
                             class="w-full text-center bg-secondary hover:bg-secondary-hover text-white font-bold text-xs uppercase tracking-wider py-4 rounded-xl shadow-glow active:scale-[0.98] transition-all flex items-center justify-center gap-2">
                             <span>{{ $waBtnLabel }}</span>
-                            <span class="material-symbols-outlined text-sm">north_east</span>
+                            <span class="material-symbols-outlined text-sm" aria-hidden="true">north_east</span>
                         </a>
                     </div>
                 @endif
@@ -344,7 +446,7 @@
                     <div class="absolute -top-12 -right-12 w-40 h-40 bg-secondary/20 blur-3xl rounded-full pointer-events-none"></div>
 
                     <h3 class="font-display text-xl font-bold text-white border-b border-white/10 pb-4 mb-6 tracking-tight relative z-10 flex items-center gap-2">
-                        <span class="material-symbols-outlined text-secondary text-2xl">tune</span>
+                        <span class="material-symbols-outlined text-secondary text-2xl" aria-hidden="true">tune</span>
                         <span>{{ __('public.show.specs') }}</span>
                     </h3>
 
@@ -409,11 +511,11 @@
                 <!-- Direct Consultation CTA Card -->
                 <div class="glass-card rounded-[2rem] p-8 border border-black/5 shadow-ambient text-center space-y-5">
                     <div class="w-14 h-14 bg-secondary/10 text-secondary rounded-2xl flex items-center justify-center mx-auto shadow-sm">
-                        <span class="material-symbols-outlined text-3xl">support_agent</span>
+                        <span class="material-symbols-outlined text-3xl" aria-hidden="true">support_agent</span>
                     </div>
 
                     <div>
-                        <h4 class="font-display text-xl font-bold text-primary mb-2">{{ __('public.show.build_title') }}</h4>
+                        <h3 class="font-display text-xl font-bold text-primary mb-2">{{ __('public.show.build_title') }}</h3>
                         <p class="text-xs sm:text-sm text-muted leading-relaxed">
                             {{ __('public.show.build_desc') }}
                         </p>
@@ -423,7 +525,7 @@
                         target="_blank" rel="noopener noreferrer"
                         class="w-full bg-secondary hover:bg-secondary-hover text-white py-4 rounded-xl font-bold text-xs uppercase tracking-wider shadow-glow active:scale-[0.98] transition-all flex items-center justify-center gap-2">
                         <span>{{ __('public.show.consult') }}</span>
-                        <span class="material-symbols-outlined text-sm">north_east</span>
+                        <span class="material-symbols-outlined text-sm" aria-hidden="true">north_east</span>
                     </a>
                 </div>
             </div>
@@ -441,7 +543,7 @@
                     <a href="{{ localized_route('public.projects.index') }}"
                         class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary hover:text-secondary transition-colors">
                         <span>{{ __('public.show.view_all') }}</span>
-                        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
                     </a>
                 </div>
 
@@ -463,15 +565,15 @@
                             <div class="absolute bottom-5 inset-x-5 text-white z-10 flex items-end justify-between gap-3">
                                 <div>
                                     <p class="text-xs text-white/80 font-medium flex items-center gap-1 mb-1">
-                                        <span class="material-symbols-outlined text-xs text-secondary">location_on</span>
+                                        <span class="material-symbols-outlined text-xs text-secondary" aria-hidden="true">location_on</span>
                                         <span>{{ $relProject->location }}</span>
                                     </p>
-                                    <h4 class="font-display text-lg font-bold tracking-tight line-clamp-2 group-hover:text-secondary transition-colors">
+                                    <h3 class="font-display text-lg font-bold tracking-tight line-clamp-2 group-hover:text-secondary transition-colors">
                                         {{ $relProject->translatedTitle() }}
-                                    </h4>
+                                    </h3>
                                 </div>
                                 <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-white shrink-0 group-hover:bg-secondary transition-colors">
-                                    <span class="material-symbols-outlined text-sm">north_east</span>
+                                    <span class="material-symbols-outlined text-sm" aria-hidden="true">north_east</span>
                                 </div>
                             </div>
                         </a>
@@ -497,22 +599,22 @@
         <button type="button"
             class="absolute top-6 right-6 sm:top-10 sm:right-10 text-white/70 hover:text-white transition-colors p-2.5 rounded-full hover:bg-white/10 z-[102] cursor-pointer"
             onclick="closeLightbox(event)" aria-label="{{ __('public.show.close') }}">
-            <span class="material-symbols-outlined text-3xl font-light">close</span>
+            <span class="material-symbols-outlined text-3xl font-light" aria-hidden="true">close</span>
         </button>
 
         <!-- Media Container -->
         <div class="relative max-w-6xl w-full h-full flex items-center justify-center" onclick="event.stopPropagation()">
             <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
                 <span id="lightbox-loader"
-                    class="material-symbols-outlined text-white/50 text-4xl animate-spin hidden">progress_activity</span>
+                    class="material-symbols-outlined text-white/50 text-4xl animate-spin hidden" aria-hidden="true">progress_activity</span>
             </div>
             <!-- Fullscreen Image -->
-            <img id="lightbox-image" src="" alt="{{ __('public.show.gallery') }}"
+            <img id="lightbox-image" alt="{{ __('public.show.gallery') }}"
                 class="hidden max-w-full max-h-full object-contain rounded-2xl shadow-2xl scale-95 opacity-0 transition-all duration-300 relative z-10">
 
             <!-- Fullscreen Video Iframe Container (YouTube) -->
             <div id="lightbox-video-container" class="hidden w-full max-w-5xl aspect-video rounded-2xl overflow-hidden shadow-2xl border border-white/10 relative z-10 bg-black">
-                <iframe id="lightbox-video-iframe" class="w-full h-full" src="" title="{{ __('public.show.video_fullscreen_title') }}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                <iframe id="lightbox-video-iframe" class="w-full h-full" title="{{ __('public.show.video_fullscreen_title') }}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
             </div>
 
             <!-- Fullscreen HTML5 Native Video Container (Cloudflare R2) -->
@@ -799,6 +901,9 @@
 
             setTimeout(() => {
                 lightbox.classList.add('hidden');
+                if (img) {
+                    img.removeAttribute('src');
+                }
                 document.body.style.overflow = '';
             }, 300);
         }

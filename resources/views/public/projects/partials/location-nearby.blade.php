@@ -10,7 +10,7 @@
                 <h3 class="font-display text-xl sm:text-2xl font-bold text-primary tracking-tight">{{ __('public.nearby.title') }}</h3>
             </div>
             <div class="w-11 h-11 rounded-2xl bg-secondary/10 text-secondary flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined text-2xl">explore</span>
+                <span class="material-symbols-outlined text-2xl" aria-hidden="true">explore</span>
             </div>
         </div>
 

@@ -7,7 +7,7 @@ use Illuminate\Database\Seeder;
 
 class ProjectIndonesianSeeder extends Seeder
 {
-    public function run(): void
+    public function run(?string $onlySlug = null): void
     {
         $translations = [
             'kost-perintis-utama' => [
@@ -45,13 +45,27 @@ class ProjectIndonesianSeeder extends Seeder
             ],
             'kost-gandamayu' => [
                 'title' => 'Kost Gandamayu',
-                'meta_title' => 'Kost Gandamayu Benoa | Jasa Bangun Kost 2 Lantai Bali',
-                'meta_description' => 'Pembangunan rumah kost 2 lantai di Benoa, Bali oleh PT Sistem Jaya Abadi dengan struktur beton bertulang, koridor keramik, roster, dan balkon teduh.',
+                'meta_title' => 'Kost Gandamayu Benoa Bali | Sewa Kost AC Rp 2 Jt/Bulan',
+                'meta_description' => 'Sewa kost lengkap di Benoa, Kuta Selatan mulai Rp 2 juta/bulan. Fasilitas AC, kamar mandi dalam, kasur, lemari, balkon & parkir motor. Cek unitnya!',
                 'description' => implode("\n\n", [
-                    'Sedang memasuki tahap finishing di Benoa, Kuta Selatan, Kost Gandamayu adalah rumah kost dua lantai yang dirancang untuk operasional jangka panjang dengan biaya perawatan rendah. Fasadnya memadukan dinding plester putih, atap genteng tanah liat terakota, kusen kayu, railing besi hitam, dan balkon teduh di lantai atas.',
-                    'Pekerjaan struktur menggunakan rangka beton bertulang, dinding bata, dan pelat atap beton yang kokoh menghadapi iklim pesisir Bali Selatan. Tangga luar memberi akses langsung ke lantai dua, sementara kamar lantai dasar menghadap ke halaman berpaving yang dilengkapi tembok keliling, gerbang masuk, dan area parkir motor.',
-                    'Koridor bersama dilapisi keramik dinding dan dilengkapi roster dekoratif sehingga mudah dibersihkan sekaligus mendapat sirkulasi udara alami yang konstan. Setiap kamar mempunyai meteran listrik terpisah, dengan jalur pipa dan instalasi listrik yang dikelompokkan agar perbaikan di masa depan tetap praktis.',
-                    'Pemilihan material difokuskan pada daya tahan: lantai keramik berglasur, besi berlapis powder coating, kayu dengan pelindung tahan cuaca, serta overstek dalam untuk menahan tampias hujan. Pekerjaan lansekap dan detail akhir tengah diselesaikan menjelang serah terima.',
+                    'Kost Gandamayu adalah rumah kost dua lantai siap huni di kawasan Benoa, Kuta Selatan, Bali dengan harga sewa Rp 2.000.000 per bulan. Setiap kamar sudah dilengkapi AC serta fasilitas hunian lengkap sehingga cocok untuk karyawan, pekerja pariwisata, maupun penghuni jangka panjang yang mencari tempat tinggal bersih, aman, dan tenang dekat Nusa Dua.',
+                    '### Fasilitas Kamar Lengkap',
+                    implode("\n", [
+                        '- AC di setiap kamar agar ruangan tetap sejuk dan nyaman sepanjang hari',
+                        '- Tempat tidur lengkap dengan kasur dan lemari pakaian siap pakai',
+                        '- Kamar mandi dalam yang bersih dengan finishing keramik terawat',
+                        '- Meteran listrik mandiri per kamar untuk pemakaian yang transparan',
+                        '- Pintu dan jendela kayu dengan pencahayaan serta sirkulasi udara alami',
+                    ]),
+                    '### Fasilitas Bangunan & Lingkungan',
+                    implode("\n", [
+                        '- Bangunan kost 2 lantai berstruktur beton bertulang kokoh hasil pembangunan PT Sistem Jaya Abadi',
+                        '- Balkon teduh di lantai atas serta koridor berlapis keramik dinding dan roster dekoratif yang sejuk',
+                        '- Halaman depan berpaving rapi, tembok keliling, dan gerbang masuk yang aman',
+                        '- Area parkir motor di dalam halaman yang terpisah dari akses jalan penghuni',
+                    ]),
+                    '### Lokasi Strategis di Benoa, Kuta Selatan',
+                    'Berlokasi strategis di lingkungan tenang kawasan Benoa, Kost Gandamayu hanya sekitar 5 menit menuju Pantai Benoa (1,7 km), 11 menit ke Bali Collection Nusa Dua (4,2 km), 12 menit ke BIMC Hospital Nusa Dua (5 km), dan 23 menit ke Bandara Internasional Ngurah Rai (10,5 km). Hubungi tim kami melalui WhatsApp untuk cek ketersediaan kamar atau menjadwalkan survei lokasi.',
                 ]),
             ],
             'kost-bukit-hijau-jimbaran' => [
@@ -112,6 +126,10 @@ class ProjectIndonesianSeeder extends Seeder
         ];
 
         foreach ($translations as $slug => $translation) {
+            if ($onlySlug !== null && $slug !== $onlySlug) {
+                continue;
+            }
+
             $project = Project::where('slug', $slug)->first();
 
             if (! $project) {
